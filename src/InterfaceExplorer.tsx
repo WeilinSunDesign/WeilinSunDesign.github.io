@@ -1,3 +1,4 @@
+import ResponsiveImage from "./components/ResponsiveImage";
 import { useEffect, useState } from "react";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -281,7 +282,7 @@ function PhoneFrame({ src, alt }: { src: string; alt: string }) {
             <p className="type-eyebrow text-center" style={{ color: "rgba(0,0,0,0.3)" }}>{alt}</p>
           </div>
         ) : (
-          <img
+          <ResponsiveImage sizes="300px"
             key={src}
             src={`/${encodeURIComponent(src)}`}
             alt={alt}

@@ -1,3 +1,4 @@
+import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Header from "./components/Header";
@@ -18,7 +19,7 @@ function CaseImage({ src, caption, ratio = "auto" }: { src: string; caption?: st
           <p className="type-eyebrow text-black/25">{src}</p>
         </div>
       ) : (
-        <img
+        <ResponsiveImage
           src={`/${src}`}
           alt={caption || src}
           className="w-full object-cover"
@@ -242,11 +243,11 @@ export default function CaseStudyPage() {
 
       {/* ── Hero ───────────────────────────────────────────────────────────── */}
       <section
-        className="relative w-full overflow-hidden"
+        className="responsive-background relative w-full overflow-hidden"
         style={
           content.heroBackground
             ? {
-                backgroundImage:    `url(/${content.heroBackground})`,
+                ...responsiveBackground(`/${content.heroBackground}`),
                 backgroundSize:     "cover",
                 backgroundPosition: "center",
               }

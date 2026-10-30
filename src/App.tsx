@@ -1,3 +1,4 @@
+import ResponsiveImage from "./components/ResponsiveImage";
 import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -124,7 +125,7 @@ function SlidingImage({ currentImg, incomingImg, currentTitle, incomingTitle, di
   return (
     <div className="relative w-full overflow-hidden">
       {!isAnimating ? (
-        <img src={currentImg} alt={currentTitle} className="block w-full h-auto" draggable={false} />
+        <ResponsiveImage loading="eager" sizes="(max-width: 767px) 100vw, 50vw" src={currentImg} alt={currentTitle} className="block w-full h-auto" draggable={false} />
       ) : (
         <div className="relative w-full overflow-hidden">
           <motion.div
@@ -133,7 +134,7 @@ function SlidingImage({ currentImg, incomingImg, currentTitle, incomingTitle, di
             transition={{ duration: ANIMATION_DURATION, ease: "linear" }}
             className="absolute top-0 left-0 w-full"
           >
-            <img src={currentImg} alt={currentTitle} className="block w-full h-auto" draggable={false} />
+            <ResponsiveImage loading="eager" sizes="(max-width: 767px) 100vw, 50vw" src={currentImg} alt={currentTitle} className="block w-full h-auto" draggable={false} />
           </motion.div>
           <motion.div
             initial={{ x: direction === 1 ? "100%" : "-100%" }}
@@ -141,9 +142,9 @@ function SlidingImage({ currentImg, incomingImg, currentTitle, incomingTitle, di
             transition={{ duration: ANIMATION_DURATION, ease: "linear" }}
             className="absolute top-0 left-0 w-full"
           >
-            <img src={incomingImg} alt={incomingTitle} className="block w-full h-auto" draggable={false} />
+            <ResponsiveImage loading="eager" sizes="(max-width: 767px) 100vw, 50vw" src={incomingImg} alt={incomingTitle} className="block w-full h-auto" draggable={false} />
           </motion.div>
-          <img src={currentImg} alt="" className="block w-full h-auto opacity-0 pointer-events-none" draggable={false} />
+          <ResponsiveImage loading="eager" sizes="(max-width: 767px) 100vw, 50vw" src={currentImg} alt="" className="block w-full h-auto opacity-0 pointer-events-none" draggable={false} />
         </div>
       )}
     </div>

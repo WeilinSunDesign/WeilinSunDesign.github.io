@@ -15,6 +15,16 @@
 
 @import "tailwindcss";
 
+.responsive-background {
+  background-image: var(--background-desktop);
+}
+
+@media (max-width: 767px) {
+  .responsive-background {
+    background-image: var(--background-mobile);
+  }
+}
+
 @theme {
   --color-my-bg: #F8F7F3;
   --color-brand: #63C2BD;

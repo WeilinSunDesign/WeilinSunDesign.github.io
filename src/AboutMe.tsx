@@ -1,3 +1,4 @@
+import ResponsiveImage from "./components/ResponsiveImage";
 import { useNavigate } from "react-router-dom";
 import { about, personal } from "./portfolio.config";
 
@@ -20,7 +21,7 @@ export default function AboutMe() {
 
       <div className="w-full flex flex-col md:flex-row border-b border-black">
         <div className="w-full md:w-1/2 border-b md:border-b-0 md:border-r border-black">
-          <img
+          <ResponsiveImage loading="eager"
             src={about.photo}
             alt={personal.name}
             className="w-full h-full object-cover max-h-[70vh] aspect-ratio-[4/3]"

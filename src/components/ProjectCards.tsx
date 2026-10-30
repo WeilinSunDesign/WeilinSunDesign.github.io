@@ -1,3 +1,4 @@
+import ResponsiveImage from "./ResponsiveImage";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { Project } from "../portfolio.config";
@@ -39,7 +40,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             </span>
           </div>
         ) : (
-          <img
+          <ResponsiveImage sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
             src={project.coverImage}
             alt={project.title}
             onError={() => setImgError(true)}

@@ -1,3 +1,4 @@
+import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "./components/Header";
@@ -256,11 +257,11 @@ export default function VrVolunteerSystem() {
       {/* ══════════════════════════════════════════════
           SCREEN 1 — HERO
       ══════════════════════════════════════════════ */}
-      <section
+      <section className="responsive-background"
         style={{
           position:           "relative",
           height:             "100svh",
-          backgroundImage:    "url(/volunteerhero.webp)",
+          ...responsiveBackground("/volunteerhero.webp"),
           backgroundSize:     "cover",
           backgroundPosition: typeof window !== "undefined" && window.innerWidth < 768
             ? `center ${scrollY * 0.1}px`
@@ -337,7 +338,7 @@ export default function VrVolunteerSystem() {
 
           {/* Left — image */}
           <div className="flex flex-col justify-center self-stretch">
-            <img
+            <ResponsiveImage
               src="/oceanus-intro.webp"
               alt="OCEANUS AR glasses render"
               className="w-full"
@@ -432,7 +433,7 @@ export default function VrVolunteerSystem() {
               </div>
             </div>
             <div className="mt-[24px] flex flex-col gap-[8px]">
-              <img src="/oceanus-system-comparison.webp" alt="Current vs future volunteer system" className="w-full block" />
+              <ResponsiveImage src="/oceanus-system-comparison.webp" alt="Current vs future volunteer system" className="w-full block" />
               <p className="font-futura-heavy text-[11px] opacity-30 text-black">
                 Current six-step pipeline vs. OCEANUS three-step AR-enabled flow
               </p>
@@ -498,10 +499,10 @@ export default function VrVolunteerSystem() {
             </div>
             <div className="mt-[24px] flex flex-col gap-[16px]">
               <div>
-                <img src="/oceanus-research-analysis-1.webp" alt="Sea level rising analysis" className="w-full block" />
-                <img src="/oceanus-research-analysis-2.webp" alt="Sea level rising analysis" className="w-full block" />
+                <ResponsiveImage src="/oceanus-research-analysis-1.webp" alt="Sea level rising analysis" className="w-full block" />
+                <ResponsiveImage src="/oceanus-research-analysis-2.webp" alt="Sea level rising analysis" className="w-full block" />
               </div>
-              <img src="/oceanus-research-thames.webp" alt="London Thames flood history and data" className="w-full block" />
+              <ResponsiveImage src="/oceanus-research-thames.webp" alt="London Thames flood history and data" className="w-full block" />
               <p className="font-futura-heavy text-[11px] opacity-30 text-black">London Thames flood history and data visualisation</p>
             </div>
           </section>
@@ -565,7 +566,7 @@ export default function VrVolunteerSystem() {
               </div>
             </div>
             <div className="mt-[24px] flex flex-col gap-[8px]">
-              <img src="/oceanus-scenario-matrix.webp" alt="Futures cone scenario matrix" className="w-full block" />
+              <ResponsiveImage src="/oceanus-scenario-matrix.webp" alt="Futures cone scenario matrix" className="w-full block" />
               <p className="font-futura-heavy text-[11px] opacity-30 text-black">Futures cone scenario matrix — London 2070–2080</p>
             </div>
           </section>
@@ -621,7 +622,7 @@ export default function VrVolunteerSystem() {
               </div>
             </div>
             <div className="mt-[24px] flex flex-col gap-[8px]">
-              <img src="/oceanus-issue-stakeholders.webp" alt="Stakeholder analysis diagram" className="w-full block" />
+              <ResponsiveImage src="/oceanus-issue-stakeholders.webp" alt="Stakeholder analysis diagram" className="w-full block" />
               <p className="font-futura-heavy text-[11px] opacity-30 text-black">Stakeholder relationship map — 2021 flood incident</p>
             </div>
           </section>
@@ -734,8 +735,8 @@ export default function VrVolunteerSystem() {
               </div>
             </div>
             <div className="mt-[24px] flex flex-col gap-[16px]">
-              <img src="/oceanus-glasses-render-2.webp" alt="AR glasses hardware render" className="w-full block" />
-              <img src="/oceanus-glasses-diagram.webp" alt="AR glasses internal and external display system" className="w-full block" />
+              <ResponsiveImage src="/oceanus-glasses-render-2.webp" alt="AR glasses hardware render" className="w-full block" />
+              <ResponsiveImage src="/oceanus-glasses-diagram.webp" alt="AR glasses internal and external display system" className="w-full block" />
               <p className="font-futura-heavy text-[11px] opacity-30 text-black">OCEANUS AR glasses — internal and external display system diagram</p>
             </div>
           </section>
@@ -771,7 +772,7 @@ export default function VrVolunteerSystem() {
               </div>
             </div>
             <div className="mt-[24px] flex flex-col gap-[8px]">
-              <img src="/oceanus-arflow-overview.webp" alt="AR user flow overview" className="w-full block" />
+              <ResponsiveImage src="/oceanus-arflow-overview.webp" alt="AR user flow overview" className="w-full block" />
               <p className="font-futura-heavy text-[11px] opacity-30 text-black">Complete AR user flow — Medical Treatment mission</p>
             </div>
 
@@ -786,7 +787,7 @@ export default function VrVolunteerSystem() {
             <div className="mt-[24px] flex flex-col gap-[8px]">
               {arFlowRow1.map(({ src, caption }) => (
                 <div key={src} className="relative overflow-hidden">
-                  <img src={`/${src}`} alt={caption} className="w-full block" />
+                  <ResponsiveImage src={`/${src}`} alt={caption} className="w-full block" />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent px-[10px] pb-[8px] pt-[20px]">
                     <p className="font-futura-medium text-[9px] tracking-[0.1em] uppercase text-white/80">{caption}</p>
                   </div>
@@ -804,7 +805,7 @@ export default function VrVolunteerSystem() {
             <div className="mt-[24px] flex flex-col gap-[8px]">
               {arFlowRow2.map(({ src, caption }) => (
                 <div key={src} className="relative overflow-hidden">
-                  <img src={`/${src}`} alt={caption} className="w-full block" />
+                  <ResponsiveImage src={`/${src}`} alt={caption} className="w-full block" />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent px-[10px] pb-[8px] pt-[20px]">
                     <p className="font-futura-medium text-[9px] tracking-[0.1em] uppercase text-white/80">{caption}</p>
                   </div>

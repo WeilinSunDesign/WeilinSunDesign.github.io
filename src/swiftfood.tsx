@@ -1,3 +1,4 @@
+import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "./components/Header";
@@ -154,7 +155,7 @@ function ImagePlaceholder({ filename, caption, ratio = "auto" }: { filename: str
           <p className="type-eyebrow text-black/25">{filename}</p>
         </div>
       ) : (
-        <img
+        <ResponsiveImage
           src={`/${filename}`}
           alt={caption || filename}
           className="w-full object-cover"
@@ -338,11 +339,11 @@ export default function SwiftFood() {
           reads clearly over the image. No border below.
           Chips: filled with bg-my-bg.
       ══════════════════════════════════════════════ */}
-      <section
+      <section className="responsive-background"
         style={{
           position:           "relative",
           height:             "100svh",
-          backgroundImage:    "url(/sfbg.webp)",
+          ...responsiveBackground("/sfbg.webp"),
           backgroundSize:     "cover",
           backgroundPosition: typeof window !== "undefined" && window.innerWidth < 768
             ? `center ${scrollY * 0.1}px`
@@ -427,7 +428,7 @@ export default function SwiftFood() {
 
           {/* Left — image */}
           <div className="flex flex-col justify-center self-stretch">
-            <img
+            <ResponsiveImage
               src="/sfintro.webp"
               alt="SwiftFood app on device mockups"
               className="w-full"
@@ -540,7 +541,7 @@ export default function SwiftFood() {
                   { title: "Cross-functional Integrator", body: "Turned business and operational constraints into product decisions.", icon: "/icons/icon-bridge.svg" },
                 ].map(({ title, body, icon }) => (
                   <div key={title} className="border border-black/15 px-[12px] py-[10px] flex items-center gap-[10px]">
-                    <img src={icon} alt="" className="w-[36px] h-[36px] flex-shrink-0" style={{ filter: "brightness(0)", opacity: 0.6 }} />
+                    <ResponsiveImage src={icon} alt="" className="w-[36px] h-[36px] flex-shrink-0" style={{ filter: "brightness(0)", opacity: 0.6 }} />
                     <div>
                       <p className="type-body-sm mb-[2px]">{title}</p>
                       <p className="font-futura-medium text-[11px] leading-relaxed text-black/50">{body}</p>
@@ -560,7 +561,7 @@ export default function SwiftFood() {
                 { title: "Cross-functional Integrator", body: "Turned business and operational constraints into product decisions.", icon: "/icons/icon-bridge.svg" },
               ].map(({ title, body, icon }) => (
                 <div key={title} className="border border-black/15 px-[12px] py-[10px] flex items-start gap-[10px]">
-                  <img src={icon} alt="" className="w-[28px] h-[28px] flex-shrink-0 mt-[1px]" style={{ filter: "brightness(0)", opacity: 0.6 }} />
+                  <ResponsiveImage src={icon} alt="" className="w-[28px] h-[28px] flex-shrink-0 mt-[1px]" style={{ filter: "brightness(0)", opacity: 0.6 }} />
                   <div>
                     <p className="type-body-sm mb-[2px]">{title}</p>
                     <p className="font-futura-medium text-[11px] leading-relaxed text-black/50">{body}</p>

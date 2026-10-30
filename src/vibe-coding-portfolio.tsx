@@ -1,3 +1,4 @@
+import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
 import { useEffect, useRef, useState } from "react";
 import "./vibe-coding-workflow.css";
 import Header from "./components/Header";
@@ -155,11 +156,11 @@ export default function VibeCodingPortfolio() {
       </div>
 
       {/* ── SCREEN 1: HERO ───────────────────────────────────────────────────── */}
-      <section
+      <section className="responsive-background"
         style={{
           position: "relative",
           height: "100svh",
-          backgroundImage: "url(/portfolio-build-bg.webp)",
+          ...responsiveBackground("/portfolio-build-bg.webp"),
           backgroundSize: "cover",
           backgroundPosition:
             typeof window !== "undefined" && window.innerWidth < 768
@@ -238,7 +239,7 @@ export default function VibeCodingPortfolio() {
 
           {/* Left — intro image */}
           <div className="flex flex-col justify-center self-stretch">
-            <img
+            <ResponsiveImage
               src="/portfolio-build-intro.webp"
               alt="Portfolio build process"
               className="w-full h-full object-cover"
@@ -301,7 +302,7 @@ export default function VibeCodingPortfolio() {
             <div className="vf-left">
               <div className="vf-spine">
                 <div className="vf-badge">
-                  <img src="/figma-logo.png" alt="Figma" width={56} height={56} style={{ objectFit: "contain" }} />
+                  <ResponsiveImage src="/figma-logo.png" alt="Figma" width={56} height={56} style={{ objectFit: "contain" }} />
                 </div>
                 <div className="vf-line" />
               </div>
@@ -312,7 +313,7 @@ export default function VibeCodingPortfolio() {
               </div>
             </div>
             <div className="vf-img">
-              <img src="/workflow-1-figma.webp" alt="Figma design workspace" />
+              <ResponsiveImage src="/workflow-1-figma.webp" alt="Figma design workspace" />
               <p className="vf-caption">All four pages fully designed in Figma before writing a single line of code</p>
             </div>
           </div>
@@ -322,7 +323,7 @@ export default function VibeCodingPortfolio() {
             <div className="vf-left">
               <div className="vf-spine">
                 <div className="vf-badge">
-                  <img src="/google-ai-studio-logo.png" alt="Google AI Studio" width={56} height={56} style={{ objectFit: "contain" }} />
+                  <ResponsiveImage src="/google-ai-studio-logo.png" alt="Google AI Studio" width={56} height={56} style={{ objectFit: "contain" }} />
                 </div>
                 <div className="vf-line" />
               </div>
@@ -333,7 +334,7 @@ export default function VibeCodingPortfolio() {
               </div>
             </div>
             <div className="vf-img">
-              <img src="/workflow-2-ai-studio.webp" alt="Google AI Studio code generation" />
+              <ResponsiveImage src="/workflow-2-ai-studio.webp" alt="Google AI Studio code generation" />
               <p className="vf-caption">AI Studio generating a complete React codebase from the design spec</p>
             </div>
           </div>
@@ -343,7 +344,7 @@ export default function VibeCodingPortfolio() {
             <div className="vf-left">
               <div className="vf-spine">
                 <div className="vf-badge">
-                  <img src="/github-logo.png" alt="GitHub" width={56} height={56} style={{ objectFit: "contain" }} />
+                  <ResponsiveImage src="/github-logo.png" alt="GitHub" width={56} height={56} style={{ objectFit: "contain" }} />
                 </div>
                 <div className="vf-line" />
               </div>
@@ -364,7 +365,7 @@ export default function VibeCodingPortfolio() {
               </div>
             </div>
             <div className="vf-img">
-              <img src="/workflow-3-github.webp" alt="GitHub repository and local dev server" />
+              <ResponsiveImage src="/workflow-3-github.webp" alt="GitHub repository and local dev server" />
               <p className="vf-caption">Code exported to GitHub, then cloned and running locally via npm run dev</p>
             </div>
           </div>
@@ -374,8 +375,8 @@ export default function VibeCodingPortfolio() {
             <div className="vf-left">
               <div className="vf-spine">
                 <div className="vf-badge" style={{ flexDirection: "column", gap: "4px", height: "auto" }}>
-                  <img src="/vscode-logo.png" alt="VS Code" width={40} height={40} style={{ objectFit: "contain" }} />
-                  <img src="/claude-logo.png" alt="Claude Code" width={40} height={40} style={{ objectFit: "contain" }} />
+                  <ResponsiveImage src="/vscode-logo.png" alt="VS Code" width={40} height={40} style={{ objectFit: "contain" }} />
+                  <ResponsiveImage src="/claude-logo.png" alt="Claude Code" width={40} height={40} style={{ objectFit: "contain" }} />
                 </div>
                 <div className="vf-line" />
               </div>
@@ -386,7 +387,7 @@ export default function VibeCodingPortfolio() {
               </div>
             </div>
             <div className="vf-img">
-              <img src="/workflow-4-claude-code.webp" alt="VS Code and Claude Code refinement" />
+              <ResponsiveImage src="/workflow-4-claude-code.webp" alt="VS Code and Claude Code refinement" />
               <p className="vf-caption">Claude Code reading the project files and making precise edits against the Figma spec</p>
             </div>
           </div>
@@ -396,7 +397,7 @@ export default function VibeCodingPortfolio() {
             <div className="vf-left">
               <div className="vf-spine">
                 <div className="vf-badge">
-                  <img src="/github-logo.png" alt="GitHub Pages" width={56} height={56} style={{ objectFit: "contain" }} />
+                  <ResponsiveImage src="/github-logo.png" alt="GitHub Pages" width={56} height={56} style={{ objectFit: "contain" }} />
                 </div>
               </div>
               <div className="vf-body">

@@ -1,3 +1,4 @@
+import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "./components/Header";
@@ -277,12 +278,12 @@ export default function HealthTechPage() {
       {/* ══════════════════════════════════════════════
           SCREEN 1 — HERO
       ══════════════════════════════════════════════ */}
-      <section
+      <section className="responsive-background"
         ref={heroRef}
         style={{
           position:           "relative",
           height:             "100svh",
-          backgroundImage:    "url(/htbg.webp)",
+          ...responsiveBackground("/htbg.webp"),
           backgroundSize:     "cover",
           backgroundPosition: "center 0px",
           backgroundRepeat:   "no-repeat",
@@ -357,7 +358,7 @@ export default function HealthTechPage() {
 
           {/* Left — image */}
           <div className="flex flex-col justify-center self-stretch">
-            <img
+            <ResponsiveImage
               src="/htintro.webp"
               alt="HealthTech data visualisation"
               className="w-full"
@@ -403,7 +404,7 @@ export default function HealthTechPage() {
             <div className="flex flex-col gap-[24px]">
               {caseStudyImagesBefore.map((img) => (
                 <div key={img.id} id={img.id} className="w-full">
-                  <img
+                  <ResponsiveImage
                     src={img.src}
                     alt={img.label}
                     loading="lazy"
@@ -450,7 +451,7 @@ export default function HealthTechPage() {
                   {/* Right — images only */}
                   <div className="flex gap-[12px] items-start">
                     {item.images.map((src) => (
-                      <img
+                      <ResponsiveImage
                         key={src}
                         src={src}
                         alt={item.title}

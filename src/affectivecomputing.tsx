@@ -1,3 +1,4 @@
+import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "./components/Header";
@@ -90,7 +91,7 @@ function ImagePlaceholder({ filename, caption, ratio = "16/9" }: { filename: str
           <p className="type-eyebrow text-black/25">{filename}</p>
         </div>
       ) : (
-        <img
+        <ResponsiveImage
           src={`/${filename}`}
           alt={caption || filename}
           className="w-full h-auto block"
@@ -262,11 +263,11 @@ export default function AffectiveComputingPage() {
       {/* ══════════════════════════════════════════════
           SCREEN 1 — HERO
       ══════════════════════════════════════════════ */}
-      <section
+      <section className="responsive-background"
         style={{
           position:           "relative",
           height:             "100svh",
-          backgroundImage:    "url(/slbg.png)",
+          ...responsiveBackground("/slbg.png"),
           backgroundSize:     "cover",
           backgroundPosition: typeof window !== "undefined" && window.innerWidth < 768
             ? `center ${scrollY * 0.1}px`
@@ -343,7 +344,7 @@ export default function AffectiveComputingPage() {
 
           {/* Left — image */}
           <div className="flex flex-col justify-center self-stretch">
-            <img
+            <ResponsiveImage
               src="/slintro.png"
               alt="Affective computing research overview"
               className="w-full"

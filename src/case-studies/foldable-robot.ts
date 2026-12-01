@@ -2,6 +2,13 @@ import type { CaseStudyContent } from "./types";
 
 const content: CaseStudyContent = {
   title: "OrigamiBoticsKit",
+  fullScreenHero: {
+    background: "foldablerobot.webp",
+    introImage: {
+      src: "origamibotics-kit-intro.webp",
+      alt: "Laser-cut paper, control lines, servos, and an Arduino Uno laid out for the kit.",
+    },
+  },
   heroTags: ["Physical Computing", "Robotics", "STEAM Education"],
   intro: [
     {

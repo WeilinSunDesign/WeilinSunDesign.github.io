@@ -2,6 +2,7 @@ import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveIm
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Header from "./components/Header";
+import CaseStudyHero from "./components/CaseStudyHero";
 import { registry } from "./case-studies/registry";
 import type { Block, Section } from "./case-studies/types";
 
@@ -177,6 +178,7 @@ export default function CaseStudyPage() {
   const [activeSection, setActiveSection] = useState("");
   const [navVisible,    setNavVisible]    = useState(false);
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  const introRef = useRef<HTMLElement>(null);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -203,7 +205,11 @@ export default function CaseStudyPage() {
       if (el) { sectionRefs.current[s.id] = el; observer.observe(el); }
     });
 
-    const handleScroll = () => setNavVisible(window.scrollY > 200);
+    const handleScroll = () => {
+      const introBottom = introRef.current?.getBoundingClientRect().bottom;
+      setNavVisible(introBottom === undefined ? window.scrollY > 200 : introBottom <= 64);
+    };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
@@ -231,8 +237,12 @@ export default function CaseStudyPage() {
   }
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-my-bg text-black flex flex-col font-serif">
-      <Header />
+    <div className="min-h-screen w-full overflow-x-clip bg-my-bg text-black flex flex-col font-serif">
+      {content.fullScreenHero ? (
+        <div className="fixed top-0 left-0 right-0 z-50">
+          <Header right="projects" />
+        </div>
+      ) : <Header />}
 
       <SidebarNav
         sections={content.sections}
@@ -241,8 +251,35 @@ export default function CaseStudyPage() {
         onNavigate={scrollTo}
       />
 
-      {/* ── Hero ───────────────────────────────────────────────────────────── */}
-      <section
+      {content.fullScreenHero ? (
+        <>
+          <CaseStudyHero
+            title={content.title}
+            tags={content.heroTags}
+            background={`/${content.fullScreenHero.background}`}
+          />
+          <section ref={introRef} className="flex flex-col pb-[56px] md:pb-[80px]">
+            <div className="flex flex-col md:grid md:grid-cols-2 px-[24px] md:px-[96px]">
+              <div className="flex flex-col justify-center self-stretch">
+                <ResponsiveImage
+                  src={`/${content.fullScreenHero.introImage.src}`}
+                  alt={content.fullScreenHero.introImage.alt}
+                  className="block w-full"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                />
+              </div>
+              <dl className="flex flex-col justify-center py-[28px] md:pt-[112px] md:pb-[72px] md:pl-[48px]">
+                {content.intro.map(({ label, value }) => (
+                  <div key={label} className="grid grid-cols-[100px_1fr] md:grid-cols-[130px_1fr] gap-x-[10px] md:gap-x-[14px] py-[12px] md:py-[20px] border-b border-black/12 last:border-b-0 items-start">
+                    <dt className="type-eyebrow md:text-[14px] leading-relaxed pt-[2px]">{label}</dt>
+                    <dd className="font-futura-medium text-[13px] md:text-[15px] leading-relaxed text-black">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        </>
+      ) : <section
         className="responsive-background relative w-full overflow-hidden"
         style={
           content.heroBackground
@@ -282,7 +319,7 @@ export default function CaseStudyPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── Sections ───────────────────────────────────────────────────────── */}
       <div className="flex-1 w-full max-w-[860px] mx-auto px-[24px] md:px-[48px] xl:px-0 pb-[96px]">

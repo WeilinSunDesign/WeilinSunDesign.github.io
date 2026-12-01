@@ -1,4 +1,5 @@
-import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
+import ResponsiveImage from "./components/ResponsiveImage";
+import CaseStudyHero from "./components/CaseStudyHero";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "./components/Header";
@@ -264,29 +265,9 @@ function SidebarNav({
 // ── Page ───────────────────────────────────────────────────────────────────────
 
 export default function SwiftFood() {
-  const [scrollY, setScrollY]         = useState(0);
   const [activeSection, setActive]    = useState(navSections[0].id);
   const [showSidebar, setShowSidebar] = useState(false);
-  const [titleH, setTitleH]           = useState(0);
   const caseStudyRef                  = useRef<HTMLDivElement>(null);
-  const titleBlockRef                 = useRef<HTMLDivElement>(null);
-
-  // Scroll → parallax value + arrow visibility
-  useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Measure sticky title block height so intro can fill exactly 100svh - titleH
-  useEffect(() => {
-    const measure = () => {
-      if (titleBlockRef.current) setTitleH(titleBlockRef.current.offsetHeight);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
 
   // Sidebar: show only when intro section is completely off screen (scrolled past),
   // hide again if user scrolls back up and intro re-enters the viewport.
@@ -332,94 +313,20 @@ export default function SwiftFood() {
         <Header right="projects" />
       </div>
 
-      {/* ══════════════════════════════════════════════
-          SCREEN 1 — HERO
-          Full-viewport. swiftfood.png is the background.
-          Title row: bg-my-bg background on the text so it
-          reads clearly over the image. No border below.
-          Chips: filled with bg-my-bg.
-      ══════════════════════════════════════════════ */}
-      <section className="responsive-background"
-        style={{
-          position:           "relative",
-          height:             "100svh",
-          ...responsiveBackground("/sfbg.webp"),
-          backgroundSize:     "cover",
-          backgroundPosition: typeof window !== "undefined" && window.innerWidth < 768
-            ? `center ${scrollY * 0.1}px`
-            : `center ${scrollY * 0.22}px`,
-          backgroundRepeat:   "no-repeat",
-        }}
-      >
-
-        {/* Sticky title block — stays put while image parallaxes under it */}
-        <div ref={titleBlockRef} className="sticky top-[48px] md:top-[64px] px-[24px] md:px-[48px] xl:px-[80px] pt-[20px] md:pt-[28px] pb-[16px] md:pb-[22px]">
-          {/* H1 — bg-my-bg fills behind the text for readability */}
-          <h1
-            className="font-inria-serif leading-[0.95] tracking-tighter text-black bg-my-bg"
-            style={{
-              fontSize: "clamp(1.5rem, 3.8vw, 4.2rem)",
-              paddingLeft:  "4px",
-              paddingRight: "4px",
-              display: "inline",
-              marginBottom: "0",
-            }}
-          >
-            Multi-sided Marketplace Platform for Food Delivery
-          </h1>
-
-          {/* Chips — filled with bg-my-bg */}
-          <div className="flex flex-wrap gap-2 mt-[20px] md:mt-[32px]">
-            {heroTags.map((t) => (
-              <span
-                key={t}
-                className="inline-flex rounded-full border border-black px-3 py-1 type-chip text-black bg-my-bg"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Down arrow — visible only at scroll=0, hides the moment user scrolls */}
-        <button
-          onClick={() => {
-            const headerH = window.innerWidth >= 768 ? 64 : 48;
-            window.scrollTo({ top: window.innerHeight - titleH - headerH, behavior: "smooth" });
-          }}
-          aria-label="Scroll down"
-          className="absolute left-1/2 -translate-x-1/2 bottom-[28px] flex items-center justify-center rounded-full bg-my-bg border border-black/25 group hover:border-brand transition-colors duration-200"
-          style={{
-            width: "44px", height: "44px", cursor: "pointer",
-            opacity: scrollY > 0 ? 0 : 1,
-            pointerEvents: scrollY > 0 ? "none" : "auto",
-            transition: "opacity 0.3s ease",
-          }}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-black/60 group-hover:text-brand transition-colors duration-200"
-          >
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
-        </button>
-      </section>
+      <CaseStudyHero
+        title="Multi-sided Marketplace Platform for Food Delivery"
+        tags={heroTags}
+        background="/sfbg.webp"
+      />
 
       {/* ══════════════════════════════════════════════
           SCREEN 2 — PROJECT INTRO
-          Exactly one viewport tall. No outer borders,
+          No outer borders,
           no centre divider.
           Left: image at its natural ratio (contain).
           Right: detail table with dividers between rows.
       ══════════════════════════════════════════════ */}
-      {/* Mobile: auto height, single column. md+: calc(100svh - titleH), two-column. */}
+      {/* Stack the image and details on narrow screens. */}
       <section
         ref={introRef}
         className="flex flex-col pb-[56px] md:pb-[80px]"

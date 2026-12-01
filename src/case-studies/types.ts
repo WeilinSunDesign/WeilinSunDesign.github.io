@@ -30,6 +30,10 @@ export interface Section {
 export interface CaseStudyContent {
   title: string;
   heroBackground?: string;  // filename in /public, e.g. "project-bg.webp"
+  fullScreenHero?: {
+    background: string;
+    introImage: { src: string; alt: string };
+  };
   heroTags: string[];        // pill tags in hero, e.g. ["UX Design", "Mobile"]
   intro: {
     label: string;           // e.g. "Overview:"

@@ -146,12 +146,12 @@ export const projects: Project[] = [
   },
   {
     slug: "foldable-robot",
-    title: "Foldable Robot",
+    title: "OrigamiBoticsKit — Foldable Robot",
     coverImage: "/foldablerobot.webp",
     year: "2024",
     chips: ["Physical Computing", "Robotics", "Prototype"],
     section: "creative-coding",
-    pageType: null,
+    pageType: "generic",
   },
   // ── Other ─────────────────────────────────────────────────────────────────
   {
@@ -174,5 +174,5 @@ export const carouselImages = [
   { img: "./volunteer.webp",     title: "AR Future Volunteer System",                       slug: "volunteer"     },
   { img: "./vrlibrary.webp",     title: "VR Library of Language Preservation",              slug: "vrlibrary"     },
   { img: "./cardgame.webp",      title: "Culture Meme Master",                              slug: "cardgame"      },
-  { img: "./foldablerobot.webp", title: "Foldable Robot",                                   slug: "foldablerobot" },
+  { img: "./foldablerobot.webp", title: "OrigamiBoticsKit — Foldable Robot",                 slug: "foldable-robot" },
 ];

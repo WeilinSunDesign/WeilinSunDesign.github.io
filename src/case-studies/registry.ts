@@ -10,10 +10,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { CaseStudyContent } from "./types";
-
-// ── Add your imports here ────────────────────────────────────────────────────
-// import myProject from "./my-project";
+import foldableRobot from "./foldable-robot";
 
 export const registry: Record<string, CaseStudyContent> = {
-  // "my-project": myProject,
+  "foldable-robot": foldableRobot,
 };

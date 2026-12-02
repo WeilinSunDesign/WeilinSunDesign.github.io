@@ -5,59 +5,166 @@ const content: CaseStudyContent = {
   heroBackground: "cmm-intro.webp",
   heroTags: ["Game Design", "Service Design", "Cross-Cultural Exchange"],
   intro: [
-    { label: "Overview:", value: "A multiplayer card game and campus service concept designed to help international students start conversations across cultures." },
-    { label: "My Role:", value: "Research synthesis, game mechanics and playtesting, service blueprint, and ethical safeguards" },
+    { label: "Overview:", value: "A tabletop game that gives international students a reason to start talking, with a campus service concept that gives them a reason to meet again." },
+    { label: "My Role:", value: "Workshop synthesis, game mechanics and playtesting, service blueprint, and ethical safeguards" },
     { label: "Team:", value: "Feng Pan, Weilin Sun, Trisha Mehta, Peiyun Wu, and Min Zhou" },
     { label: "Year:", value: "2023" },
   ],
   sections: [
     {
-      id: "s-overview",
-      navLabel: "01 — Overview",
-      heading: "01 — Overview",
+      id: "s-campus",
+      navLabel: "01 — Meeting on campus",
+      heading: "01 — Meeting on campus",
       blocks: [
-        { type: "paragraph-key", text: "How might a face-to-face card game help international students find something to talk about with people they have just met?" },
-        { type: "paragraph", text: "We explored how university orientation could help international students in the UK build social connections. Culture Meme Master uses cultural references, humour, and a shared game to give students an easy way into conversation. We also proposed follow-up activities so people could meet again after a session." },
-        { type: "image", src: "cmm-intro.webp", caption: "Culture Meme Master project artwork." },
-        { type: "subhead", text: "My contribution" },
-        { type: "paragraph", text: "I synthesised the workshops, iterated the game rules across 12 documented tests, and mapped the service and its ethical risks. Teammates led card content development, the country colour frames, and the visual identity." },
+        {
+          type: "paragraph-key",
+          text: "A welcome session gives new students information about campus. How could it also give them a reason to talk to each other?",
+        },
+        {
+          type: "paragraph",
+          text: "Our team explored social isolation among international students in the UK, with a particular focus on Asian students. We designed an in-person game where a turn gives players a shared topic and a natural opening to ask a question, tell a story, or compare experiences.",
+        },
+        {
+          type: "image",
+          src: "cmm-playtest.webp",
+          caption: "An in-person session with the printed cards and scoring tokens.",
+        },
+        {
+          type: "subhead",
+          text: "My contribution",
+        },
+        {
+          type: "paragraph",
+          text: "I translated the workshop findings into design priorities, iterated the rules through 12 documented tests, and mapped the service and its ethical risks. My teammates led card content development, the country colour frames, and the visual identity.",
+        },
       ],
     },
     {
-      id: "s-research",
-      navLabel: "02 — Research",
-      heading: "02 — Research",
+      id: "s-cards",
+      navLabel: "02 — From stories to cards",
+      heading: "02 — From stories to cards",
       blocks: [
-        { type: "paragraph", text: "A support-group workshop surfaced stereotypes and culture shock as barriers to connecting. A cultural-sharing workshop highlighted another practical barrier: students did not always have an obvious topic in common. We used examples shared by participants to identify material that could prompt conversation at the table." },
-        { type: "image", src: "cmm-workshops.webp", caption: "Co-creation workshop synthesis, from barriers to examples of card content." },
-        { type: "paragraph", text: "Cultural Cards drew on things participants valued or felt proud of in their cultures. Lingo Cards used humour around customs, food, and everyday behaviour. Sourcing ideas from participants helped us ground the cards in their experiences and made review of sensitive content part of the design." },
+        {
+          type: "paragraph",
+          text: "In a support-group workshop, students talked about stereotypes and culture shock. In a cultural-sharing workshop, they shared things they valued in their own cultures. Together, the sessions identified a barrier the game could address directly: students often lacked an obvious topic in common.",
+        },
+        {
+          type: "image",
+          src: "cmm-workshops.webp",
+          caption: "The workshop synthesis connects barriers to examples of Cultural and Lingo Cards.",
+        },
+        {
+          type: "paragraph",
+          text: "The team turned workshop prompts into two kinds of cards. Cultural Cards featured subjects participants took pride in, such as food, art, and landmarks. Lingo Cards used jokes about customs and everyday habits to open up a conversation about familiar assumptions.",
+        },
+        {
+          type: "paragraph",
+          text: "Early cards relied on pictures, which were hard to interpret if a player did not recognise the reference. The team added short labels and made the Cultural Card artwork replaceable, so new contributions could fit the same card format.",
+        },
+        {
+          type: "image",
+          src: "cmm-card-iterations.webp",
+          caption: "The card iteration adds context to an unfamiliar landmark and shows how two contributions can use the same frame.",
+        },
       ],
     },
     {
-      id: "s-decisions",
-      navLabel: "03 — Key Decisions",
-      heading: "03 — Key Decisions",
+      id: "s-play",
+      navLabel: "03 — Around the table",
+      heading: "03 — Around the table",
       blocks: [
-        { type: "subhead", text: "Use early playtests to fix pacing and fairness" },
-        { type: "paragraph", text: "In the first test, players dropped out quickly. We introduced a three-point starting score and changed the penalty for drawing a stereotype card about your own country from losing points to missing a turn. Later tests showed that a two-point bonus for drawing a Cultural Card about your own country could end the game too quickly, so we reduced it to one point." },
-        { type: "image", src: "cmm-playtest.webp", caption: "Players try the printed cards and scoring tokens during a tabletop session." },
-        { type: "subhead", text: "Adjust the end condition for larger groups" },
-        { type: "paragraph", text: "The three-player variant had fewer tactical options late in the game. In five-player tests, an eight-point threshold produced a long endgame, while seven points pushed players toward similar blocking moves. In Test 12, the session ended once any two players had finished, whether they reached the winning score or were eliminated." },
-        { type: "decision", text: "Keep the rules simple enough that the table has room for jokes, questions, and stories. The conversations players started during testing shaped the proposed follow-up activities." },
-        { type: "subhead", text: "Design the service and safeguards around the game" },
-        { type: "paragraph", text: "I mapped the Culture + Labs service from sign-up and hosted play through follow-up activities and feedback. We proposed workshop review and rotation of sensitive cards, review by people outside the immediate design group, and a moderator who could respond to harmful behaviour at the table." },
-        { type: "image", src: "cmm-blueprint.webp", caption: "Service blueprint showing participant actions, visible hosting work, backstage coordination, and supporting processes." },
+        {
+          type: "paragraph-key",
+          text: "Each turn brings a cultural prompt into play and can affect another player's score, giving both people a reason to engage with the card.",
+        },
+        {
+          type: "paragraph",
+          text: "In the documented rules, each player begins with three cards and three points. Players pass one unwanted card clockwise before the first turn, then draw and play one card on their turn. The country label and score symbol tell players who is affected and how the score can change. A rules card keeps the starting setup and end conditions at the table.",
+        },
+        {
+          type: "decision",
+          text: "The points give players a reason to pay attention to each other's turns. During playtesting, it was the cultural references and jokes that people picked up and talked about afterwards.",
+        },
       ],
     },
     {
-      id: "s-outcome",
-      navLabel: "04 — Outcome",
-      heading: "04 — Outcome",
+      id: "s-iteration",
+      navLabel: "04 — Twelve rounds",
+      heading: "04 — Twelve rounds of playtesting",
       blocks: [
-        { type: "paragraph-key", text: "The project delivered a printed card game prototype, a playtested ruleset, and a blueprint for running sessions on campus." },
-        { type: "image", src: "cmm-prototype.webp", caption: "The printed prototype and card sets from the group presentation." },
-        { type: "paragraph", text: "In Test 8, players used all the cards and the outcome was decided in the final round. The five-player Test 12 lasted about ten minutes with the revised end condition. Playtesters described the rules as easy to understand and reported that the game could play out differently from one session to another." },
-        { type: "paragraph", text: "The campus service and moderation process were proposed. A next step would be to run a hosted session with the card review and moderation procedures in place, then see whether players choose to join a follow-up activity." },
+        {
+          type: "subhead",
+          text: "Early exits and runaway scores",
+        },
+        {
+          type: "paragraph",
+          text: "Players dropped out early in the first test. We introduced a three-point starting score and tested a missed turn in place of a point deduction when a player drew a stereotype card about their own country. Later, drawing two Cultural Cards about one's own country in succession could end a game too quickly, so we cut that bonus from two points to one.",
+        },
+        {
+          type: "subhead",
+          text: "The end condition mattered more than the target score",
+        },
+        {
+          type: "paragraph",
+          text: "Test 8 used the full deck and was decided in the last round. The three-player variant then lost variety late in the game. In the five-player variant, eight points produced a long endgame, while seven points encouraged players to repeat the same blocking move.",
+        },
+        {
+          type: "decision",
+          text: "In the five-player Test 12, we kept the eight-point target and ended play once any two players had finished, including eliminations at zero. This run lasted just over ten minutes.",
+        },
+        {
+          type: "image",
+          src: "cmm-prototype.webp",
+          caption: "Printed prototypes, country card sets, and scoring tokens from the group presentation.",
+        },
+      ],
+    },
+    {
+      id: "s-follow-up",
+      navLabel: "05 — After the game",
+      heading: "05 — After the game",
+      blocks: [
+        {
+          type: "paragraph-key",
+          text: "The card that starts a conversation can also suggest a reason to meet again.",
+        },
+        {
+          type: "paragraph",
+          text: "We proposed activities tied to the cards players had just used. A food card could lead to cooking together, a craft card to a workshop, or an art card to a gallery visit. In the Culture + Labs blueprint, I mapped how students would find a session, play with a host, join a follow-up activity, and leave feedback. The blueprint also showed what campus organisers and student groups would need to coordinate.",
+        },
+        {
+          type: "image",
+          src: "cmm-follow-up-activities.webp",
+          caption: "Proposed activities pair landscape, craft, art, and food cards with a reason to meet again.",
+        },
+        {
+          type: "image",
+          src: "cmm-blueprint.webp",
+          caption: "The service blueprint connects registration, hosted gameplay, follow-up activities, and feedback.",
+        },
+        {
+          type: "subhead",
+          text: "Safeguards for hosted sessions",
+        },
+        {
+          type: "paragraph",
+          text: "We proposed reviewing sensitive cards in workshops, rotating the deck, and inviting independent reviewers to check how cultures were represented. During play, a host would be able to intervene or stop the game if someone used harmful language.",
+        },
+      ],
+    },
+    {
+      id: "s-evidence",
+      navLabel: "06 — What we learned",
+      heading: "06 — What we learned",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The prototype and the 12 tests gave us evidence about rule clarity and pacing. Players said the rules were easy to understand and that sessions could play out differently. The proposed campus service would need a separate pilot to see whether people actually meet again.",
+        },
+        {
+          type: "paragraph",
+          text: "I would use that pilot to observe which cards start conversations, where hosts need to intervene, and whether players choose to join an activity with someone they met at the table.",
+        },
       ],
     },
   ],

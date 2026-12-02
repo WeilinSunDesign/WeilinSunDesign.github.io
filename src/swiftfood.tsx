@@ -1,5 +1,6 @@
 import ResponsiveImage from "./components/ResponsiveImage";
 import CaseStudyHero from "./components/CaseStudyHero";
+import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "./components/Header";
@@ -319,48 +320,11 @@ export default function SwiftFood() {
         background="/sfbg.webp"
       />
 
-      {/* ══════════════════════════════════════════════
-          SCREEN 2 — PROJECT INTRO
-          No outer borders,
-          no centre divider.
-          Left: image at its natural ratio (contain).
-          Right: detail table with dividers between rows.
-      ══════════════════════════════════════════════ */}
-      {/* Stack the image and details on narrow screens. */}
-      <section
-        ref={introRef}
-        className="flex flex-col pb-[56px] md:pb-[80px]"
-      >
-        <div className="flex flex-col md:grid md:grid-cols-2 px-[24px] md:px-[96px]">
-
-          {/* Left — image */}
-          <div className="flex flex-col justify-center self-stretch">
-            <ResponsiveImage
-              src="/sfintro.webp"
-              alt="SwiftFood app on device mockups"
-              className="w-full"
-              style={{ display: "block" }}
-            />
-          </div>
-
-          {/* Right — project details */}
-          <div className="flex flex-col justify-center py-[28px] md:pt-[112px] md:pb-[72px] md:pl-[48px]">
-            {introDetails.map((item) => (
-              <div
-                key={item.label}
-                className="grid grid-cols-[100px_1fr] md:grid-cols-[130px_1fr] gap-x-[10px] md:gap-x-[14px] py-[12px] md:py-[20px] border-b border-black/12 last:border-b-0 items-start"
-              >
-                <p className="type-eyebrow md:text-[14px] leading-relaxed pt-[2px]">
-                  {item.label}
-                </p>
-                <p className="font-futura-medium text-[13px] md:text-[15px] leading-relaxed text-black">
-                  {item.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CaseStudyIntro
+        sectionRef={introRef}
+        image={{ src: "/sfintro.webp", alt: "SwiftFood app on device mockups" }}
+        details={introDetails}
+      />
 
       {/* ══════════════════════════════════════════════
           CASE STUDY SECTIONS
@@ -374,7 +338,7 @@ export default function SwiftFood() {
           onNavigate={scrollToSection}
         />
 
-        <div className="w-full px-[24px] md:px-[192px] pb-[80px]">
+        <CaseStudyBody wide>
 
           {/* 01 — Overview */}
           <section id="s-context" className="pb-[40px] md:pb-[56px] border-b border-black/15">
@@ -1201,7 +1165,7 @@ export default function SwiftFood() {
             </Link>
           </div>
 
-        </div>
+        </CaseStudyBody>
       </div>
     </div>
   );

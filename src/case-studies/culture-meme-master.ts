@@ -2,7 +2,13 @@ import type { CaseStudyContent } from "./types";
 
 const content: CaseStudyContent = {
   title: "Culture Meme Master",
-  heroBackground: "cmm-intro.webp",
+  fullScreenHero: {
+    background: "cmm-intro.webp",
+    introImage: {
+      src: "cmm-playtest.webp",
+      alt: "Players trying the printed Culture Meme Master cards and scoring tokens.",
+    },
+  },
   heroTags: ["Game Design", "Service Design", "Cross-Cultural Exchange"],
   intro: [
     { label: "Overview:", value: "A tabletop game that gives international students a reason to start talking, with a campus service concept that gives them a reason to meet again." },
@@ -23,11 +29,6 @@ const content: CaseStudyContent = {
         {
           type: "paragraph",
           text: "Our team explored social isolation among international students in the UK, with a particular focus on Asian students. We designed an in-person game where a turn gives players a shared topic and a natural opening to ask a question, tell a story, or compare experiences.",
-        },
-        {
-          type: "image",
-          src: "cmm-playtest.webp",
-          caption: "An in-person session with the printed cards and scoring tokens.",
         },
         {
           type: "subhead",

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Header from "./components/Header";
 import CaseStudyHero from "./components/CaseStudyHero";
+import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
 import { registry } from "./case-studies/registry";
 import type { Block, Section } from "./case-studies/types";
 
@@ -258,26 +259,11 @@ export default function CaseStudyPage() {
             tags={content.heroTags}
             background={`/${content.fullScreenHero.background}`}
           />
-          <section ref={introRef} className="flex flex-col pb-[56px] md:pb-[80px]">
-            <div className="flex flex-col md:grid md:grid-cols-2 px-[24px] md:px-[96px]">
-              <div className="flex flex-col justify-center self-stretch">
-                <ResponsiveImage
-                  src={`/${content.fullScreenHero.introImage.src}`}
-                  alt={content.fullScreenHero.introImage.alt}
-                  className="block w-full"
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                />
-              </div>
-              <dl className="flex flex-col justify-center py-[28px] md:pt-[112px] md:pb-[72px] md:pl-[48px]">
-                {content.intro.map(({ label, value }) => (
-                  <div key={label} className="grid grid-cols-[100px_1fr] md:grid-cols-[130px_1fr] gap-x-[10px] md:gap-x-[14px] py-[12px] md:py-[20px] border-b border-black/12 last:border-b-0 items-start">
-                    <dt className="type-eyebrow md:text-[14px] leading-relaxed pt-[2px]">{label}</dt>
-                    <dd className="font-futura-medium text-[13px] md:text-[15px] leading-relaxed text-black">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </section>
+          <CaseStudyIntro
+            sectionRef={introRef}
+            image={{ ...content.fullScreenHero.introImage, src: `/${content.fullScreenHero.introImage.src}` }}
+            details={content.intro}
+          />
         </>
       ) : <section
         className="responsive-background relative w-full overflow-hidden"
@@ -322,12 +308,14 @@ export default function CaseStudyPage() {
       </section>}
 
       {/* ── Sections ───────────────────────────────────────────────────────── */}
-      <div className="flex-1 w-full max-w-[860px] mx-auto px-[24px] md:px-[48px] xl:px-0 pb-[96px]">
-        {content.sections.map((section) => (
+      <CaseStudyBody wide={Boolean(content.fullScreenHero)}>
+        {content.sections.map((section, index) => (
           <section
             key={section.id}
             id={section.id}
-            className="pt-[64px] md:pt-[80px] scroll-mt-[80px]"
+            className={content.fullScreenHero && index === 0
+              ? "border-t border-black/15 pt-[8px] scroll-mt-[80px]"
+              : "pt-[64px] md:pt-[80px] scroll-mt-[80px]"}
           >
             {section.heading && (
               <p className="type-section-nav mb-[32px] md:mb-[48px]">
@@ -340,7 +328,7 @@ export default function CaseStudyPage() {
             ))}
           </section>
         ))}
-      </div>
+      </CaseStudyBody>
     </div>
   );
 }

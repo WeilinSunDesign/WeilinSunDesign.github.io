@@ -114,7 +114,7 @@ export const projects: Project[] = [
     year: "2023",
     chips: ["Game Design", "Service Design", "Cross-cultural"],
     section: "ux-ui-projects",
-    pageType: null,
+    pageType: "generic",
   },
   {
     slug: "volunteer",
@@ -173,6 +173,6 @@ export const carouselImages = [
   { img: "./healthtech.webp",    title: "AI Nutrition for GDM Care",                        slug: "healthtech"    },
   { img: "./volunteer.webp",     title: "AR Future Volunteer System",                       slug: "volunteer"     },
   { img: "./vrlibrary.webp",     title: "VR Library of Language Preservation",              slug: "vrlibrary"     },
-  { img: "./cardgame.webp",      title: "Culture Meme Master",                              slug: "cardgame"      },
+  { img: "./cmm-intro.webp",     title: "Culture Meme Master",                              slug: "cardgame"      },
   { img: "./foldablerobot.webp", title: "OrigamiBoticsKit — Foldable Robot",                 slug: "foldable-robot" },
 ];

@@ -11,7 +11,9 @@
 
 import type { CaseStudyContent } from "./types";
 import foldableRobot from "./foldable-robot";
+import cultureMemeMaster from "./culture-meme-master";
 
 export const registry: Record<string, CaseStudyContent> = {
   "foldable-robot": foldableRobot,
+  cardgame: cultureMemeMaster,
 };

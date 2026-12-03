@@ -90,12 +90,6 @@ const content: CaseStudyContent = {
       heading: "The library in 2050",
       blocks: [
         {
-          type: "video",
-          src: "language-echos/demo.mp4",
-          poster: "language-echos/reading.webp",
-          caption: "A 52-second excerpt from my design presentation shows the proposed reading experience, from pairing a paper book with a headset to leaving an interpretation inside the book.",
-        },
-        {
           type: "paragraph",
           text: "I presented the proposal through a reader journey, a service map and a roadmap. The roadmap begins with gathering feedback and piloting a VR prototype with London libraries before expanding through local partnerships.",
         },

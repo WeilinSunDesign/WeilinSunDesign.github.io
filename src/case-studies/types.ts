@@ -22,8 +22,7 @@ interface ContentBlock {
 
 export type Block = ContentBlock
   | { type: "feature-grid"; features: { title: string; description: string }[] }
-  | { type: "product-preview"; productName: string; url: string }
-  | { type: "video"; src: string; poster: string; caption: string };
+  | { type: "product-preview"; productName: string; url: string };
 
 export interface Section {
   id: string;       // used for sidebar nav + scroll target, e.g. "s-overview"

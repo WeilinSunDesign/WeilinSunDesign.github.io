@@ -60,7 +60,7 @@ export const homeNav = [
 
 export const projectSections = [
   { id: "ux-ui-projects",  title: "UX/UI Projects"   },
-  { id: "creative-coding", title: "Creative Coding"  },
+  { id: "creative-coding", title: "Creative Computing" },
   { id: "other-projects",  title: "Other Projects"   },
 ];
 
@@ -135,6 +135,15 @@ export const projects: Project[] = [
     pageType: "custom",
   },
   // ── Creative Coding ───────────────────────────────────────────────────────
+  {
+    slug: "feng-shui",
+    title: "GEOM — Cyber Feng Shui Advisor",
+    coverImage: "/geom/cover.webp",
+    year: "2026",
+    chips: ["Creative Computing", "Spatial Interaction", "Conversational AI"],
+    section: "creative-coding",
+    pageType: "generic",
+  },
   {
     slug: "vibe-coding-portfolio",
     title: "Building This Portfolio: A Design-First Vibe Coding Workflow",

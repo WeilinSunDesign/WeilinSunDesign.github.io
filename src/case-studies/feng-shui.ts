@@ -3,10 +3,10 @@ import type { CaseStudyContent } from "./types";
 const content: CaseStudyContent = {
   title: "Kankan — Cyber Feng Shui Advisor",
   fullScreenHero: {
-    background: "geom/cover.webp",
+    background: "geom/hero-placeholder.webp",
     introImage: {
-      src: "geom/bagua.webp",
-      alt: "Illustration of Kankan's bedroom plan with colour-coded furniture, a compass and the nine Bagua zones.",
+      src: "geom/intro-placeholder.webp",
+      alt: "",
     },
   },
   heroTags: ["Creative Computing", "Spatial Interaction", "Conversational AI"],

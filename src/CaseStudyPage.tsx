@@ -80,6 +80,24 @@ function RenderBlock({ block }: { block: Block }) {
         </div>
       );
 
+    case "video":
+      return (
+        <figure className="mb-[32px]">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={`/${block.poster}`}
+            className="block aspect-video w-full bg-black/5 object-contain"
+            aria-label={block.caption}
+          >
+            <source src={`/${block.src}`} type="video/mp4" />
+            <a href={`/${block.src}`}>Open the video</a>
+          </video>
+          <figcaption className="type-body-sm mt-2 text-black/65">{block.caption}</figcaption>
+        </figure>
+      );
+
     case "feature-grid":
       return (
         <dl className="mb-[32px] grid grid-cols-1 gap-[16px] md:grid-cols-3">

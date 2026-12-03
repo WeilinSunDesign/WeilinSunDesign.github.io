@@ -11,7 +11,7 @@ export type BlockType =
   | "image"          // single image
   | "image-row";     // 2–3 images side by side
 
-export interface Block {
+interface ContentBlock {
   type: BlockType;
   text?: string;                              // for paragraph, paragraph-key, decision, subhead
   src?: string;                               // for image — filename only, e.g. "project-screen.webp"
@@ -19,6 +19,10 @@ export interface Block {
   ratio?: string;                             // for image, e.g. "16/9", "4/3" (default: "auto")
   images?: { src: string; caption?: string }[]; // for image-row
 }
+
+export type Block = ContentBlock
+  | { type: "feature-grid"; features: { title: string; description: string }[] }
+  | { type: "product-preview"; productName: string; url: string };
 
 export interface Section {
   id: string;       // used for sidebar nav + scroll target, e.g. "s-overview"

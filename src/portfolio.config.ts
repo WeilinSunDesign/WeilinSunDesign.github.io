@@ -137,7 +137,7 @@ export const projects: Project[] = [
   // ── Creative Coding ───────────────────────────────────────────────────────
   {
     slug: "feng-shui",
-    title: "GEOM — Cyber Feng Shui Advisor",
+    title: "Kankan — Cyber Feng Shui Advisor",
     coverImage: "/geom/cover.webp",
     year: "2026",
     chips: ["Creative Computing", "Spatial Interaction", "Conversational AI"],

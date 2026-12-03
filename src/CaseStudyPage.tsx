@@ -1,6 +1,7 @@
 import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import Header from "./components/Header";
 import CaseStudyHero from "./components/CaseStudyHero";
 import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
@@ -76,6 +77,40 @@ function RenderBlock({ block }: { block: Block }) {
           {block.images?.map((img, i) => (
             <CaseImage key={i} src={img.src} caption={img.caption} />
           ))}
+        </div>
+      );
+
+    case "feature-grid":
+      return (
+        <dl className="mb-[32px] grid grid-cols-1 gap-[16px] md:grid-cols-3">
+          {block.features.map(({ title, description }) => (
+            <div key={title} className="border-t border-black/15 pt-[14px]">
+              <dt className="type-subhead mb-[8px] font-bold">{title}</dt>
+              <dd className="type-body-sm">{description}</dd>
+            </div>
+          ))}
+        </dl>
+      );
+
+    case "product-preview":
+      return (
+        <div>
+          <a
+            href={block.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="type-subhead mb-[24px] inline-flex items-center gap-2 rounded-full border border-black px-5 py-3 transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Open {block.productName}
+            <ArrowUpRight aria-hidden="true" size={16} />
+          </a>
+          <iframe
+            title={`${block.productName} interactive product preview`}
+            src={block.url}
+            loading="lazy"
+            sandbox="allow-scripts allow-same-origin"
+            className="block h-[min(75svh,640px)] min-h-[420px] w-full rounded-[8px] border border-black/15 bg-black/[0.02]"
+          />
         </div>
       );
 

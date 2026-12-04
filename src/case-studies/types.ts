@@ -22,6 +22,7 @@ interface ContentBlock {
 
 export type Block = ContentBlock
   | { type: "feature-grid"; features: { title: string; description: string }[] }
+  | { type: "table"; caption: string; columns: string[]; rows: string[][]; collapsible?: boolean }
   | { type: "product-preview"; productName: string; url: string };
 
 export interface Section {

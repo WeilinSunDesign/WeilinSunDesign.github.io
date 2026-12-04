@@ -58,8 +58,8 @@ export const portfolioZh: PortfolioTranslation = {
       chips: ["健康科技", "人工智能产品", "创业概念"],
     },
     cardgame: {
-      title: "文化梗大师：跨文化沟通的游戏化系统",
-      chips: ["游戏设计", "服务设计", "跨文化沟通"],
+      title: "文化梗大师：用游戏促进校园跨文化交流",
+      chips: ["体验设计", "行为设计", "服务设计"],
     },
     volunteer: {
       title: "面向未来的增强现实志愿服务系统",

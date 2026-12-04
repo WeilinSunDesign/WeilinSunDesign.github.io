@@ -93,6 +93,40 @@ function RenderBlock({ block }: { block: Block }) {
         </dl>
       );
 
+    case "table": {
+      const table = (
+        <table className="w-full border-collapse text-left">
+          <caption className={block.collapsible ? "sr-only" : "type-subhead mb-3 text-left"}>{block.caption}</caption>
+          <thead>
+            <tr className="border-y border-black/20">
+              {block.columns.map(column => (
+                <th key={column} scope="col" className="type-chip px-2 py-3 align-top md:px-4">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map(([rowLabel, ...values]) => (
+              <tr key={rowLabel} className="border-b border-black/12">
+                <th scope="row" className="type-body-sm w-[36%] px-2 py-3 font-bold align-top md:px-4">{rowLabel}</th>
+                {values.map((value, index) => (
+                  <td key={block.columns[index + 1]} className="type-body-sm px-2 py-3 align-top md:px-4">{value}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      );
+
+      return block.collapsible ? (
+        <details className="mb-[32px] border-y border-black/15">
+          <summary className="type-subhead cursor-pointer px-2 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 md:px-4">
+            {block.caption}
+          </summary>
+          {table}
+        </details>
+      ) : <div className="mb-[32px]">{table}</div>;
+    }
+
     case "product-preview":
       return (
         <div>

@@ -109,10 +109,10 @@ export const projects: Project[] = [
   },
   {
     slug: "cardgame",
-    title: "Culture Meme Master — Gamified System for Cross-Cultural Communication",
+    title: "Culture Meme Master — Designing for Cross-Cultural Connection through Play",
     coverImage: "/cmm-intro.webp",
     year: "2023",
-    chips: ["Game Design", "Service Design", "Cross-cultural"],
+    chips: ["Experience Design", "Behavioural Design", "Service Design"],
     section: "ux-ui-projects",
     pageType: "generic",
   },

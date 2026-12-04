@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Outlet, Routes, Route } from "react-router-dom";
 import { usePageView } from "./usePageView";
 
 import App from "./App";
@@ -14,6 +14,7 @@ import AffectiveComputingPage from "./affectivecomputing";
 import Other4Page from "./other-4";
 import VibeCodingPortfolio from "./vibe-coding-portfolio";
 import CaseStudyPage from "./CaseStudyPage";
+import { LanguageProvider } from "./LanguageContext";
 
 import "./index.css";
 
@@ -22,27 +23,35 @@ function PageViewTracker() {
   return null;
 }
 
+function EnglishCaseStudyLayout() {
+  return <div lang="en"><Outlet /></div>;
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <HashRouter>
-      <PageViewTracker />
-      <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/about" element={<AboutMe />} />
-        <Route path="/projects" element={<ProjectsPage />} />
+    <LanguageProvider>
+      <HashRouter>
+        <PageViewTracker />
+        <Routes>
+          <Route path="/" element={<App />} />
+          <Route path="/about" element={<AboutMe />} />
+          <Route path="/projects" element={<ProjectsPage />} />
 
-        {/* ── Custom hand-crafted case study pages ── */}
-        <Route path="/projects/volunteer"             element={<VrVolunteerSystem />} />
-        <Route path="/projects/swiftfood"             element={<SwiftfoodPage />} />
-        <Route path="/projects/healthtech"            element={<HealthtechPage />} />
-        <Route path="/projects/smarthome"             element={<SmarthomePage />} />
-        <Route path="/projects/affectivecomputing"    element={<AffectiveComputingPage />} />
-        <Route path="/projects/other-4"               element={<Other4Page />} />
-        <Route path="/projects/vibe-coding-portfolio" element={<VibeCodingPortfolio />} />
+          <Route element={<EnglishCaseStudyLayout />}>
+            {/* ── Custom hand-crafted case study pages ── */}
+            <Route path="/projects/volunteer"             element={<VrVolunteerSystem />} />
+            <Route path="/projects/swiftfood"             element={<SwiftfoodPage />} />
+            <Route path="/projects/healthtech"            element={<HealthtechPage />} />
+            <Route path="/projects/smarthome"             element={<SmarthomePage />} />
+            <Route path="/projects/affectivecomputing"    element={<AffectiveComputingPage />} />
+            <Route path="/projects/other-4"               element={<Other4Page />} />
+            <Route path="/projects/vibe-coding-portfolio" element={<VibeCodingPortfolio />} />
 
-        {/* ── Generic template pages (reads from src/case-studies/registry.ts) ── */}
-        <Route path="/projects/:slug" element={<CaseStudyPage />} />
-      </Routes>
-    </HashRouter>
+            {/* ── Generic template pages (reads from src/case-studies/registry.ts) ── */}
+            <Route path="/projects/:slug" element={<CaseStudyPage />} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </LanguageProvider>
   </StrictMode>
 );

@@ -7,6 +7,7 @@ import CaseStudyHero from "./components/CaseStudyHero";
 import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
 import { registry } from "./case-studies/registry";
 import type { Block, Section } from "./case-studies/types";
+import { useLanguage } from "./LanguageContext";
 
 // ── Image block ───────────────────────────────────────────────────────────────
 
@@ -209,6 +210,7 @@ function SidebarNav({
 
 export default function CaseStudyPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { language, labels } = useLanguage();
   const content = slug ? registry[slug] : undefined;
 
   const [activeSection, setActiveSection] = useState("");
@@ -257,14 +259,14 @@ export default function CaseStudyPage() {
   // ── 404 / WIP state ──
   if (!content) {
     return (
-      <div className="min-h-screen w-full bg-my-bg flex flex-col font-serif">
+      <div lang={language} className="min-h-screen w-full bg-my-bg flex flex-col font-serif">
         <Header />
         <div className="flex-1 flex items-center justify-center px-[48px]">
           <div className="text-center">
-            <p className="type-eyebrow mb-[16px]">Case study</p>
-            <h1 className="font-futura-heavy text-[2rem] mb-[24px]">Not found</h1>
+            <p className="type-eyebrow mb-[16px]">{labels.caseStudy}</p>
+            <h1 className="font-futura-heavy text-[2rem] mb-[24px]">{labels.notFound}</h1>
             <Link to="/projects" className="type-body hover:text-brand transition-colors">
-              ← Back to projects
+              ← {labels.backToProjects}
             </Link>
           </div>
         </div>

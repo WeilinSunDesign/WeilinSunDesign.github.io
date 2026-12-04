@@ -2,20 +2,16 @@ import ResponsiveImage from "./components/ResponsiveImage";
 import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { personal, homeNav, carouselImages } from "./portfolio.config";
+import { useLanguage } from "./LanguageContext";
+import LanguageButton from "./components/LanguageButton";
 
 // ─────────────────────────────────────────────
 // 年份动画 Hook（纯文字，无色带）
 // ─────────────────────────────────────────────
-function YearCounter() {
-  const labelRef = useRef<HTMLSpanElement>(null);
+function YearCounter({ label, startYear, endYear }: { label: string; startYear: number; endYear: number }) {
+  const [year, setYear] = useState(startYear);
 
   useEffect(() => {
-    const label = labelRef.current;
-    if (!label) return;
-
-    const startYear = personal.yearStart;
-    const endYear   = personal.yearEnd;
     const duration  = 1400;
     const delay     = 300;
     let startTime: number | null = null;
@@ -29,26 +25,23 @@ function YearCounter() {
       const t       = Math.min(elapsed / duration, 1);
       const eased   = easeOut(t);
 
-      label.textContent = `Portfolio ${startYear}–${startYear + Math.round(eased * (endYear - startYear))}`;
+      setYear(startYear + Math.round(eased * (endYear - startYear)));
 
       if (t < 1) {
         rafId = requestAnimationFrame(animate);
-      } else {
-        label.textContent = `Portfolio ${startYear}–${endYear}`;
       }
     };
 
     rafId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [startYear, endYear]);
 
   return (
     <span
-      ref={labelRef}
       className="font-futura-light text-sm tracking-widest"
       style={{ color: "black" }}
     >
-      Portfolio {personal.yearStart}–{personal.yearStart}
+      {label} {startYear}–{year}
     </span>
   );
 }
@@ -56,9 +49,6 @@ function YearCounter() {
 // ─────────────────────────────────────────────
 // 常量配置 (content sourced from portfolio.config.ts)
 // ─────────────────────────────────────────────
-const navSections = homeNav;
-const images      = carouselImages;
-
 const AUTO_DELAY         = 5000;
 const RESUME_DELAY       = 3000;
 const ANIMATION_DURATION = 0.8;
@@ -156,6 +146,8 @@ function SlidingImage({ currentImg, incomingImg, currentTitle, incomingTitle, di
 // ─────────────────────────────────────────────
 export default function App() {
   const navigate = useNavigate();
+  const { labels, portfolio: { personal, homeNav: navSections, carouselImages: images } } = useLanguage();
+  const imageCount = images.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection]       = useState(1);
@@ -185,8 +177,8 @@ export default function App() {
     setIsAnimating(true);
     setTimeout(() => {
       setCurrentIndex((prev) => dir === 1
-        ? (prev + 1) % images.length
-        : (prev - 1 + images.length) % images.length
+        ? (prev + 1) % imageCount
+        : (prev - 1 + imageCount) % imageCount
       );
       setIsAnimating(false);
     }, ANIMATION_DURATION * 1000);
@@ -202,12 +194,12 @@ export default function App() {
       setDirection(1);
       setIsAnimating(true);
       setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % images.length);
+        setCurrentIndex((prev) => (prev + 1) % imageCount);
         setIsAnimating(false);
       }, ANIMATION_DURATION * 1000);
     }, AUTO_DELAY);
     return () => { if (autoTimerRef.current) clearTimeout(autoTimerRef.current); };
-  }, [currentIndex, isPaused, isAnimating]);
+  }, [currentIndex, imageCount, isPaused, isAnimating]);
 
   useEffect(() => { return () => clearAllTimers(); }, []);
 
@@ -224,12 +216,13 @@ export default function App() {
       <header className="h-[64px] max-md:h-[48px] w-full flex border-b-2 border-black flex-shrink-0 z-10">
 
         {/* 左：Home */}
-        <div className="w-1/2 max-md:bg-my-bg max-md:w-full flex items-center pl-[48px] max-md:pl-[24px] border-r-1 border-black max-md:border-r-0">
+        <div className="w-full md:w-1/2 flex items-center justify-between px-[24px] md:px-[48px] md:border-r border-black">
           <span
             className="text-sm tracking-widest uppercase font-sans cursor-pointer transition-colors duration-200 hover:text-brand"
           >
-            Home
+            {labels.home}
           </span>
+          <LanguageButton />
         </div>
 
         {/* 右：项目标题 banner（桌面） */}
@@ -270,7 +263,7 @@ export default function App() {
         >
           {/* 年份计数 */}
           <div className="mb-[16px] max-md:mb-[3vw] max-md:fixed max-md:top-[10%]">
-            <YearCounter />
+            <YearCounter label={labels.portfolio} startYear={personal.yearStart} endYear={personal.yearEnd} />
           </div>
 
           {/* 大标题 */}
@@ -367,7 +360,7 @@ export default function App() {
             <button
               onClick={(e) => { e.stopPropagation(); goToPrev(); }}
               className={`absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/20 text-white flex items-center justify-center transition-opacity duration-300 ${showArrows ? "opacity-100" : "opacity-0 pointer-events-none"}`}
-              aria-label="Previous image"
+              aria-label={labels.previousImage}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M15 18L9 12L15 6" />
@@ -377,7 +370,7 @@ export default function App() {
             <button
               onClick={(e) => { e.stopPropagation(); goToNext(); }}
               className={`absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/20 text-white flex items-center justify-center transition-opacity duration-300 ${showArrows ? "opacity-100" : "opacity-0 pointer-events-none"}`}
-              aria-label="Next image"
+              aria-label={labels.nextImage}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M9 6L15 12L9 18" />

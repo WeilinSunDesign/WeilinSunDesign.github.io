@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { responsiveBackground } from "./ResponsiveImage";
+import { useLanguage } from "../LanguageContext";
 
 interface CaseStudyHeroProps {
   title: string;
@@ -8,6 +9,7 @@ interface CaseStudyHeroProps {
 }
 
 export default function CaseStudyHero({ title, tags, background }: CaseStudyHeroProps) {
+  const { language, labels } = useLanguage();
   const [scrollY, setScrollY] = useState(0);
   const titleBlockRef = useRef<HTMLDivElement>(null);
 
@@ -67,7 +69,8 @@ export default function CaseStudyHero({ title, tags, background }: CaseStudyHero
           const headerH = window.innerWidth >= 768 ? 64 : 48;
           window.scrollTo({ top: Math.max(0, window.innerHeight - (titleBlockRef.current?.offsetHeight ?? 0) - headerH), behavior: "smooth" });
         }}
-        aria-label="Scroll down"
+        lang={language}
+        aria-label={labels.scrollDown}
         tabIndex={scrollY > 0 ? -1 : 0}
         className="absolute left-1/2 -translate-x-1/2 bottom-[28px] flex items-center justify-center rounded-full bg-my-bg border border-black/25 group hover:border-brand transition-colors duration-200"
         style={{

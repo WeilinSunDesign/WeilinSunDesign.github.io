@@ -3,8 +3,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { Project } from "../portfolio.config";
 import { registry } from "../case-studies/registry";
+import { useLanguage } from "../LanguageContext";
 
 export default function ProjectCard({ project }: { project: Project }) {
+  const { labels } = useLanguage();
   const [imgError, setImgError]   = useState(false);
   const [showToast, setShowToast] = useState(false);
 
@@ -36,7 +38,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         {imgError ? (
           <div className="w-full h-full border border-dashed border-black/15 bg-black/[0.02] flex items-center justify-center">
             <span className="font-futura-medium text-[10px] text-black/25 uppercase tracking-widest">
-              Cover image
+              {labels.coverImage}
             </span>
           </div>
         ) : (
@@ -68,7 +70,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <div className="flex-shrink-0 rounded-full border border-black px-4 py-2 font-futura-medium text-[11px] font-medium uppercase tracking-[0.08em] text-black transition-colors duration-200 hover:bg-brand hover:text-white hover:border-brand">
-          View
+          {labels.viewProject}
         </div>
       </div>
 
@@ -87,7 +89,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         }}
         className="bg-black text-white font-futura-medium text-[11px] tracking-[0.04em] px-4 py-2 rounded-full"
       >
-        This case study is currently being documented — check back soon.
+        {labels.projectPending}
       </div>
     </div>
   );

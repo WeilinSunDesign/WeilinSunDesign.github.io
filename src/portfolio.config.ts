@@ -30,7 +30,7 @@ export const personal = {
   links: [
     { label: "Linkedin", href: "https://www.linkedin.com/in/weilin-sun-429701291/" },
     { label: "Email",    href: "mailto:sunweilin3399@gmail.com" },
-    { label: "Resume",   href: "/Weilin_Sun_Product_Designer.pdf" },
+    { label: "Resume",   href: "/#/about#cv" },
   ],
 };
 

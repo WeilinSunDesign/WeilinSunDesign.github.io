@@ -1,7 +1,7 @@
 import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
 import { useEffect, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Header from "./components/Header";
 import CaseStudyHero from "./components/CaseStudyHero";
 import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
@@ -42,17 +42,17 @@ function CaseImage({ src, caption, ratio = "auto" }: { src: string; caption?: st
 
 // ── Block renderer ────────────────────────────────────────────────────────────
 
-function RenderBlock({ block }: { block: Block }) {
+function RenderBlock({ block, largerBodyText }: { block: Block; largerBodyText?: boolean }) {
   switch (block.type) {
     case "paragraph":
-      return <p className="type-body mb-[20px]">{block.text}</p>;
+      return <p className={`type-body mb-[20px]${largerBodyText ? " text-[17px]" : ""}`}>{block.text}</p>;
 
     case "paragraph-key":
-      return <p className="type-body-key mb-[20px]">{block.text}</p>;
+      return <p className={`type-body-key mb-[20px]${largerBodyText ? " text-[19px]" : ""}`}>{block.text}</p>;
 
     case "decision":
       return (
-        <p className="type-decision mb-[20px]">{block.text}</p>
+        <p className={`type-decision mb-[20px]${largerBodyText ? " text-[17px]" : ""}`}>{block.text}</p>
       );
 
     case "subhead":
@@ -79,6 +79,20 @@ function RenderBlock({ block }: { block: Block }) {
             <CaseImage key={i} src={img.src} caption={img.caption} />
           ))}
         </div>
+      );
+
+    case "experience-flow":
+      return (
+        <ol role="list" aria-label={block.label} className="mb-[28px] grid gap-[8px] border-y border-brand/40 bg-brand/10 px-[16px] py-[14px] lg:grid-cols-3 lg:gap-[16px]">
+          {block.steps.map((step, index) => (
+            <li key={step} className="flex flex-col items-start gap-[8px] lg:flex-row lg:items-center lg:justify-between">
+              <span className="type-subhead font-bold">{step}</span>
+              {index < block.steps.length - 1 && (
+                <ArrowRight aria-hidden="true" size={16} className="shrink-0 rotate-90 text-grey-2 lg:rotate-0" />
+              )}
+            </li>
+          ))}
+        </ol>
       );
 
     case "feature-grid":
@@ -395,7 +409,7 @@ export default function CaseStudyPage() {
             )}
 
             {section.blocks.map((block, i) => (
-              <RenderBlock key={i} block={block} />
+              <RenderBlock key={i} block={block} largerBodyText={content.largerBodyText} />
             ))}
           </section>
         ))}

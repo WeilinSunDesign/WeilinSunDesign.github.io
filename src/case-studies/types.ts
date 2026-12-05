@@ -21,6 +21,7 @@ interface ContentBlock {
 }
 
 export type Block = ContentBlock
+  | { type: "experience-flow"; label: string; steps: string[] }
   | { type: "feature-grid"; features: { title: string; description: string }[] }
   | { type: "table"; caption: string; columns: string[]; rows: string[][]; collapsible?: boolean }
   | { type: "product-preview"; productName: string; url: string };
@@ -34,6 +35,7 @@ export interface Section {
 
 export interface CaseStudyContent {
   title: string;
+  largerBodyText?: boolean;
   heroBackground?: string;  // filename in /public, e.g. "project-bg.webp"
   fullScreenHero?: {
     background: string;

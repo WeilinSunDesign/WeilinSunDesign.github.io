@@ -2,6 +2,7 @@ import type { CaseStudyContent } from "./types";
 
 const content: CaseStudyContent = {
   title: "Culture Meme Master",
+  largerBodyText: true,
   fullScreenHero: {
     background: "cmm-intro.webp",
     introImage: {
@@ -21,26 +22,31 @@ const content: CaseStudyContent = {
   sections: [
     {
       id: "s-campus",
-      navLabel: "The challenge",
-      heading: "Designing for Cross-Cultural Connection through Play",
+      navLabel: "01 — The challenge",
+      heading: "01 — Designing for Cross-Cultural Connection through Play",
       blocks: [
-        { type: "paragraph-key", text: "How might we help international students start conversations across cultures and find reasons to meet again?" },
-        { type: "paragraph", text: "A university welcome event can bring students into the same room. Finding a topic in common, understanding an unfamiliar reference and making plans to meet again are separate challenges. We focused on the first conversation and what the campus could offer next." },
-        { type: "paragraph", text: "I synthesised workshop material, helped iterate the game through playtesting and mapped the service and its ethical risks. My teammates led card content development, country colour frames and visual identity." },
+        { type: "paragraph-key", text: "How can shared play help international students start a conversation and meet again?" },
+        { type: "paragraph", text: "Welcome events bring students together, but finding a shared topic can still be hard." },
+        {
+          type: "experience-flow",
+          label: "Proposed student experience",
+          steps: ["Play a card", "Find a shared interest", "Make plans to meet again"],
+        },
         {
           type: "feature-grid",
           features: [
-            { title: "12 documented playtests", description: "The team tested rules, scoring, pacing and configurations for 3–5 players." },
-            { title: "Physical card game", description: "A printed prototype with replaceable cultural content informed by workshops and co-design." },
-            { title: "4 follow-up concepts", description: "A proposed campus service, mapped in a blueprint, connects hosted play to shared activities." },
+            { title: "12 documented playtests", description: "Rules, scoring and pacing for 3–5 players." },
+            { title: "Printed card game", description: "Replaceable cultural content shaped by co-design." },
+            { title: "4 follow-up concepts", description: "Proposed campus activities mapped in a service blueprint." },
           ],
         },
+        { type: "paragraph", text: "I synthesised workshops, helped iterate the game and mapped the service. Teammates led card content and visual design." },
       ],
     },
     {
       id: "s-cards",
-      navLabel: "Research and synthesis",
-      heading: "What gets in the way of a first conversation?",
+      navLabel: "02 — Research and synthesis",
+      heading: "02 — What gets in the way of a first conversation?",
       blocks: [
         { type: "paragraph", text: "The project explored stereotypes, culture shock and a lack of common topics or interests. We designed a support group to discuss difficult encounters and a cultural-sharing session for topics that students wanted to introduce. The project deck shows how the team filtered workshop material into prompts for both card types." },
         { type: "image", src: "cmm-workshops.webp", caption: "The workshop synthesis maps stereotypes, culture shock and shared topics to examples that could become cards." },
@@ -60,8 +66,8 @@ const content: CaseStudyContent = {
     },
     {
       id: "s-play",
-      navLabel: "Design strategy",
-      heading: "Giving students a reason to talk",
+      navLabel: "03 — Design strategy",
+      heading: "03 — Giving students a reason to talk",
       blocks: [
         { type: "paragraph", text: "We chose a tabletop game because a shared task gives face-to-face interaction a starting point. A turn distributes chances to participate, humour can make the exchange feel less formal, and student contributions keep the deck grounded in lived experience. The immediate goal was a conversation. Shared interests could then support another activity or a longer-term connection." },
         { type: "subhead", text: "Two kinds of cultural prompts" },
@@ -83,8 +89,8 @@ const content: CaseStudyContent = {
     },
     {
       id: "s-iteration",
-      navLabel: "12 rounds of testing",
-      heading: "Twelve rounds of playtesting",
+      navLabel: "04 — 12 rounds of testing",
+      heading: "04 — Twelve rounds of playtesting",
       blocks: [
         { type: "paragraph", text: "We changed the rules, deck size and group size to understand where play stalled, ended too early or repeated the same moves. The durations help explain trade-offs within each setup. Participant totals, recruitment and the evaluation protocol still need confirmation." },
         { type: "subhead", text: "Tests 1–3 · Give players time to engage" },
@@ -111,8 +117,8 @@ const content: CaseStudyContent = {
     },
     {
       id: "s-pivot",
-      navLabel: "The design pivot",
-      heading: "From Competition to Connection",
+      navLabel: "05 — The design pivot",
+      heading: "05 — From Competition to Connection",
       blocks: [
         { type: "paragraph", text: "We expected points and winning to drive engagement. The playtest notes describe players finding unfamiliar cultural references, sharing jokes and discussing the ideas behind the memes. Those conversations changed how we defined the experience." },
         { type: "decision", text: "Competition gave people a reason to take a turn. The conversations that followed gave us a reason to design for a second meeting." },
@@ -121,8 +127,8 @@ const content: CaseStudyContent = {
     },
     {
       id: "s-refinement",
-      navLabel: "Refinement and co-design",
-      heading: "Making the game easier to join and shape",
+      navLabel: "06 — Refinement and co-design",
+      heading: "06 — Making the game easier to join and shape",
       blocks: [
         { type: "subhead", text: "Put the rules at the table" },
         { type: "decision", text: "“Can't remember the rules.” — playtest feedback recorded in the project presentation" },
@@ -139,8 +145,8 @@ const content: CaseStudyContent = {
     },
     {
       id: "s-follow-up",
-      navLabel: "Culture + Labs",
-      heading: "Culture + Labs takes the conversation beyond the game",
+      navLabel: "07 — Culture + Labs",
+      heading: "07 — Culture + Labs takes the conversation beyond the game",
       blocks: [
         { type: "paragraph-key", text: "A card can give people a topic to talk about and a reason to make plans together." },
         { type: "paragraph", text: "We proposed four ways to follow up on an interest from play. Landscape cards could lead to an outdoor activity, craft cards to a making workshop, art cards to a museum or gallery visit, and food cards to cooking together." },
@@ -167,8 +173,8 @@ const content: CaseStudyContent = {
     },
     {
       id: "s-ethics",
-      navLabel: "Ethics and inclusion",
-      heading: "When humour makes a conversation harder",
+      navLabel: "08 — Ethics and inclusion",
+      heading: "08 — When humour makes a conversation harder",
       blocks: [
         { type: "paragraph-key", text: "Attaching a score penalty to a stereotype about a player’s country can make their identity feel like the target of the joke." },
         { type: "paragraph", text: "A next version would test prompts that retain humour while giving players control over what they share. A participant could choose how to identify, pass on a topic without a penalty or leave the activity. Nobody should have to speak for an entire culture." },
@@ -177,8 +183,8 @@ const content: CaseStudyContent = {
     },
     {
       id: "s-evidence",
-      navLabel: "Outcomes and evaluation",
-      heading: "What the prototype showed and what a pilot would test",
+      navLabel: "09 — Outcomes and evaluation",
+      heading: "09 — What the prototype showed and what a pilot would test",
       blocks: [
         { type: "paragraph", text: "The work produced a physical prototype, a co-creation approach and 12 rounds of evidence about rule clarity, pacing and group size. The blueprint and four activity concepts describe a service that would need a campus pilot. Evidence about sustained friendships, loneliness, stereotypes, belonging and adoption would require follow-up." },
         {

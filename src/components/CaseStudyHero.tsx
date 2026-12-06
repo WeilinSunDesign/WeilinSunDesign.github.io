@@ -6,22 +6,49 @@ interface CaseStudyHeroProps {
   title: string;
   tags: string[];
   background: string;
+  compactIntro?: boolean;
 }
 
-export default function CaseStudyHero({ title, tags, background }: CaseStudyHeroProps) {
+export default function CaseStudyHero({ title, tags, background, compactIntro = false }: CaseStudyHeroProps) {
   const { language, labels } = useLanguage();
   const [scrollY, setScrollY] = useState(0);
+  const [titleOnly, setTitleOnly] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
   const titleBlockRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
+    const onScroll = () => {
+      setScrollY(window.scrollY);
+      if (compactIntro && heroRef.current && titleBlockRef.current) {
+        const heroBottom = heroRef.current.getBoundingClientRect().bottom;
+        const titleBottom = titleBlockRef.current.getBoundingClientRect().bottom;
+        setTitleOnly(heroBottom <= titleBottom + 1);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (compactIntro) window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [compactIntro]);
+
+  const scrollToIntro = () => {
+    const headerHeight = window.innerWidth >= 768 ? 64 : 48;
+    const titleBlock = titleBlockRef.current;
+    let titleHeight = titleBlock?.offsetHeight ?? 0;
+    let heroEnd = window.innerHeight;
+    if (compactIntro && heroRef.current && titleBlock) {
+      titleHeight = titleBlock.getBoundingClientRect().height;
+      heroEnd = heroRef.current.getBoundingClientRect().bottom + window.scrollY;
+    }
+    const behavior = compactIntro && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    window.scrollTo({ top: Math.max(0, heroEnd - titleHeight - headerHeight), behavior });
+  };
 
   return (
-    <section className="responsive-background"
+    <section ref={heroRef} className={compactIntro ? "responsive-background overflow-clip" : "responsive-background"}
       style={{
         position:           "relative",
         height:             "100svh",
@@ -35,7 +62,10 @@ export default function CaseStudyHero({ title, tags, background }: CaseStudyHero
     >
 
       {/* Sticky title block — stays put while image parallaxes under it */}
-      <div ref={titleBlockRef} className="sticky top-[48px] md:top-[64px] px-[24px] md:px-[48px] xl:px-[80px] pt-[20px] md:pt-[28px] pb-[16px] md:pb-[22px]">
+      <div
+        ref={titleBlockRef}
+        className={`sticky top-[48px] md:top-[64px] px-[24px] md:px-[48px] xl:px-[80px] pt-[20px] md:pt-[28px] pb-[16px] md:pb-[22px]${titleOnly ? " bg-my-bg/20 backdrop-blur-[14px]" : ""}`}
+      >
         {/* H1 — bg-my-bg fills behind the text for readability */}
         <h1
           className="font-inria-serif leading-[0.95] tracking-tighter text-black bg-my-bg"
@@ -51,7 +81,9 @@ export default function CaseStudyHero({ title, tags, background }: CaseStudyHero
         </h1>
 
         {/* Chips — filled with bg-my-bg */}
-        <div className="flex flex-wrap gap-2 mt-[20px] md:mt-[32px]">
+        <div className={titleOnly ? "hidden" : `flex flex-wrap gap-2${compactIntro
+          ? " absolute top-full inset-x-[24px] mt-[4px] md:inset-x-[48px] md:mt-[10px] xl:inset-x-[80px]"
+          : " mt-[20px] md:mt-[32px]"}`}>
           {tags.map((t) => (
             <span
               key={t}
@@ -65,10 +97,7 @@ export default function CaseStudyHero({ title, tags, background }: CaseStudyHero
 
       {/* Down arrow — visible only at scroll=0, hides the moment user scrolls */}
       <button
-        onClick={() => {
-          const headerH = window.innerWidth >= 768 ? 64 : 48;
-          window.scrollTo({ top: Math.max(0, window.innerHeight - (titleBlockRef.current?.offsetHeight ?? 0) - headerH), behavior: "smooth" });
-        }}
+        onClick={scrollToIntro}
         lang={language}
         aria-label={labels.scrollDown}
         tabIndex={scrollY > 0 ? -1 : 0}

@@ -318,12 +318,14 @@ export default function SwiftFood() {
         title="Multi-sided Marketplace Platform for Food Delivery"
         tags={heroTags}
         background="/sfbg.webp"
+        compactIntro
       />
 
       <CaseStudyIntro
         sectionRef={introRef}
         image={{ src: "/sfintro.webp", alt: "SwiftFood app on device mockups" }}
         details={introDetails}
+        fillScreen
       />
 
       {/* ══════════════════════════════════════════════

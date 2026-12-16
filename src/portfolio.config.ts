@@ -261,6 +261,15 @@ export const projects: Project[] = [
   },
   // ── Creative Coding ───────────────────────────────────────────────────────
   {
+    slug: "movement",
+    title: "MOVEMENT — Traces of Existence",
+    coverImage: "/movement/cover.webp",
+    year: "2023",
+    chips: ["Generative Art", "Creative Coding", "Computer Vision", "Body Interaction"],
+    section: "creative-coding",
+    pageType: "custom",
+  },
+  {
     slug: "feng-shui",
     title: "Kankan — Cyber Feng Shui Advisor",
     coverImage: "/geom/cover.webp",

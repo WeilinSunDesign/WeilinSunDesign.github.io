@@ -194,6 +194,10 @@ export const portfolioZh: PortfolioTranslation = {
       title: "Language Echos：语言传承虚拟现实图书馆",
       chips: ["虚拟现实", "文化保护", "思辨设计"],
     },
+    movement: {
+      title: "MOVEMENT — 存在的痕迹",
+      chips: ["生成艺术", "创意编程", "计算机视觉", "身体交互"],
+    },
     "feng-shui": {
       title: "看看：赛博风水顾问",
       chips: ["创意计算", "空间交互", "对话式人工智能"],

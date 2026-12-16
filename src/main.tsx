@@ -17,6 +17,7 @@ import { LanguageProvider } from "./LanguageContext";
 import "./index.css";
 
 const AffectiveComputingPage = lazy(() => import("./affectivecomputing"));
+const Movement = lazy(() => import("./Movement"));
 
 function PageViewTracker() {
   usePageView();
@@ -38,6 +39,11 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/projects" element={<ProjectsPage />} />
 
           <Route element={<EnglishCaseStudyLayout />}>
+            <Route path="/projects/movement" element={
+              <Suspense fallback={<div className="min-h-screen bg-black" aria-busy="true" />}>
+                <Movement />
+              </Suspense>
+            } />
             {/* ── Custom hand-crafted case study pages ── */}
             <Route path="/projects/volunteer"             element={<VrVolunteerSystem />} />
             <Route path="/projects/swiftfood"             element={<SwiftfoodPage />} />

@@ -1,466 +1,384 @@
-import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveImage";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowDown, ArrowLeft, ArrowUpRight, Expand, Minus, Plus, X } from "lucide-react";
+import CaseStudyHero from "./components/CaseStudyHero";
+import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
 import Header from "./components/Header";
-import InterfaceExplorer from "./InterfaceExplorer";
+import { CaseStudyNav, CaseStudyHeading, goToSection } from "./components/CaseStudyNav";
+import ResponsiveImage from "./components/ResponsiveImage";
+import LivingLabPlan from "./components/LivingLabPlan";
+import SignalLightDemo from "./components/SignalLightDemo";
+import SignalAssembly from "./components/signal-light/SignalAssembly";
+import SignalInterface from "./components/SignalInterface";
+import { useLanguage } from "./LanguageContext";
+import "./affectivecomputing.css";
 
-// ── Nav sections ──────────────────────────────────────────────────────────────
+const sections = [
+  ["overview", "Overview"], ["research", "User Research"],
+  ["living-lab", "Living Lab"], ["publication", "Published Research"],
+  ["exploration", "Design Direction"], ["signal-light", "Signal Light"],
+  ["interface", "App Design"], ["reflection", "Reflection"],
+];
+const paper = "https://ieeexplore.ieee.org/document/9597450";
+const media = "/future-lab/";
+const number = (index: number) => String(index + 1).padStart(2, "0");
 
-const navSections = [
-  { id: "s-background",     label: "01 — Background" },
-  { id: "s-research",       label: "02 — Research" },
-  { id: "s-designoverview", label: "03 — Design Overview" },
-  { id: "s-livinglab",      label: "04 — Living Lab" },
-  { id: "s-productdesign",  label: "05 — Product Design" },
+const navSections = sections.map(([id, name], i) => ({ id, label: number(i) + " — " + name }));
+
+const introDetails = [
+  { label: "Institution", value: <img className="ac-wordmark" src={media + "tsinghua.svg"} width="356" height="50" alt="The Future Laboratory, Tsinghua University" /> },
+  { label: "Role", value: "Research intern" },
+  { label: "Location", value: "Beijing, China, 2020–2021" },
+  { label: "Team research", value: "Literature review, sensor selection, site coordination and VR data collection" },
+  { label: "Publication", value: <a className="ac-link" href={paper} target="_blank" rel="noopener noreferrer">ACII 2021 co-author <ArrowUpRight size={14} /></a> },
+  { label: "Independent work", value: <>
+    <button className="ac-link" onClick={() => goToSection("signal-light")}>Signal Light <ArrowDown size={14} /></button>
+    <br />Industrial design and app concept inspired by the research
+  </> },
 ];
 
-// ── Data ──────────────────────────────────────────────────────────────────────
-
-const heroTags = ["Affective Computing", "Smart Home Research", "UX Research", "Academic Publication", "Living Lab", "Tsinghua Future Lab"];
-
-const introDetails: { label: string; value: string | React.ReactNode }[] = [
-  { label: "Role:",        value: "UX & Affective-Computing Research · Industrial & UI Design" },
-  { label: "Type:",        value: "Research Intern Project — The Future Lab, Tsinghua University" },
-  { label: "Location:",    value: "Beijing, China" },
-  { label: "Focus:",       value: "Affective computing in the home · Emotion recognition · Emotional communication" },
-  {
-    label: "Publication:",
-    value: (
-      <>
-        Co-author,{" "}
-        <a href="https://ieeexplore.ieee.org/document/9597450" target="_blank" rel="noopener noreferrer" className="text-brand underline">
-          "Gesture-based Fear Recognition Using Non-performance Dataset from VR Horror Games"
-        </a>
-        , 2021 9th ACII
-      </>
-    ),
-  },
-];
-
-const researchImages = [
-  { id: "ac-research-01.webp", caption: "Research — 01" },
-  { id: "ac-research-02.webp", caption: "Research — 02" },
-  { id: "ac-research-03.webp", caption: "Research — 03" },
-  { id: "ac-research-04.webp", caption: "Research — 04" },
-  { id: "ac-research-05.webp", caption: "Research — 05" },
-  { id: "ac-research-06.webp", caption: "Research — 06" },
-];
-
-const productDesignImagesTop = [
-  { id: "ac-product01.webp", caption: "Product design — 01" },
-  { id: "ac-product02.webp", caption: "Product design — 02" },
-  { id: "ac-product03.webp", caption: "Product design — 03" },
-];
-
-const productStoryboard = [
-  { id: "ac-storyboard-01.webp", caption: "Storyboard — 01" },
-  { id: "ac-storyboard-02.webp", caption: "Storyboard — 02" },
-  { id: "ac-storyboard-03.webp", caption: "Storyboard — 03" },
-  { id: "ac-storyboard-04.webp", caption: "Storyboard — 04" },
-  { id: "ac-storyboard-05.webp", caption: "Storyboard — 05" },
-  { id: "ac-storyboard-06.webp", caption: "Storyboard — 06" },
-];
-
-const productDesignImagesBottom = [
-  { id: "ac-product-05.webp", caption: "Product design — 05" },
-];
-
-// ── Sub-components ─────────────────────────────────────────────────────────────
-
-function SectionLabel({ children }: { children: string }) {
+function Chapter({ index, children }: { index: number; children: ReactNode }) {
+  const [id, label] = sections[index];
   return (
-    <p className="type-section-nav mb-[32px] md:mb-[48px]">
+    <section className="ac-chapter scroll-mt-20 outline-none border-b border-black/15 pt-[56px] pb-[80px] md:pb-[120px] first:pt-2 first:border-t first:pb-[40px] md:first:pb-[56px] last:border-0"
+      id={id} tabIndex={-1} aria-labelledby={id + "-title"}>
+      <CaseStudyHeading sections={navSections} current={id}>{number(index)} — {label}</CaseStudyHeading>
       {children}
-    </p>
+    </section>
   );
 }
 
-function SubDivider() {
-  return <div className="border-t border-black/[0.07] mt-[40px] mb-[8px]" />;
-}
-
-function ImagePlaceholder({ filename, caption, ratio = "16/9" }: { filename: string; caption?: string; ratio?: string }) {
-  const [error, setError] = useState(false);
+function Lead({ label, title, children }: { label: string; title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-[6px]">
-      {error ? (
-        <div
-          className="w-full bg-black/[0.03] border border-dashed border-black/12 flex items-center justify-center"
-          style={{ aspectRatio: ratio }}
-        >
-          <p className="type-eyebrow text-black/25">{filename}</p>
-        </div>
-      ) : (
-        <ResponsiveImage
-          src={`/${filename}`}
-          alt={caption || filename}
-          className="w-full h-auto block"
-          loading="lazy"
-          decoding="async"
-          onError={() => setError(true)}
-        />
-      )}
-      {caption && <p className="font-futura-heavy text-[11px] opacity-30 text-black">{caption}</p>}
+    <div className="ac-grid mb-[48px] md:mb-[64px]">
+      <p className="type-eyebrow">{label}</p>
+      <div className="@2xl:col-span-3">
+        <h3 className="font-inria-serif text-[clamp(1.4rem,2.4vw,2.2rem)] leading-[1.2] tracking-tight mb-[20px]">{title}</h3>
+        <p className="font-futura-medium text-[14px] md:text-[15px] leading-relaxed text-black/70 max-w-[600px]">{children}</p>
+      </div>
     </div>
   );
 }
 
-// ── Sidebar nav ───────────────────────────────────────────────────────────────
-
-function SidebarNav({
-  active,
-  visible,
-  onNavigate,
-}: {
-  active: string;
-  visible: boolean;
-  onNavigate: (id: string) => void;
-}) {
-  const activeIdx = navSections.findIndex((s) => s.id === active);
-
+function Photo({ file, alt, caption, className = "" }: { file: string; alt: string; caption?: string; className?: string }) {
   return (
-    <nav
-      className="hidden xl:flex flex-col items-start"
-      style={{
-        position:      "fixed",
-        left:          "36px",
-        top:           "50%",
-        transform:     "translateY(-50%)",
-        zIndex:        20,
-        opacity:       visible ? 1 : 0,
-        pointerEvents: visible ? "auto" : "none",
-        transition:    "opacity 0.4s ease",
-      }}
-    >
-      {navSections.map((section, i) => {
-        const isActive = i === activeIdx;
-        return (
-          <div key={section.id} className="flex flex-col items-start">
-            <button
-              onClick={() => onNavigate(section.id)}
-              className="flex items-center gap-[10px] py-[2px]"
-              style={{ outline: "none", background: "none", border: "none", cursor: "pointer" }}
-            >
-              <div
-                style={{
-                  width:           isActive ? "8px" : "5px",
-                  height:          isActive ? "8px" : "5px",
-                  borderRadius:    "50%",
-                  border:          isActive ? "1px solid #63C2BD" : "1px solid rgba(19,19,19,0.28)",
-                  backgroundColor: isActive ? "#63C2BD" : "transparent",
-                  flexShrink:      0,
-                  transition:      "width 0.35s cubic-bezier(.4,0,.2,1), height 0.35s cubic-bezier(.4,0,.2,1), background-color 0.3s ease, border-color 0.3s ease",
-                }}
-              />
-              <span
-                style={{
-                  fontSize:      "11px",
-                  letterSpacing: "0.02em",
-                  textTransform: "none",
-                  fontFamily:    "var(--font-futura-medium)",
-                  color:         isActive ? "#63C2BD" : "#131313",
-                  whiteSpace:    "nowrap",
-                  opacity:       isActive ? 1 : 0,
-                  transform:     isActive ? "translateX(0)" : "translateX(-4px)",
-                  transition:    "opacity 0.3s ease, transform 0.3s ease",
-                  pointerEvents: isActive ? "auto" : "none",
-                }}
-              >
-                {section.label}
-              </span>
-            </button>
-
-            {i < navSections.length - 1 && (
-              <div
-                style={{
-                  width:           "1px",
-                  height:          "20px",
-                  backgroundColor: "rgba(19,19,19,0.16)",
-                  marginLeft:      isActive ? "3.5px" : "2px",
-                  marginTop:       "2px",
-                  marginBottom:    "2px",
-                  transition:      "margin-left 0.35s cubic-bezier(.4,0,.2,1)",
-                }}
-              />
-            )}
-          </div>
-        );
-      })}
-    </nav>
+    <figure className="flex flex-col gap-[6px]">
+      <ResponsiveImage className={"w-full h-auto object-cover " + className} src={media + file} alt={alt}
+        sizes="(min-width: 1100px) 44vw, (min-width: 768px) calc(100vw - 384px), 92vw" />
+      {caption && <figcaption className="font-futura-heavy text-[11px] opacity-40 text-black">{caption}</figcaption>}
+    </figure>
   );
 }
 
-// ── Page ───────────────────────────────────────────────────────────────────────
+function Overview() {
+  return (
+    <Chapter index={0}>
+      <Lead label="Research question" title="Can a home notice how we feel?">
+        At Tsinghua University, I helped turn a Beijing apartment into a living lab for studying everyday behaviour. That work led me to a more personal question. How can I tell when a housemate might welcome a little company?
+      </Lead>
+      <div className="grid @xl:grid-cols-3 gap-[16px]">
+        {[[270, "Home survey respondents"], [25, "VR study participants"], [1, "Co-authored paper"]].map(([n, label]) =>
+          <div key={n} className="border border-black/15 px-[24px] py-[28px]">
+            <p className="font-inria-serif leading-none tracking-tight text-[clamp(2rem,4vw,3.5rem)] mb-[10px]">{n}</p>
+            <p className="type-body-key">{label}</p>
+          </div>)}
+      </div>
+    </Chapter>
+  );
+}
+
+// Question 9 was multiple choice. All percentages use the same denominator.
+const priorities: [string, number][] = [
+  ["Home security", 164], ["Health management", 140], ["Cleaning", 109],
+  ["Emergency assistance", 88], ["Energy saving", 71], ["Climate control", 60],
+  ["Entertainment", 58], ["Emotional companionship", 12], ["Other", 1],
+];
+
+function Research() {
+  return (
+    <Chapter index={1}>
+      <div className="ac-grid ac-survey">
+        <div>
+          <h3 className="type-eyebrow mb-[16px]">What do people expect from a smart home?</h3>
+          <p className="type-body">In the team’s survey, people put security and health first. Just 12 of 270 respondents selected emotional companionship. Reading the interview notes, I started looking for ways people already showed care at home.</p>
+        </div>
+        <figure className="@2xl:col-span-3 border border-black/15 p-4 md:p-6">
+          <figcaption className="type-body-key mb-4">Which needs matter most at home?</figcaption>
+          <ul>
+            {priorities.map(([name, count]) => (
+              <li key={name} className="type-body-sm">
+                <span>{name}</span>
+                <div className="ac-track"><div style={{ width: count / 270 * 100 + "%" }} /></div>
+                <span>{(count / 270 * 100).toFixed(1)}%</span>
+              </li>
+            ))}
+          </ul>
+          <p className="type-body-sm text-black/50 mt-4">Future Lab smart home survey, 2021. Respondents could select multiple needs (n = 270).</p>
+        </figure>
+      </div>
+      <div className="ac-grid ac-divider">
+        <div className="@2xl:col-span-2">
+          <h3 className="type-eyebrow mb-[16px]">The quiet hours</h3>
+          <p className="type-body-key mb-5">One detail from our shared-home persona stayed with me. Doing laundry late at night could wake a housemate, but asking if they were asleep could wake them too.</p>
+          <p className="type-body border-l-2 border-brand pl-4">Only 11 respondents selected shared rental housing. I chose this situation as a design question for further exploration.</p>
+        </div>
+        <div className="@2xl:col-span-2">
+          <Photo file="workshop.webp" className="aspect-[2/1] object-[center_25%]" alt="Mapping household activities and device interactions on a wall" />
+        </div>
+      </div>
+    </Chapter>
+  );
+}
+
+function LivingLab() {
+  return (
+    <Chapter index={2}>
+      <Lead label="Fieldwork" title="An apartment that still felt like home">
+        The team wanted to study posture, speech and facial expressions during everyday activities. I worked with researchers and contractors to fit recording equipment around furniture and daily routines, checking progress on weekly site visits.
+      </Lead>
+      <LivingLabPlan />
+      <div className="ac-grid ac-divider">
+        <div className="@2xl:col-span-2 grid grid-cols-2 gap-[12px]">
+          <Photo file="floor.webp" className="aspect-[4/3]" alt="Triangulated pressure-sensing floor surface" caption="A pressure-sensitive floor for studying gait." />
+          <Photo file="cables.webp" className="aspect-[4/3]" alt="Network and power connections during installation" caption="Power and data connections during installation." />
+        </div>
+        <div className="@2xl:col-span-2">
+          <h3 className="type-eyebrow mb-[16px]">Where could a camera go?</h3>
+          <p className="type-body">After reviewing other living labs, I compared costs, mounting options and power requirements. A motorised rail could run on mains power, but it needed to fit the wall. I contacted a supplier to check whether they could make a wall-mounted version.</p>
+        </div>
+      </div>
+    </Chapter>
+  );
+}
+
+function Poster() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [zoom, setZoom] = useState(1);
+  return (
+    <>
+      <button type="button" className="ac-poster" onClick={() => {
+        setZoom(1);
+        dialog.current?.showModal();
+      }}>
+        <ResponsiveImage src={media + "poster.webp"} sizes="(min-width: 720px) 40vw, 85vw" alt="" />
+        <span><Expand size={16} /> Enlarge research poster</span>
+      </button>
+      <dialog className="ac-dialog" ref={dialog} aria-label="ACII research poster" onClick={e => {
+        if (e.target === dialog.current) dialog.current.close();
+      }}>
+        <div className="ac-tools">
+          <span>ACII 2021</span>
+          <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => setZoom(zoom - 1)}><Minus size={17} /></button>
+          <button aria-label="Zoom in" disabled={zoom === 5} onClick={() => setZoom(zoom + 1)}><Plus size={17} /></button>
+          <a aria-label="Open full resolution poster" href={media + "poster.webp"} target="_blank" rel="noopener noreferrer"><ArrowUpRight size={18} /></a>
+          <button aria-label="Close poster" onClick={() => dialog.current?.close()}><X size={20} /></button>
+        </div>
+        <div className="ac-poster-scroll" tabIndex={0}>
+          <img loading="lazy" src={media + "poster.webp"} width="2920" height="1642" style={{ width: zoom * 100 + "%" }}
+            alt="ACII poster showing the VR experiment, construction of the gesture dataset and comparison of two fear recognition models" />
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+function Publication() {
+  return (
+    <Chapter index={3}>
+      <Lead label="VR experiment" title="What does fear look like in motion?">
+        In a separate experiment, 25 participants played VR horror games. This let the team study spontaneous gestures. I helped run the sessions and collected video, audio and skeletal data on site.
+      </Lead>
+      <div className="ac-experiment">
+        <Photo file="vr.png" alt="A participant wearing a headset and using two controllers in the VR study" caption="01  /  Participants reacted to events inside the game." />
+        <Photo file="setup.png" alt="Annotated capture area with a computer, phone and Kinect camera" caption="02  /  A depth camera recorded movement at 25 frames per second." />
+        <Photo file="skeleton.png" alt="Diagram labelling all 25 points on the body" caption="03  /  Each frame tracked 25 skeletal points in three dimensions." />
+      </div>
+      <div className="ac-grid ac-divider">
+        <div className="@2xl:col-span-2">
+          <p className="type-eyebrow mb-[16px]">ACII 2021 / Co-author</p>
+          <h3 className="type-body-key mb-4">Gesture-based Fear Recognition Using Non-performance Dataset from VR Horror Games</h3>
+          <p className="type-body mb-5">The team labelled sequences of movement and compared two models. The bidirectional LSTM achieved <strong className="font-futura-heavy font-normal">71.43% accuracy</strong> in recognising fear in this VR dataset. How well it might work in everyday homes remains an open question.</p>
+          <a className="type-body-sm ac-link" href={paper} target="_blank" rel="noopener noreferrer">Read the paper on IEEE Xplore <ArrowUpRight size={14} /></a>
+        </div>
+        <div className="@2xl:col-span-2"><Poster /></div>
+      </div>
+    </Chapter>
+  );
+}
+
+function Direction() {
+  return (
+    <Chapter index={4}>
+      <Lead label="Independent project by Weilin Sun" title="From sensing emotion to sharing it">
+        I drew on my internship research to design Signal Light, a lamp and companion app for housemates. I wanted to explore how much a change in light could say without revealing the details of someone’s day.
+      </Lead>
+      <div className="ac-grid ac-divider">
+        <div className="@2xl:col-span-2">
+          <Photo file="sketch.webp" alt="Black sketch sheet exploring projected light and the orbit of a glowing sphere" />
+        </div>
+        <div className="@2xl:col-span-2">
+          <h3 className="type-eyebrow mb-[28px]">What can a moving light convey?</h3>
+          <ol className="space-y-5">
+            {[
+              ["A day in colour", "I used six colours as a visual vocabulary for this concept. Each stands for a different emotion."],
+              ["An orbit for time", "The path of the moon suggested a way to show time passing. One trip around the rail retraces a day in 24 seconds."],
+              ["A moment to respond", "The lamp gives a housemate a cue. They can choose whether to ask a question, make tea or simply give someone space."],
+            ].map(([title, text], index) => (
+              <li key={title} className="border-l-2 border-brand pl-[16px] py-[4px]">
+                <p className="type-body-key mb-[6px]">{number(index)} — {title}</p>
+                <p className="type-body">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </Chapter>
+  );
+}
+
+function Product() {
+  return (
+    <Chapter index={5}>
+      <div className="ac-grid">
+        <div>
+          <h3 className="type-eyebrow mb-[16px]">A day in 24 seconds</h3>
+          <p className="type-body-key mb-4">Press play to watch a day pass in 24 seconds, or drag the timeline to an hour.</p>
+          <p className="type-body">This interactive model uses a fictional sequence of emotions to show how the concept works.</p>
+        </div>
+        <div className="@2xl:col-span-3"><SignalLightDemo /></div>
+      </div>
+      <SignalAssembly />
+      <div className="ac-grid ac-divider">
+        <div>
+          <h3 className="type-eyebrow mb-[16px]">A small light in a shared room</h3>
+          <p className="type-body">I designed a tilted track around a magnetic base. The glowing sphere changes colour as it travels. The rail measures 32 × 27 cm, small enough for a bedside table.</p>
+        </div>
+        <div className="ac-renders @2xl:col-span-3">
+          <Photo file="lamp.webp" alt="Warm yellow Signal Light on a shelf in a softly lit room" />
+          <Photo file="spectrum.webp" alt="Product rendering showing the sequence of colours along the rail" />
+        </div>
+      </div>
+      <details className="ac-drawings mt-8 border border-black/15">
+        <summary className="type-body-sm flex items-center justify-between gap-3 p-4">Original drawings and dimensions <Plus size={16} aria-hidden /></summary>
+        <div className="grid @xl:grid-cols-2 gap-6 items-center p-4 pt-0">
+          <Photo file="exploded.webp" alt="Exploded rendering of the shade, bulb, track, battery and magnetic base" caption="Exploded view of the proposed assembly." />
+          <Photo file="size.webp" alt="Side elevation of the 32 cm wide and 9 cm high concept" caption="Side view with overall dimensions." />
+        </div>
+      </details>
+    </Chapter>
+  );
+}
+
+const story = [
+  { title: "Coming home", text: "Kim goes straight to his room. Vicky notices he seems quieter than usual.", frames: [
+    ["04", "Kim standing alone beside his bed"], ["01", "Vicky glances into the room"],
+  ] },
+  { title: "Looking back", text: "In my original scenario, Vicky starts Kim’s light and watches the orbit move back through his day.", frames: [
+    ["02", "Vicky starts the light from her phone"], ["03", "The lamp begins its orbit from the current time"],
+  ] },
+  { title: "Checking in", text: "She brings him a hot drink. Whether to talk is still up to Kim.", frames: [
+    ["05", "Coloured points trace a day around the lamp"], ["06", "Vicky offers Kim a warm drink"],
+  ] },
+];
+
+function Reflection() {
+  return (
+    <Chapter index={7}>
+      <Lead label="Storyboard" title="An evening with Kim and Vicky">
+        My storyboard used a familiar moment between housemates to explore what happens after someone sees the light.
+      </Lead>
+      <div className="ac-story space-y-[32px]">
+        {story.map(({title, text, frames}, index) =>
+          <article key={title} className="ac-grid">
+            <div>
+              <h3 className="type-eyebrow mb-[16px]">{number(index)} — {title}</h3>
+              <p className="type-body">{text}</p>
+            </div>
+            <div className="ac-frames @2xl:col-span-3 grid grid-cols-2 gap-2 md:gap-3">
+              {frames.map(([id, alt]) =>
+                <ResponsiveImage className="w-full" key={id} src={"/ac-storyboard-" + id + ".webp"} alt={alt} sizes="(min-width: 1200px) 35vw, 45vw" />)}
+            </div>
+          </article>)}
+      </div>
+      <div className="ac-divider">
+        <p className="type-eyebrow tracking-[0.1em] mb-[32px] md:mb-[48px]">Looking back</p>
+        <div className="max-w-[680px]">
+          <h3 className="font-inria-serif text-[clamp(1.2rem,2vw,1.8rem)] leading-[1.3] tracking-tight mb-[24px] md:mb-[32px]">Who gets to see how I feel?</h3>
+          <p className="type-body mb-[20px]">In the storyboard, Vicky can replay Kim’s day. I never show Kim deciding to share it. That missing step is the first thing I would change today.</p>
+          <p className="type-body">I would start with the light off. Kim could choose a moment to share, correct a misread emotion or simply ask for quiet. I would then test with housemates whether a colour feels helpful, ambiguous or intrusive.</p>
+        </div>
+      </div>
+      <ResponsiveImage className="w-full mt-[48px]" src="/ac-product-05.webp" alt="Original illustration of two housemates together beside the glowing light" />
+    </Chapter>
+  );
+}
 
 export default function AffectiveComputingPage() {
-  const [scrollY, setScrollY]         = useState(0);
-  const [activeSection, setActive]    = useState(navSections[0].id);
-  const [showSidebar, setShowSidebar] = useState(false);
-  const [titleH, setTitleH]           = useState(0);
-  const caseStudyRef                  = useRef<HTMLDivElement>(null);
-  const titleBlockRef                 = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const measure = () => {
-      if (titleBlockRef.current) setTitleH(titleBlockRef.current.offsetHeight);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
+  const { labels, language } = useLanguage();
   const introRef = useRef<HTMLElement>(null);
+  const { hash } = useLocation();
+  useLayoutEffect(() => {
+    const target = hash === "#signal-light" || hash === "#signal-assembly" ? document.querySelector(hash) : null;
+    if (!target) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const scroll = () => window.scrollBy(0, target.getBoundingClientRect().top - 74);
+    scroll();
+    let active = true;
+    document.fonts.ready.then(() => { if (active) scroll(); });
+    return () => { active = false; };
+  }, [hash]);
   useEffect(() => {
-    const el = introRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => setShowSidebar(!e.isIntersecting),
-      { threshold: 0 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    navSections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([e]) => { if (e.isIntersecting) setActive(id); },
-        { rootMargin: "-20% 0px -60% 0px" }
-      );
-      obs.observe(el);
-      observers.push(obs);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.add("ac-in-view");
+        observer.unobserve(entry.target);
+      }
     });
-    return () => observers.forEach((o) => o.disconnect());
+    document.querySelectorAll(".ac-survey, .ac-story article").forEach(el => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
-  };
-
   return (
-    <div className="min-h-screen w-full bg-my-bg text-black font-serif">
-
-      {/* Fixed header */}
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <Header right="projects" />
-      </div>
-
-      {/* ══════════════════════════════════════════════
-          SCREEN 1 — HERO
-      ══════════════════════════════════════════════ */}
-      <section className="responsive-background"
-        style={{
-          position:           "relative",
-          height:             "100svh",
-          ...responsiveBackground("/slbg.png"),
-          backgroundSize:     "cover",
-          backgroundPosition: typeof window !== "undefined" && window.innerWidth < 768
-            ? `center ${scrollY * 0.1}px`
-            : `center ${scrollY * 0.22}px`,
-          backgroundRepeat:   "no-repeat",
-        }}
-      >
-        {/* Sticky title block */}
-        <div ref={titleBlockRef} className="sticky top-[48px] md:top-[64px] px-[24px] md:px-[48px] xl:px-[80px] pt-[20px] md:pt-[28px] pb-[16px] md:pb-[22px]">
-          <h1
-            className="font-inria-serif leading-[0.95] tracking-tighter text-black bg-my-bg"
-            style={{
-              fontSize:     "clamp(1.5rem, 3.8vw, 4.2rem)",
-              paddingLeft:  "4px",
-              paddingRight: "4px",
-              display:      "inline",
-              marginBottom: "0",
-            }}
-          >
-            Affective computing in human habitats— Emotional Needs at shared House
-          </h1>
-
-          <div className="flex flex-wrap gap-2 mt-[20px] md:mt-[32px]">
-            {heroTags.map((t) => (
-              <span
-                key={t}
-                className="inline-flex rounded-full border border-black px-3 py-1 type-chip text-black bg-my-bg"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Down arrow */}
-        <button
-          onClick={() => {
-            const headerH = window.innerWidth >= 768 ? 64 : 48;
-            window.scrollTo({ top: window.innerHeight - titleH - headerH, behavior: "smooth" });
-          }}
-          aria-label="Scroll down"
-          className="absolute left-1/2 -translate-x-1/2 bottom-[28px] flex items-center justify-center rounded-full bg-my-bg border border-black/25 group hover:border-brand transition-colors duration-200"
-          style={{
-            width: "44px", height: "44px", cursor: "pointer",
-            opacity:       scrollY > 0 ? 0 : 1,
-            pointerEvents: scrollY > 0 ? "none" : "auto",
-            transition:    "opacity 0.3s ease",
-          }}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-black/60 group-hover:text-brand transition-colors duration-200"
-          >
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
-        </button>
-      </section>
-
-      {/* ══════════════════════════════════════════════
-          SCREEN 2 — PROJECT INTRO
-      ══════════════════════════════════════════════ */}
-      <section
-        ref={introRef}
-        className="flex flex-col pb-[56px] md:pb-[80px]"
-      >
-        <div className="flex flex-col md:grid md:grid-cols-2 px-[24px] md:px-[96px]">
-
-          {/* Left — image */}
-          <div className="flex flex-col justify-center self-stretch">
-            <ResponsiveImage
-              src="/slintro.png"
-              alt="Affective computing research overview"
-              className="w-full"
-              style={{ display: "block" }}
-            />
-          </div>
-
-          {/* Right — project details */}
-          <div className="flex flex-col justify-center py-[28px] md:pt-[112px] md:pb-[72px] md:pl-[48px]">
-            {introDetails.map((item) => (
-              <div
-                key={item.label}
-                className="grid grid-cols-[100px_1fr] md:grid-cols-[130px_1fr] gap-x-[10px] md:gap-x-[14px] py-[12px] md:py-[20px] border-b border-black/12 last:border-b-0 items-start"
-              >
-                <p className="type-eyebrow md:text-[14px] leading-relaxed pt-[2px]">
-                  {item.label}
-                </p>
-                <p className="font-futura-medium text-[13px] md:text-[15px] leading-relaxed text-black">
-                  {item.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════
-          CASE STUDY SECTIONS
-      ══════════════════════════════════════════════ */}
-      <div ref={caseStudyRef} className="relative">
-
-        <SidebarNav
-          active={activeSection}
-          visible={showSidebar}
-          onNavigate={scrollToSection}
+    <div className="ac-page min-h-screen w-full bg-my-bg text-black font-serif">
+      <div className="fixed top-0 left-0 right-0 z-50"><Header right="projects" /></div>
+      <main>
+        <CaseStudyHero
+          title="Affective Computing in Smart Living Environments"
+          tags={["Tsinghua University / Future Lab", "HCI Research", "Living Lab", "ACII 2021", "Interaction Design"]}
+          background="/slbg.png"
+          compactIntro
         />
-
-        <div className="w-full px-[24px] md:px-[192px] pb-[80px]">
-
-          {/* ══════════ 01 — BACKGROUND ══════════ */}
-          <section id="s-background" className="pb-[40px] md:pb-[56px] border-b border-black/15">
-            <div className="border-t border-black/15 mb-[8px]" />
-            <SectionLabel>01 — Background</SectionLabel>
-            <ImagePlaceholder filename="ac-background.webp" caption="Background" ratio="16/9" />
-          </section>
-
-          {/* ══════════ 02 — RESEARCH ══════════ */}
-          <section id="s-research" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>02 — Research</SectionLabel>
-            <div className="flex flex-col gap-[24px] md:gap-[32px]">
-              {researchImages.map((img) => (
-                <ImagePlaceholder key={img.id} filename={img.id} caption={img.caption} ratio="16/9" />
-              ))}
-            </div>
-          </section>
-
-          {/* ══════════ 03 — DESIGN OVERVIEW ══════════ */}
-          <section id="s-designoverview" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>03 — Design Overview</SectionLabel>
-            <ImagePlaceholder filename="ac-design-overview.webp" caption="Design overview" ratio="16/9" />
-          </section>
-
-          {/* ══════════ 04 — LIVING LAB ══════════ */}
-          <section id="s-livinglab" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>04 — Living Lab</SectionLabel>
-            <ImagePlaceholder filename="ac-research-livinglab.webp" caption="Living lab" ratio="16/9" />
-          </section>
-
-          {/* ══════════ 05 — PRODUCT DESIGN ══════════ */}
-          <section id="s-productdesign" className="pt-[40px] md:pt-[56px] pb-[80px] md:pb-[120px]">
-            <SectionLabel>05 — Product Design</SectionLabel>
-
-            <div className="flex flex-col gap-[24px] md:gap-[32px]">
-              {productDesignImagesTop.map((img) => (
-                <ImagePlaceholder key={img.id} filename={img.id} caption={img.caption} ratio="16/9" />
-              ))}
-            </div>
-
-            <SubDivider />
-
-            {/* Interactive screen explorer — hi-fi, by architecture node */}
-            <div className="mt-[24px] mb-[24px]">
-              <p className="type-eyebrow mb-[16px]">User Interface Design</p>
-              <InterfaceExplorer />
-            </div>
-
-            <SubDivider />
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-[12px] mt-[24px]">
-              {productStoryboard.map((img) => (
-                <ImagePlaceholder key={img.id} filename={img.id} caption={img.caption} ratio="16/9" />
-              ))}
-            </div>
-
-            <div className="flex flex-col gap-[24px] md:gap-[32px] mt-[24px]">
-              {productDesignImagesBottom.map((img) => (
-                <ImagePlaceholder key={img.id} filename={img.id} caption={img.caption} ratio="16/9" />
-              ))}
-            </div>
-          </section>
-
-          {/* Back link */}
-          <div className="pt-[48px]">
-            <Link
-              to="/projects"
-              className="font-futura-heavy text-[12px] opacity-30 hover:opacity-100 transition-opacity inline-flex items-center gap-2"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M19 12H5M5 12L12 19M5 12L12 5" />
-              </svg>
-              Back to projects
-            </Link>
+        <CaseStudyIntro
+          sectionRef={introRef}
+          image={{ src: "/slintro.png", alt: "Axonometric study of movement, sensing and interaction in a home" }}
+          details={introDetails}
+          fillScreen
+        />
+        <CaseStudyNav sections={navSections} />
+        <CaseStudyBody wide>
+          <div className="@container">
+            <Overview />
+            <Research />
+            <LivingLab />
+            <Publication />
+            <Direction />
+            <Product />
+            <Chapter index={6}>
+              <div className="ac-grid mb-[32px]">
+                <h3 className="type-eyebrow">A companion app</h3>
+                <p className="@2xl:col-span-3 type-body max-w-[600px]">I placed Signal Light alongside room controls in the smart home app. The Emotion screen opens an individual light. Select a colour below the phone to compare three states from my original interface designs.</p>
+              </div>
+              <SignalInterface />
+            </Chapter>
+            <Reflection />
           </div>
-
-        </div>
-      </div>
+          <div className="pt-[48px]">
+            <Link className="font-futura-heavy text-[12px] opacity-30 hover:opacity-100 transition-opacity inline-flex items-center gap-2"
+              lang={language} to="/projects"><ArrowLeft size={14} />{labels.backToProjects}</Link>
+          </div>
+        </CaseStudyBody>
+      </main>
     </div>
   );
 }

@@ -175,8 +175,8 @@ export const portfolioZh: PortfolioTranslation = {
       chips: ["平台体验设计", "面向消费者／企业", "多方协作平台"],
     },
     affectivecomputing: {
-      title: "居住空间中的情感计算：合租者的情感需求",
-      chips: ["情感计算", "智能家居研究", "已发表研究"],
+      title: "智能人居环境中的情感计算",
+      chips: ["清华大学未来实验室", "人机交互研究", "交互设计", "ACII 2021"],
     },
     healthtech: {
       title: "面向妊娠期糖尿病管理的人工智能营养平台",

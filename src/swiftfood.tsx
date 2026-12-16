@@ -1,9 +1,10 @@
 import ResponsiveImage from "./components/ResponsiveImage";
 import CaseStudyHero from "./components/CaseStudyHero";
 import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "./components/Header";
+import { CaseStudyNav, CaseStudyHeading } from "./components/CaseStudyNav";
 
 // ── Nav sections ──────────────────────────────────────────────────────────────
 
@@ -100,14 +101,6 @@ const phases = [
 
 // ── Sub-components ─────────────────────────────────────────────────────────────
 
-function SectionLabel({ children }: { children: string }) {
-  return (
-    <p className="type-section-nav mb-[32px] md:mb-[48px]">
-      {children}
-    </p>
-  );
-}
-
 
 function TreeNode({ label, sub }: { label: string; sub?: string }) {
   return (
@@ -172,139 +165,10 @@ function ImagePlaceholder({ filename, caption, ratio = "auto" }: { filename: str
   );
 }
 
-// ── Sidebar nav ───────────────────────────────────────────────────────────────
-
-function SidebarNav({
-  active,
-  visible,
-  onNavigate,
-}: {
-  active: string;
-  visible: boolean;
-  onNavigate: (id: string) => void;
-}) {
-  const activeIdx = navSections.findIndex((s) => s.id === active);
-
-  return (
-    <nav
-      className="hidden xl:flex flex-col items-start"
-      style={{
-        position:      "fixed",
-        left:          "36px",
-        top:           "50%",
-        transform:     "translateY(-50%)",
-        zIndex:        20,
-        opacity:       visible ? 1 : 0,
-        pointerEvents: visible ? "auto" : "none",
-        transition:    "opacity 0.4s ease",
-      }}
-    >
-      {navSections.map((section, i) => {
-        const isActive = i === activeIdx;
-        return (
-          <div key={section.id} className="flex flex-col items-start">
-            <button
-              onClick={() => onNavigate(section.id)}
-              className="flex items-center gap-[10px] py-[2px]"
-              style={{ outline: "none", background: "none", border: "none", cursor: "pointer" }}
-            >
-              {/* Circle — animates size, fill, border */}
-              <div
-                style={{
-                  width:           isActive ? "8px" : "5px",
-                  height:          isActive ? "8px" : "5px",
-                  borderRadius:    "50%",
-                  border:          isActive ? "1px solid #63C2BD" : "1px solid rgba(19,19,19,0.28)",
-                  backgroundColor: isActive ? "#63C2BD" : "transparent",
-                  flexShrink:      0,
-                  // smooth all geometric + colour changes
-                  transition:      "width 0.35s cubic-bezier(.4,0,.2,1), height 0.35s cubic-bezier(.4,0,.2,1), background-color 0.3s ease, border-color 0.3s ease",
-                }}
-              />
-              {/* Label: only for active, fade in/out */}
-              <span
-                style={{
-                  fontSize:      "11px",
-                  letterSpacing: "0.02em",
-                  textTransform: "none",
-                  fontFamily:    "var(--font-futura-medium)",
-                  color:         isActive ? "#63C2BD" : "#131313",
-                  whiteSpace:    "nowrap",
-                  opacity:       isActive ? 1 : 0,
-                  // slide-in from left while fading
-                  transform:     isActive ? "translateX(0)" : "translateX(-4px)",
-                  transition:    "opacity 0.3s ease, transform 0.3s ease",
-                  pointerEvents: isActive ? "auto" : "none",
-                }}
-              >
-                {section.label}
-              </span>
-            </button>
-
-            {/* Connecting line between dots */}
-            {i < navSections.length - 1 && (
-              <div
-                style={{
-                  width:         "1px",
-                  height:        "20px",
-                  backgroundColor: "rgba(19,19,19,0.16)",
-                  // nudge line to stay centred under the circle regardless of size
-                  marginLeft:    isActive ? "3.5px" : "2px",
-                  marginTop:     "2px",
-                  marginBottom:  "2px",
-                  transition:    "margin-left 0.35s cubic-bezier(.4,0,.2,1)",
-                }}
-              />
-            )}
-          </div>
-        );
-      })}
-    </nav>
-  );
-}
-
 // ── Page ───────────────────────────────────────────────────────────────────────
 
 export default function SwiftFood() {
-  const [activeSection, setActive]    = useState(navSections[0].id);
-  const [showSidebar, setShowSidebar] = useState(false);
-  const caseStudyRef                  = useRef<HTMLDivElement>(null);
-
-  // Sidebar: show only when intro section is completely off screen (scrolled past),
-  // hide again if user scrolls back up and intro re-enters the viewport.
   const introRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = introRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => setShowSidebar(!e.isIntersecting),
-      { threshold: 0 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  // Active section tracking
-  useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    navSections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([e]) => { if (e.isIntersecting) setActive(id); },
-        { rootMargin: "-20% 0px -60% 0px" }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((o) => o.disconnect());
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
-  };
 
   return (
     <div className="min-h-screen w-full bg-my-bg text-black font-serif">
@@ -332,20 +196,16 @@ export default function SwiftFood() {
           CASE STUDY SECTIONS
           Sidebar appears once this div enters the viewport.
       ══════════════════════════════════════════════ */}
-      <div ref={caseStudyRef} className="relative">
+      <div className="relative">
 
-        <SidebarNav
-          active={activeSection}
-          visible={showSidebar}
-          onNavigate={scrollToSection}
-        />
+        <CaseStudyNav sections={navSections} />
 
         <CaseStudyBody wide>
 
           {/* 01 — Overview */}
           <section id="s-context" className="pb-[40px] md:pb-[56px] border-b border-black/15">
             <div className="border-t border-black/15 mb-[8px]" />
-            <SectionLabel>01 — Overview</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-context">01 — Overview</CaseStudyHeading>
 
             {/* Product Ecosystem — text col 1 | diagram cols 2-4 */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[56px] md:mb-[72px]">
@@ -447,7 +307,7 @@ export default function SwiftFood() {
 
           {/* 02 — Product Evolution */}
           <section id="s-evolution" className="pt-[56px] pb-[80px] md:pb-[120px] border-b border-black/15">
-            <SectionLabel>02 — Product Evolution: From individual to catering to B2B2C</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-evolution">02 — Product Evolution: From individual to catering to B2B2C</CaseStudyHeading>
             <div className="flex flex-col">
 
               {/* Full-width spine with 3 phase dots + brand dot at 1/3 */}
@@ -537,7 +397,7 @@ export default function SwiftFood() {
 
           {/* 03 — The Design Challenge: Four Roles */}
           <section id="s-roles" className="pt-[56px] pb-[80px] md:pb-[120px] border-b border-black/15">
-            <SectionLabel>03 — The Design Challenge</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-roles">03 — The Design Challenge</CaseStudyHeading>
 
             {/* Thesis */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[56px] md:mb-[72px]">
@@ -611,7 +471,7 @@ export default function SwiftFood() {
 
           {/* 04 — Design System */}
           <section id="s-brand-system" className="pt-[56px] pb-[80px] md:pb-[120px] border-b border-black/15">
-            <SectionLabel>04 — Design System</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-brand-system">04 — Design System</CaseStudyHeading>
 
             {/* Thesis */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[56px] md:mb-[72px]">
@@ -746,7 +606,7 @@ export default function SwiftFood() {
 
           {/* 05 — Individual Ordering */}
           <section id="s-challenge" className="pt-[56px] pb-[80px] md:pb-[120px] border-b border-black/15">
-            <SectionLabel>05 — Individual Ordering</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-challenge">05 — Individual Ordering</CaseStudyHeading>
 
             {/* 05a — Path Not Taken */}
             <div id="s-exploration">
@@ -892,7 +752,7 @@ export default function SwiftFood() {
 
           {/* 06 — Designing for Merchants */}
           <section id="s-design-system" className="pt-[56px] pb-[256px] border-b border-black/15">
-            <SectionLabel>06 — Designing for merchants</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-design-system">06 — Designing for merchants</CaseStudyHeading>
 
             {/* Intro — text col 1 | blank col 2 | body cols 3-4 */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">
@@ -985,7 +845,7 @@ export default function SwiftFood() {
 
           {/* 07 — Catering & Corporate */}
           <section id="s-operations" className="pt-[56px] pb-[80px] md:pb-[120px] border-b border-black/15">
-            <SectionLabel>07 — Catering & Corporate</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-operations">07 — Catering & Corporate</CaseStudyHeading>
 
             {/* 07a — Catering */}
             <div className="mb-[56px]">
@@ -1056,7 +916,7 @@ export default function SwiftFood() {
 
           {/* 08 — Rider's App */}
           <section id="s-riders" className="pt-[56px] pb-[80px] md:pb-[120px] border-b border-black/15">
-            <SectionLabel>08 — Rider's App</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-riders">08 — Rider's App</CaseStudyHeading>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">
               <div>
@@ -1086,7 +946,7 @@ export default function SwiftFood() {
 
           {/* 09 — Outcomes */}
           <section id="s-outcomes" className="pt-[56px] pb-[80px] md:pb-[120px] border-b border-black/15">
-            <SectionLabel>09 — Outcomes</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-outcomes">09 — Outcomes</CaseStudyHeading>
 
             {/* Business metrics */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px] mb-[48px] md:mb-[64px]">

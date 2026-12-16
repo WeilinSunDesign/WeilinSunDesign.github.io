@@ -1,0 +1,91 @@
+.case-nav {
+  display: none;
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 4px;
+  z-index: 20;
+  font: 11px/1.5 var(--font-futura-medium);
+  letter-spacing: .02em;
+  transition: opacity .4s ease;
+  --step: clamp(22px, calc((100dvh - 144px) / var(--count)), 44.5px);
+}
+.case-nav[inert] { opacity: 0; pointer-events: none; }
+.case-nav button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--step);
+  width: 40px;
+  cursor: pointer;
+}
+.case-nav button::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgb(19 19 19 / .28);
+  border-radius: 50%;
+  transition: width .35s, height .35s, background-color .35s, border-color .35s;
+}
+.case-nav button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(50% + 8px);
+  height: calc(100% - 16px);
+  width: 1px;
+  background: rgb(19 19 19 / .16);
+}
+.case-nav button[aria-current]::before {
+  width: 8px;
+  height: 8px;
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+}
+.case-nav button:hover::before { border-color: var(--color-brand); }
+.case-nav button span {
+  position: absolute;
+  left: calc(50% + 13px);
+  /* Keep long names inside the 192px margin of the case study body. */
+  width: max-content;
+  max-width: 128px;
+  text-align: left;
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .2s, transform .2s;
+}
+.case-nav button:is(:hover, :focus-visible) span { opacity: 1; transform: none; }
+.case-nav button:hover span { pointer-events: auto; }
+.case-nav button:focus-visible, .case-picker:has(select:focus-visible) {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+}
+@media (min-width: 48rem) {
+  .case-nav { display: block; }
+}
+@media (48rem <= width < 80rem) {
+  .case-nav button span {
+    max-width: 144px;
+    padding: 4px 8px;
+    line-height: 1.3;
+    color: var(--color-black);
+    background: var(--color-my-bg);
+    border: 1px solid rgb(19 19 19 / .12);
+    border-radius: 4px;
+    box-shadow: 0 2px 6px #0001;
+    font-size: 12px;
+  }
+}
+@media (min-width: 80rem) {
+  .case-nav { left: 19px; }
+  .case-nav button[aria-current] span {
+    color: var(--color-brand);
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-nav, .case-nav button::before, .case-nav button span { transition: none; }
+}

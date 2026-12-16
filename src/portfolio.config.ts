@@ -216,10 +216,10 @@ export const projects: Project[] = [
   },
   {
     slug: "affectivecomputing",
-    title: "Affective computing in human habitats— Emotional Needs at shared House",
+    title: "Affective Computing in Smart Living Environments",
     coverImage: "/slintro.webp",
-    year: "2021",
-    chips: ["Affective Computing", "Smart Home Research", "Published Research"],
+    year: "2020–21",
+    chips: ["Tsinghua Future Lab", "HCI Research", "Interaction Design", "ACII 2021"],
     section: "ux-ui-projects",
     pageType: "custom",
   },

@@ -2,6 +2,7 @@ import ResponsiveImage, { responsiveBackground } from "./components/ResponsiveIm
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "./components/Header";
+import { CaseStudyNav, CaseStudyHeading } from "./components/CaseStudyNav";
 
 // ── Nav sections ──────────────────────────────────────────────────────────────
 
@@ -68,14 +69,6 @@ const arFlowRow2 = [
 
 // ── Sub-components ─────────────────────────────────────────────────────────────
 
-function SectionLabel({ children }: { children: string }) {
-  return (
-    <p className="type-section-nav mb-[32px] md:mb-[48px]">
-      {children}
-    </p>
-  );
-}
-
 function DecisionBlock({ children }: { children: React.ReactNode }) {
   return (
     <div className="border-l-2 border-black pl-5 py-1 my-6 bg-black/[0.02]">
@@ -99,99 +92,11 @@ function InsightBlock({ label, children }: { label: string; children: React.Reac
   );
 }
 
-// ── Sidebar nav ───────────────────────────────────────────────────────────────
-
-function SidebarNav({
-  active,
-  visible,
-  onNavigate,
-}: {
-  active: string;
-  visible: boolean;
-  onNavigate: (id: string) => void;
-}) {
-  const activeIdx = navSections.findIndex((s) => s.id === active);
-
-  return (
-    <nav
-      className="hidden xl:flex flex-col items-start"
-      style={{
-        position:      "fixed",
-        left:          "36px",
-        top:           "50%",
-        transform:     "translateY(-50%)",
-        zIndex:        20,
-        opacity:       visible ? 1 : 0,
-        pointerEvents: visible ? "auto" : "none",
-        transition:    "opacity 0.4s ease",
-      }}
-    >
-      {navSections.map((section, i) => {
-        const isActive = i === activeIdx;
-        return (
-          <div key={section.id} className="flex flex-col items-start">
-            <button
-              onClick={() => onNavigate(section.id)}
-              className="flex items-center gap-[10px] py-[2px]"
-              style={{ outline: "none", background: "none", border: "none", cursor: "pointer" }}
-            >
-              <div
-                style={{
-                  width:           isActive ? "8px" : "5px",
-                  height:          isActive ? "8px" : "5px",
-                  borderRadius:    "50%",
-                  border:          isActive ? "1px solid #63C2BD" : "1px solid rgba(19,19,19,0.28)",
-                  backgroundColor: isActive ? "#63C2BD" : "transparent",
-                  flexShrink:      0,
-                  transition:      "width 0.35s cubic-bezier(.4,0,.2,1), height 0.35s cubic-bezier(.4,0,.2,1), background-color 0.3s ease, border-color 0.3s ease",
-                }}
-              />
-              <span
-                style={{
-                  fontSize:      "11px",
-                  letterSpacing: "0.02em",
-                  textTransform: "none",
-                  fontFamily:    "var(--font-futura-medium)",
-                  color:         isActive ? "#63C2BD" : "#131313",
-                  whiteSpace:    "nowrap",
-                  opacity:       isActive ? 1 : 0,
-                  transform:     isActive ? "translateX(0)" : "translateX(-4px)",
-                  transition:    "opacity 0.3s ease, transform 0.3s ease",
-                  pointerEvents: isActive ? "auto" : "none",
-                }}
-              >
-                {section.label}
-              </span>
-            </button>
-
-            {i < navSections.length - 1 && (
-              <div
-                style={{
-                  width:           "1px",
-                  height:          "20px",
-                  backgroundColor: "rgba(19,19,19,0.16)",
-                  marginLeft:      isActive ? "3.5px" : "2px",
-                  marginTop:       "2px",
-                  marginBottom:    "2px",
-                  transition:      "margin-left 0.35s cubic-bezier(.4,0,.2,1)",
-                }}
-              />
-            )}
-          </div>
-        );
-      })}
-    </nav>
-  );
-}
-
 // ── Page ───────────────────────────────────────────────────────────────────────
 
 export default function VrVolunteerSystem() {
   const [scrollY, setScrollY]         = useState(0);
-  const [activeSection, setActive]    = useState(navSections[0].id);
-  const [showSidebar, setShowSidebar] = useState(false);
   const [titleH, setTitleH]           = useState(0);
-  const caseStudyRef                  = useRef<HTMLDivElement>(null);
   const titleBlockRef                 = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -212,39 +117,6 @@ export default function VrVolunteerSystem() {
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
-
-  const introRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = introRef.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => setShowSidebar(!e.isIntersecting),
-      { threshold: 0 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    navSections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([e]) => { if (e.isIntersecting) setActive(id); },
-        { rootMargin: "-20% 0px -60% 0px" }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((o) => o.disconnect());
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
-  };
 
   return (
     <div className="min-h-screen w-full bg-my-bg text-black font-serif">
@@ -331,7 +203,6 @@ export default function VrVolunteerSystem() {
           SCREEN 2 — PROJECT INTRO
       ══════════════════════════════════════════════ */}
       <section
-        ref={introRef}
         className="flex flex-col pb-[56px] md:pb-[80px]"
       >
         <div className="flex flex-col md:grid md:grid-cols-2 px-[24px] md:px-[96px]">
@@ -368,20 +239,16 @@ export default function VrVolunteerSystem() {
       {/* ══════════════════════════════════════════════
           CASE STUDY SECTIONS
       ══════════════════════════════════════════════ */}
-      <div ref={caseStudyRef} className="relative">
+      <div className="relative">
 
-        <SidebarNav
-          active={activeSection}
-          visible={showSidebar}
-          onNavigate={scrollToSection}
-        />
+        <CaseStudyNav sections={navSections} />
 
         <div className="w-full px-[24px] md:px-[192px] pb-[80px]">
 
           {/* 01 — Overview */}
           <section id="s-overview" className="pb-[40px] md:pb-[56px] border-b border-black/15">
             <div className="border-t border-black/15 mb-[8px]" />
-            <SectionLabel>01 — Overview</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-overview">01 — Overview</CaseStudyHeading>
 
             {/* Video — full width */}
             <div className="w-full aspect-video bg-[#1A1A1A] overflow-hidden mb-[48px]">
@@ -442,7 +309,7 @@ export default function VrVolunteerSystem() {
 
           {/* 02 — Research */}
           <section id="s-research" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>02 — Sea Level Rising Research</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-research">02 — Sea Level Rising Research</CaseStudyHeading>
 
             {/* Framing — 4-col */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">
@@ -509,7 +376,7 @@ export default function VrVolunteerSystem() {
 
           {/* 03 — Scenario */}
           <section id="s-scenario" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>03 — Scenario &amp; Futures Cone</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-scenario">03 — Scenario &amp; Futures Cone</CaseStudyHeading>
 
             {/* Framing — 4-col */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">
@@ -573,7 +440,7 @@ export default function VrVolunteerSystem() {
 
           {/* 04 — Issue Analysis */}
           <section id="s-issue" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>04 — Issue Analysis</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-issue">04 — Issue Analysis</CaseStudyHeading>
 
             {/* Framing — 4-col */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">
@@ -629,7 +496,7 @@ export default function VrVolunteerSystem() {
 
           {/* 05 — System Design */}
           <section id="s-system" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>05 — OCEANUS System Design</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-system">05 — OCEANUS System Design</CaseStudyHeading>
 
             {/* Framing — 4-col */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">
@@ -685,7 +552,7 @@ export default function VrVolunteerSystem() {
 
           {/* 06 — AR Hardware */}
           <section id="s-hardware" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>06 — AR Glasses Hardware</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-hardware">06 — AR Glasses Hardware</CaseStudyHeading>
 
             {/* Framing — 4-col */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">
@@ -743,7 +610,7 @@ export default function VrVolunteerSystem() {
 
           {/* 07 — AR Vision */}
           <section id="s-vision" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>07 — AR Vision — Medical Treatment User Flow</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-vision">07 — AR Vision — Medical Treatment User Flow</CaseStudyHeading>
 
             {/* Framing — 4-col */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">
@@ -816,7 +683,7 @@ export default function VrVolunteerSystem() {
 
           {/* 08 — Reflection */}
           <section id="s-reflection" className="pt-[40px] md:pt-[56px] pb-[40px] md:pb-[56px] border-b border-black/15">
-            <SectionLabel>08 — Reflection</SectionLabel>
+            <CaseStudyHeading sections={navSections} current="s-reflection">08 — Reflection</CaseStudyHeading>
 
             {/* Framing — 4-col */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-x-[32px] gap-y-[24px] mb-[48px]">

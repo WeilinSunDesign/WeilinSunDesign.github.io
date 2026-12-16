@@ -1,6 +1,6 @@
-import { StrictMode } from "react";
+import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter, Outlet, Routes, Route } from "react-router-dom";
+import { HashRouter, Navigate, Outlet, Routes, Route } from "react-router-dom";
 import { usePageView } from "./usePageView";
 
 import App from "./App";
@@ -9,14 +9,14 @@ import AboutMe from "./AboutMe.tsx";
 import VrVolunteerSystem from "./VrVolunteerSystem";
 import SwiftfoodPage from "./swiftfood";
 import HealthtechPage from "./healthtech";
-import SmarthomePage from "./Smarthome";
-import AffectiveComputingPage from "./affectivecomputing";
 import Other4Page from "./other-4";
 import VibeCodingPortfolio from "./vibe-coding-portfolio";
 import CaseStudyPage from "./CaseStudyPage";
 import { LanguageProvider } from "./LanguageContext";
 
 import "./index.css";
+
+const AffectiveComputingPage = lazy(() => import("./affectivecomputing"));
 
 function PageViewTracker() {
   usePageView();
@@ -42,8 +42,12 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/projects/volunteer"             element={<VrVolunteerSystem />} />
             <Route path="/projects/swiftfood"             element={<SwiftfoodPage />} />
             <Route path="/projects/healthtech"            element={<HealthtechPage />} />
-            <Route path="/projects/smarthome"             element={<SmarthomePage />} />
-            <Route path="/projects/affectivecomputing"    element={<AffectiveComputingPage />} />
+            <Route path="/projects/smarthome"             element={<Navigate to="/projects/affectivecomputing" replace />} />
+            <Route path="/projects/affectivecomputing" element={
+              <Suspense fallback={<div className="min-h-screen bg-my-bg" aria-busy="true" />}>
+                <AffectiveComputingPage />
+              </Suspense>
+            } />
             <Route path="/projects/other-4"               element={<Other4Page />} />
             <Route path="/projects/vibe-coding-portfolio" element={<VibeCodingPortfolio />} />
 

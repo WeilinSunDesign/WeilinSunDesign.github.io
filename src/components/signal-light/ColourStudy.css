@@ -1,0 +1,132 @@
+.ac-map-window {
+  width: min(100%, 430px);
+  margin-inline: auto;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+/* The original export has white type on transparent pixels for the pink label. */
+.ac-map-window::before {
+  content: "";
+  position: absolute;
+  left: 38.1%;
+  top: 12.8%;
+  width: 8%;
+  aspect-ratio: 1;
+  background: #be4168;
+  border-radius: 50%;
+}
+.ac-map-window img {
+  position: absolute;
+  width: 250%;
+  max-width: none;
+  left: -18.7%;
+  top: -48.7%;
+}
+
+.ac-mix { font-family: var(--font-futura-medium); }
+.ac-light-field {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(210px, 29cqw, 380px);
+  background: linear-gradient(#dce3e6, #e7e8e9 34%, #fff8ea 65%, #e0e6e6 81%, #f3f1eb);
+}
+.ac-glow {
+  --diameter: min(29cqw, max(104px, 12.4cqw), 166px);
+  position: absolute;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  top: calc(62% - .9 * var(--diameter));
+  left: calc(50% + (var(--offset) - .5) * var(--diameter));
+}
+.ac-glow::before, .ac-glow::after {
+  content: "";
+  position: absolute;
+  opacity: var(--strength);
+}
+.ac-glow::before {
+  inset: -140%;
+  background: radial-gradient(closest-side, var(--light), transparent);
+}
+.ac-glow::after {
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fffdf1 12%, color-mix(in srgb, white 48%, var(--light)) 52%, var(--light));
+  box-shadow: inset 0 0 8px #fffa, 0 0 15px 3px #fff5;
+}
+.ac-water {
+  position: absolute;
+  z-index: 2;
+  inset: 62% 0 0;
+  background: radial-gradient(ellipse 45% 12% at 50% 2%, #fffef0cc, transparent),
+    linear-gradient(#fff3, #fffa 2%, #fffa 3%, #fff1 15%, #ebeef055 70%, #f2f1ec);
+  backdrop-filter: blur(7px);
+}
+.ac-water::before, .ac-water::after {
+  content: "";
+  position: absolute;
+  width: min(65%, 440px);
+  height: 22%;
+  left: 50%;
+  top: 1%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #fff9;
+  border-radius: 50%;
+}
+.ac-water::after { width: min(44%, 300px); height: 12%; }
+.ac-faders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 26px 0 12px;
+}
+@container (min-width: 28rem) {
+  .ac-faders { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (min-width: 54rem) {
+  .ac-faders { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.ac-faders label {
+  display: grid;
+  grid-template-columns: 16px auto;
+  align-items: center;
+  font-size: 16px;
+}
+.ac-faders label::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--light);
+  border-radius: 50%;
+}
+.ac-faders label span + span { grid-column: 2; font-size: 13px; color: var(--color-grey-2); }
+.ac-faders input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--light) var(--level), #d8dad8 var(--level)) center / 100% 4px no-repeat;
+}
+.ac-faders input::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  background: var(--color-my-bg);
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+}
+.ac-faders input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  background: var(--color-my-bg);
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+}
+.ac-faders input:focus-visible { outline: 2px solid var(--navy); outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ac-glow { transition: left .48s ease; }
+}

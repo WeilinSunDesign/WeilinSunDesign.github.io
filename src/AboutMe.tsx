@@ -1,198 +1,265 @@
 import { useEffect } from "react";
-import ResponsiveImage from "./components/ResponsiveImage";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
+import { CaseStudyHeading, CaseStudyNav } from "./components/CaseStudyNav";
 import Header from "./components/Header";
+import ResponsiveImage from "./components/ResponsiveImage";
 import { useLanguage } from "./LanguageContext";
-import { ArrowRight } from "lucide-react";
 
 const resumes = [
-  { label: "chineseCv", file: "/Weilin_Sun_Product_Designer_ZH.pdf", previews: ["/resume-previews/zh-1.webp"] },
-  { label: "englishCv", file: "/Weilin_Sun_Product_Designer.pdf", previews: ["/resume-previews/en-1.webp"] },
+  { label: "chineseCv", file: "/Weilin_Sun_Product_Designer_ZH.pdf", preview: "/resume-previews/zh-1.webp" },
+  { label: "englishCv", file: "/Weilin_Sun_Product_Designer.pdf", preview: "/resume-previews/en-1.webp" },
 ] as const;
+
+const splitLayout = "grid gap-5 md:grid-cols-[2fr_3fr] md:gap-10 lg:gap-16";
+const statement = "type-section-title text-balance italic leading-[1.12] text-black";
+const sectionNumber = (index: number) => String(index + 1).padStart(2, "0");
 
 function Paragraphs({ text }: { text: string[] }) {
   return (
-    <div className="type-body max-w-[68ch] space-y-4">
+    <div className="type-body flex max-w-[68ch] flex-col gap-4">
       {text.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     </div>
   );
 }
 
-const sectionStyle = "border-t border-black px-6 py-12 md:px-12 md:py-20";
-const splitLayout = "grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16";
-const sectionTitle = "type-section-title text-balance";
-const subheading = "type-section-nav mb-6 text-balance leading-tight";
-
-function AboutStory() {
-  const { portfolio: { about } } = useLanguage();
-  const { journey, ethos, principles, exploring } = about;
+function ProfileLinks() {
+  const { portfolio: { personal } } = useLanguage();
+  const linkClass = "inline-flex min-h-10 items-center gap-1 font-sans text-[13px] tracking-wider transition-colors hover:text-brand";
 
   return (
-    <>
-      <section className={sectionStyle}>
-        <div className={splitLayout}>
-          <div>
-            <h2 className={sectionTitle}>{journey.title}</h2>
-            <p className="type-body-key mt-6 max-w-[36ch]">{journey.opening}</p>
+    <div className="flex flex-wrap gap-x-6">
+      {personal.links.map(({ label, href }) => href.startsWith("/#/") ? (
+        <Link key={href} to={href.slice(2)} className={linkClass}>
+          {label}<ArrowDown size={14} aria-hidden />
+        </Link>
+      ) : (
+        <a key={href} href={href} className={linkClass}>
+          {label}<ArrowUpRight size={14} aria-hidden />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function Introduction() {
+  const { labels, portfolio: { about, personal } } = useLanguage();
+  const [intro, ...bio] = about.bio;
+
+  return (
+    <div className="grid border-b border-black md:grid-cols-2 lg:min-h-[clamp(620px,50vw,900px)]">
+      <div className="self-center px-6 py-9 md:px-12 lg:self-end lg:pt-12 lg:pb-0">
+        <p className="mb-4 font-futura-light text-sm uppercase tracking-widest">{labels.about}</p>
+        <h1 className="font-futura-heavy text-[clamp(3rem,6vw,7rem)] leading-[0.95] tracking-tighter [&:lang(zh)]:font-bold">
+          {personal.name}
+        </h1>
+        <p className="mt-4 mb-6 text-[clamp(1.4rem,2.35vw,2.5rem)] leading-tight text-balance italic">
+          {about.headline}
+        </p>
+        <p className="type-body-key max-w-[54ch]">{intro}</p>
+      </div>
+
+      <div className="relative aspect-[4/3] border-y border-black md:col-start-2 md:row-start-1 md:aspect-auto md:min-h-[42vw] md:border-y-0 md:border-l lg:row-span-2 lg:min-h-0">
+        <ResponsiveImage
+          src={about.photo}
+          alt={personal.name}
+          loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 1920px) 960px, (min-width: 768px) 50vw, 100vw"
+          className="absolute inset-0 block h-full w-full object-cover"
+        />
+      </div>
+
+      <div className="px-6 pt-8 pb-6 md:col-span-2 md:border-t md:border-black md:px-12 lg:col-span-1 lg:border-0 lg:pt-4 lg:pb-10">
+        <Paragraphs text={bio} />
+        <div className="mt-5 lg:mt-8"><ProfileLinks /></div>
+      </div>
+    </div>
+  );
+}
+
+function Skills() {
+  const { portfolio: { about } } = useLanguage();
+  return (
+    <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+      {about.skills.map(({ category, items }) => (
+        <div key={category}>
+          <h3 className="type-subhead mb-4 font-futura-heavy uppercase tracking-wide">{category}</h3>
+          <ul className="flex flex-wrap gap-2">
+            {items.map(skill => (
+              <li key={skill} className="type-chip rounded-full border border-black px-3 py-1 text-black/75 [&:lang(zh)]:text-xs">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Resumes() {
+  const { labels } = useLanguage();
+  return (
+    <div className="grid items-start gap-8 md:grid-cols-2">
+      {resumes.map(({ label, file, preview }) => (
+        <article key={label} className="min-w-0">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <h3 className="type-subhead font-futura-heavy uppercase tracking-wide">{labels[label]}</h3>
+            <a
+              href={file}
+              download
+              aria-label={`${labels.downloadCv} · ${labels[label]}`}
+              className="type-chip inline-flex min-h-10 items-center gap-2 rounded-full border border-black px-4 py-2 transition-colors hover:border-brand hover:bg-brand"
+            >
+              {labels.downloadCv}<ArrowDown size={14} aria-hidden />
+            </a>
           </div>
-          <ol className="divide-y divide-black/20">
-            {journey.stages.map(({ title, place, paragraphs }, index) => (
-              <li key={title} className="grid grid-cols-[auto_1fr] gap-4 py-9 first:pt-0 last:pb-0 md:gap-8">
-                <span className="type-subhead mt-1 text-grey-2">{String(index + 1).padStart(2, "0")}.</span>
-                <div>
-                  <h3 className="text-balance text-2xl leading-tight md:text-3xl">{title}</h3>
-                  <p className="mt-2 mb-5 text-base italic text-grey-2">{place}</p>
-                  <Paragraphs text={paragraphs} />
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="mt-12 border-t border-black/20 pt-10 text-center md:mt-16 md:pt-14">
-          <ol className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-futura-heavy text-base md:gap-x-5 md:text-xl">
-            {journey.path.map((label, index) => (
-              <li key={label} className="flex items-center gap-3 md:gap-5">
-                {index > 0 && <ArrowRight aria-hidden="true" size={18} className="text-brand" />}
-                {label}
-              </li>
-            ))}
-          </ol>
-          <p className="type-body mx-auto mt-8 max-w-[68ch] text-balance">{journey.reflection}</p>
-          <p className="mx-auto mt-4 max-w-[48ch] text-balance text-xl leading-snug italic md:text-2xl">{journey.question}</p>
-        </div>
-      </section>
+          <a href={file} target="_blank" rel="noopener noreferrer" className="block border border-black/25 bg-white transition-colors hover:border-black">
+            <ResponsiveImage
+              src={preview}
+              alt={labels[label]}
+              sizes="(min-width: 1920px) 752px, (min-width: 1280px) calc(50vw - 208px), (min-width: 1024px) calc(50vw - 112px), (min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)"
+              className="block w-full"
+            />
+          </a>
+        </article>
+      ))}
+    </div>
+  );
+}
 
-      <section className={`${sectionStyle} ${splitLayout}`}>
-        <h2 className={sectionTitle}>{ethos.title}</h2>
-        <div>
-          <h3 className={subheading}>{ethos.heading}</h3>
-          <Paragraphs text={ethos.paragraphs} />
-        </div>
-      </section>
+function Journey({ subtitle }: { subtitle: string }) {
+  const { portfolio: { about: { journey } } } = useLanguage();
+  return (
+    <>
+      <div className={`${splitLayout} mb-8 items-center md:mb-12`}>
+        <h3 className={statement}>{subtitle}</h3>
+        <p className="type-body-key max-w-[48ch]">{journey.opening}</p>
+      </div>
 
-      <section className={sectionStyle}>
-        <h2 className={sectionTitle}>{principles.title}</h2>
-        <ol className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-y-12">
-          {principles.items.map(({ title, text }, index) => (
-            <li key={title} className="border-t border-black/30 pt-5">
-              <h3 className="mb-4 text-balance text-2xl leading-tight">
-                <span className="type-subhead mb-3 block text-grey-2">{String(index + 1).padStart(2, "0")}.</span>
-                {title}
-              </h3>
-              <p className="type-body">{text}</p>
+      <ol className="divide-y divide-black/15 border-y border-black/15">
+        {journey.stages.map(({ title, place, paragraphs }, index) => (
+          <li key={title} className={`${splitLayout} py-8 md:py-10`}>
+            <div>
+              <p className="type-eyebrow mb-3 text-grey-2">{sectionNumber(index)} &nbsp; / &nbsp; {place}</p>
+              <h4 className="text-2xl leading-tight text-balance lg:text-3xl">{title}</h4>
+            </div>
+            <Paragraphs text={paragraphs} />
+          </li>
+        ))}
+      </ol>
+
+      <div className="pt-10 text-center md:pt-14">
+        <ol className="mx-auto flex max-w-[920px] flex-wrap items-center justify-center gap-x-3 gap-y-2 font-futura-heavy text-base lg:gap-x-5 lg:text-xl">
+          {journey.path.map((label, index) => (
+            <li key={label} className="flex items-center gap-3 lg:gap-5">
+              {index > 0 && <ArrowRight aria-hidden size={18} className="text-brand" />}
+              {label}
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className={`${sectionStyle} ${splitLayout}`}>
-        <h2 className={sectionTitle}>{exploring.title}</h2>
-        <div>
-          <h3 className={subheading}>{exploring.heading}</h3>
-          <Paragraphs text={exploring.paragraphs} />
-          <ul className="type-body-key my-6 max-w-[60ch] divide-y divide-black/15 border-y border-black/15">
-            {exploring.topics.map(topic => <li key={topic} className="py-2">{topic}</li>)}
-          </ul>
-          <p className="type-body max-w-[68ch]">{exploring.conclusion}</p>
-        </div>
-      </section>
-      <p className={`${sectionStyle} text-center text-balance text-2xl leading-snug md:text-4xl`}>
-        <strong className="font-normal italic">{about.closing}</strong>
-      </p>
+        <p className="type-body mx-auto mt-8 max-w-[68ch] text-balance">{journey.reflection}</p>
+        <p className="mx-auto mt-4 max-w-[46ch] text-xl leading-snug text-balance italic md:text-3xl">{journey.question}</p>
+      </div>
     </>
   );
 }
 
+function Principles() {
+  const { portfolio: { about: { principles } } } = useLanguage();
+  return (
+    <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
+      {principles.items.map(({ title, text }, index) => (
+        <li key={title} className="border-t border-black pt-4">
+          <span className="mb-3 block font-futura-heavy text-sm text-grey-2">{sectionNumber(index)}</span>
+          <h3 className="mb-4 text-2xl leading-tight text-balance">{title}</h3>
+          <p className="type-body">{text}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Exploring() {
+  const { portfolio: { about: { exploring } } } = useLanguage();
+  return (
+    <div className={splitLayout}>
+      <h3 className={statement}>{exploring.heading}</h3>
+      <div>
+        <Paragraphs text={exploring.paragraphs} />
+        <ul className="type-body-key my-6 max-w-[60ch] divide-y divide-black/15 border-y border-black/15">
+          {exploring.topics.map(topic => (
+            <li key={topic} className="flex items-center gap-3 py-2">
+              <ArrowRight aria-hidden size={16} className="shrink-0 text-brand" />{topic}
+            </li>
+          ))}
+        </ul>
+        <p className="type-decision max-w-[68ch] leading-relaxed">{exploring.conclusion}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function AboutMe() {
-  const { hash } = useLocation();
-  const { labels, portfolio: { about, personal } } = useLanguage();
+  const location = useLocation();
+  const { labels, language, portfolio: { about } } = useLanguage();
+  const { journey, ethos, principles, exploring } = about;
+  const [journeyTitle, journeySubtitle] = journey.title.split(" — ");
+  const sections = [
+    { id: "skills", label: labels.skills, content: <Skills /> },
+    { id: "cv", label: labels.cv, content: <Resumes /> },
+    { id: "journey", label: journeyTitle, content: <Journey subtitle={journeySubtitle} /> },
+    {
+      id: "ethos", label: ethos.title,
+      content: (
+        <div className={splitLayout}>
+          <h3 className={statement}>{ethos.heading}</h3>
+          <Paragraphs text={ethos.paragraphs} />
+        </div>
+      ),
+    },
+    { id: "principles", label: principles.title, content: <Principles /> },
+    { id: "exploring", label: exploring.title, content: <Exploring /> },
+  ];
 
   useEffect(() => {
-    if (hash === "#cv") {
-      document.getElementById("cv")?.scrollIntoView();
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [hash]);
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [location]);
 
   return (
-    <div className="min-h-screen w-full bg-my-bg text-black flex flex-col font-serif">
-      <Header right="none" />
-
-      <div className="w-full flex flex-col md:flex-row border-b border-black">
-        <div className="relative w-full md:w-1/2 border-b md:border-b-0 md:border-r border-black">
-          <ResponsiveImage loading="eager"
-            src={about.photo}
-            alt={personal.name}
-            className="block w-full h-full object-cover max-h-[70vh] md:absolute md:inset-0 md:max-h-none"
-          />
-        </div>
-        <div className="flex w-full flex-col justify-center px-6 py-10 md:w-1/2 md:px-8 lg:px-12 lg:py-16">
-          <h1 className="text-[clamp(2.5rem,5vw,6rem)] tracking-tighter leading-[1.05] mb-6 md:mb-9">
-            {labels.about}
-          </h1>
-          <h2 className="mb-5 text-balance text-2xl leading-tight italic lg:text-3xl">{about.headline}</h2>
-          <Paragraphs text={about.bio} />
-        </div>
-      </div>
-
-      <div className="w-full border-b border-black pt-[40px] md:pt-[64px] pl-[24px] md:pl-[48px] pr-[24px] md:pr-[48px] pb-[40px] md:pb-[64px]">
-        <h2 className="type-eyebrow mb-[24px]">{labels.skills}</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[40px]">
-          {about.skills.map((group) => (
-            <div key={group.category}>
-              <p className="type-subhead text-[18px] mb-[16px]">{group.category}</p>
-              <div className="flex flex-wrap gap-[8px]">
-                {group.items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="type-chip border border-black px-[12px] py-[6px] opacity-70"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
+    <div className="min-h-screen w-full bg-my-bg font-serif text-black">
+      <Header />
+      <main className="mx-auto max-w-[1920px] [&:lang(zh)_.italic]:not-italic">
+        <Introduction />
+        <CaseStudyNav sections={sections} ariaLabel={labels.about} />
+        <div className="px-6 md:px-12 lg:px-24 xl:px-[192px]">
+          {sections.map(({ id, label, content }, index) => (
+            <section key={id} id={id} aria-labelledby={`${id}-title`}
+              className="scroll-mt-12 border-b border-black/15 py-10 last:border-0 md:scroll-mt-16 md:py-14">
+              <CaseStudyHeading sections={sections} current={id}
+                ariaLabel={language === "zh-CN" ? "跳转到章节" : "Jump to section"}>
+                {sectionNumber(index)} — {label}
+              </CaseStudyHeading>
+              {content}
+            </section>
           ))}
         </div>
-      </div>
-
-      <section id="cv" className="w-full scroll-mt-[48px] px-[24px] py-[40px] md:scroll-mt-[64px] md:px-[48px] md:py-[64px]" aria-labelledby="cv-title">
-        <h2 id="cv-title" className="font-sans text-sm tracking-widest uppercase opacity-40 mb-[24px]">{labels.cv}</h2>
-        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2">
-          {resumes.map(({ label, file, previews }) => (
-            <article key={label} className="min-w-0">
-              <div className="flex flex-wrap items-center justify-between gap-3 border border-black px-4 py-3">
-                <h3 className="type-subhead">{labels[label]}</h3>
-                <a
-                  href={file}
-                  download
-                  aria-label={`${labels.downloadCv} · ${labels[label]}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-black px-4 py-2 type-chip hover:bg-black hover:text-white transition-colors"
-                >
-                  {labels.downloadCv}
-                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M12 5v14M5 12l7 7 7-7" />
-                  </svg>
-                </a>
-              </div>
-              <a href={file} target="_blank" rel="noopener noreferrer" className="block border-x border-b border-black bg-white">
-                {previews.map((preview, index) => (
-                  <ResponsiveImage
-                    key={preview}
-                    src={preview}
-                    alt={previews.length === 1 ? labels[label] : `${labels[label]} · ${index + 1}`}
-                    sizes="(min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)"
-                    className="block w-full"
-                  />
-                ))}
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <AboutStory />
+        <footer className="border-t border-black px-6 md:px-12">
+          <p className="type-display mx-auto max-w-[11em] py-14 text-center leading-[1.18] text-balance italic md:py-24">
+            {about.closing}
+          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/15 py-4 md:py-6">
+            <ProfileLinks />
+            <Link to="/about" className="inline-flex size-10 items-center justify-center rounded-full border border-black transition-colors hover:border-brand hover:bg-brand"
+              aria-label={language === "zh-CN" ? "返回顶部" : "Back to top"}>
+              <ArrowUp aria-hidden size={18} />
+            </Link>
+          </div>
+        </footer>
+      </main>
     </div>
   );
 }

@@ -2,18 +2,9 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 
 import { useStage } from "./signal-light/useStage";
+import { moods, palette, type Mood } from "./signal-light/palette";
 
 const Fallback = lazy(() => import("./signal-light/Fallback"));
-const colours = {
-  Happiness: "#f1b93c",
-  Surprise: "#56b9f0",
-  Sadness: "#a17ad8",
-  Fear: "#6fcf97",
-  Anger: "#eb5757",
-  Disgust: "#ee83be",
-};
-
-type Mood = keyof typeof colours;
 
 // A fictional day. The same sequence drives the scrubber and the light.
 const sequence: [number, Mood][] = [
@@ -23,7 +14,7 @@ const sequence: [number, Mood][] = [
 ];
 const day = 24 * 60;
 const track = sequence.map(([start, mood], i) =>
-  `${colours[mood]} ${start / 24 * 100}% ${(sequence[i + 1]?.[0] ?? 24) / 24 * 100}%`
+  `${palette[mood].colour} ${start / 24 * 100}% ${(sequence[i + 1]?.[0] ?? 24) / 24 * 100}%`
 ).join(", ");
 
 export default function SignalLightDemo() {
@@ -57,7 +48,7 @@ export default function SignalLightDemo() {
 
   const mood = sequence.reduce<Mood>((current, [hour, name]) =>
     minute >= hour * 60 ? name : current, sequence[0][1]);
-  const frame = { day: minute / day, colour: colours[mood] };
+  const frame = { day: minute / day, colour: palette[mood].colour };
   const { canvas, status } = useStage(frame);
   const time = [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2, "0")).join(":");
   const play = () => {
@@ -78,7 +69,7 @@ export default function SignalLightDemo() {
         {status === "waiting" && <span className="absolute inset-0 grid place-items-center text-sm text-white/70">Loading 3D model…</span>}
         <div className="absolute top-3 left-4 flex items-center gap-2 text-white sm:top-6 sm:left-7 sm:gap-3">
           <span className="text-[clamp(16px,2vw,26px)] tabular-nums leading-none">{time}</span>
-          <span className="size-2 rounded-full" style={{ background: colours[mood] }} />
+          <span className="size-2 rounded-full" style={{ background: palette[mood].colour }} />
           <span className="text-xs sm:text-base">{mood}</span>
         </div>
         <span className="absolute bottom-3 right-4 text-[11px] tracking-wide text-white/85 sm:bottom-5 sm:right-7 sm:text-[13px]">
@@ -117,9 +108,9 @@ export default function SignalLightDemo() {
         </div>
       </div>
       <figcaption className="mt-6 grid grid-cols-3 gap-y-2 text-[12px] sm:flex sm:flex-wrap sm:justify-between sm:gap-4 sm:text-sm">
-        {Object.entries(colours).map(([name, colour]) => (
+        {moods.map(name => (
           <span className="inline-flex items-center gap-2" key={name}>
-            <span className="size-2.5 rounded-full" style={{ background: colour }} />{name}
+            <span className="size-2.5 rounded-full" style={{ background: palette[name].colour }} />{name}
           </span>
         ))}
       </figcaption>

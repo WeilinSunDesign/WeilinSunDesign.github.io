@@ -1,0 +1,51 @@
+.lab-research { color:var(--navy); font-family:var(--font-futura-medium); }
+.lab-research h3,.lab-cases h4 { font:400 clamp(23px,2.4cqw,34px)/1.16 var(--font-inria-serif); letter-spacing:-.025em; }
+.lab-research .type-body,.lab-cases article>p,.lab-priorities dd { color:#394750; }
+.lab-spread { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(20px,4cqw,64px); align-items:start; }
+.lab-rule { margin-top:clamp(32px,5cqw,72px); padding-top:28px; border-top:1px solid #09365632; }
+.lab-counts { display:flex; gap:clamp(30px,7cqw,100px); margin:24px 0; }
+.lab-counts div { display:flex; flex-direction:column-reverse; }
+.lab-counts dd { font:400 clamp(40px,6cqw,78px)/1.1 var(--font-inria-serif); letter-spacing:-.055em; }
+.lab-counts dt,.lab-source,.lab-research figcaption { font-size:13px; line-height:1.45; }
+.lab-topics { display:flex; flex-wrap:wrap; gap:6px 15px; font-size:14px; }
+.lab-topics li::before { content:""; display:inline-block; width:6px; height:6px; background:var(--gold); margin:0 7px 2px 0; }
+.lab-cases { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:26px; }
+.lab-cases article { border-top:3px solid var(--navy); padding:18px 16px 20px; background:#09365605; }
+.lab-cases article>p,.lab-priorities dd { font-size:14px; line-height:1.6; }
+.lab-cases article>p+p { margin-top:9px; }
+.lab-cases .lab-overline { font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:9px; }
+.lab-cases article>.lab-source { font-size:12px; margin-top:5px; }
+.lab-case-path { display:flex; position:relative; justify-content:space-between; padding:20px 0; gap:4px; }
+.lab-case-path::before { position:absolute; content:""; left:14%; right:14%; top:36px; border-top:1px dashed #aeb9b9; }
+.lab-case-path li { position:relative; display:grid; justify-items:center; gap:5px; font-size:11px; }
+.lab-case-path svg { box-sizing:content-box; width:19px; height:19px; padding:7px; border-radius:50%; background:#f6e3ab; stroke-width:1.5; }
+.lab-priorities { border-left:1px solid #b9a36c; padding-left:20px; margin-left:5px; }
+.lab-priorities div+div { margin-top:17px; }
+.lab-priorities dt { position:relative; font-size:17px; margin-bottom:3px; }
+.lab-priorities dt::before { content:""; position:absolute; left:-25px; top:.48em; background:var(--gold); width:8px; height:8px; border-radius:50%; }
+.lab-loop,.lab-data,.lab-terminals { padding:clamp(12px,2.4cqw,32px); background:#09365605; }
+.lab-loop svg { display:block; width:100%; max-height:215px; }
+.lab-loop text { font:15px var(--font-futura-medium); fill:currentColor; }
+.lab-research figcaption { margin-top:10px; color:#495863; }
+.lab-exchange,.lab-terminals { display:flex; align-items:center; justify-content:space-around; gap:8px; text-align:center; }
+.lab-data :is(span,li),.lab-terminals>div,.lab-outputs span { display:grid; justify-items:center; align-content:start; gap:8px; }
+.lab-research :is(.lab-exchange,.lab-data li,.lab-stages,.lab-terminals) svg { stroke-width:1.5; }
+.lab-data { text-align:center; font-size:14px; }
+.lab-data>p { font-size:12px; margin:12px 0 16px; }
+.lab-data ul { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; border-top:1px solid #09365632; padding-top:16px; font-size:12px; }
+.lab-stages { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:22px; text-align:center; font-size:14px; }
+.lab-stages li { position:relative; display:grid; justify-items:center; align-content:start; padding:0 4px; }
+.lab-stages li:not(:last-child)::after { content:""; position:absolute; left:50%; width:100%; top:22px; border-top:2px solid #dfba64; }
+.lab-stages li>span { position:relative; z-index:1; border:1px solid #dfba64; border-radius:50%; background:var(--color-my-bg); padding:10px; margin-bottom:10px; }
+.lab-terminals { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; font-size:13px; }
+.lab-terminals>svg { width:14px; }
+.lab-terminals .lab-outputs { border-left:1px solid #c49a37; padding-left:8px; gap:14px; }
+.lab-terminals figcaption { grid-column:1/-1; border-top:1px solid #09365632; padding-top:12px; text-align:left; }
+@container (max-width:46rem) {
+  .lab-spread,.lab-cases { grid-template-columns:1fr; }
+  .lab-case-path { max-width:320px; }
+  .lab-stages { grid-template-columns:1fr; text-align:left; gap:0; }
+  .lab-stages li { display:flex; align-items:center; gap:14px; padding:0 0 14px; }
+  .lab-stages li>span { margin:0; }
+  .lab-stages li:not(:last-child)::after { left:22px; top:22px; height:100%; width:0; border:0; border-left:2px solid #dfba64; }
+}

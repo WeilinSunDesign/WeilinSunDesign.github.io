@@ -1,7 +1,9 @@
-import { useLayoutEffect, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import Header from "./components/Header";
+import CaseStudyHero from "./components/CaseStudyHero";
+import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
 import { CaseStudyNav, CaseStudyHeading, goToSection } from "./components/CaseStudyNav";
 import { useLanguage } from "./LanguageContext";
 import Experience from "./components/movement/Experience";
@@ -75,6 +77,7 @@ function Projections() {
 }
 
 export default function Movement() {
+  const introRef = useRef<HTMLElement>(null);
   const { hash } = useLocation();
   const { labels, language } = useLanguage();
   useLayoutEffect(() => {
@@ -91,29 +94,26 @@ export default function Movement() {
         <Header right="projects" />
       </div>
       <main>
-        <section className="mv-hero">
-          <Figure />
-          <div className="mv-caption">
-            <p className="mv-kicker">
-              Interactive art <b /> 2023
-            </p>
-            <h1>
-              MOVEMENT <em>Traces of Existence</em>
-            </h1>
-            <button onClick={() => goToSection("mv-entry")}>
-              Enter the artwork <ArrowUpRight size={17} />
-            </button>
-          </div>
-          <button aria-label="Read the project" className="mv-next" onClick={() => goToSection("question")}>
-            <ArrowDown size={20} />
-          </button>
-        </section>
+        <CaseStudyHero compactIntro title="MOVEMENT — Traces of Existence"
+          tags={["Interactive Art", "Creative Coding", "Independent Project", "2023"]}
+          background="/movement/cover.webp" backgroundLayer={<Figure />} />
+        <CaseStudyIntro fillScreen sectionRef={introRef}
+          image={{ src: "/movement/camera-and-trace.webp", alt: "Three moments from the original camera test, each paired with the particles the movement produced." }}
+          details={[
+            { label: "Artist", value: "Weilin Sun" },
+            { label: "Project", value: "Independent interactive artwork" },
+            { label: "My role", value: "Concept, creative coding and testing" },
+            { label: "Original · 2023", value: "Camera, Processing, Java and BlobDetection" },
+            { label: "Web edition · 2026", value: "TypeScript, Canvas and optional camera input" },
+            { label: "Experience", value: <button className="mv-entry-link" onClick={() => goToSection("mv-entry")}>Enter the artwork <ArrowDown size={14} /></button> },
+          ]} />
         <CaseStudyNav sections={sections} />
+        <CaseStudyBody wide>
         <div className="mv-body">
           <Chapter index={0}>
             <div className="mv-question">
+              <p className="mv-statement">When I leave a room, what stays behind?</p>
               <div>
-                <p className="mv-statement">When I leave a room, what stays behind?</p>
                 <p className="type-body-key">
                   I walk to the window, pause, then turn back. The room looks empty again. But I keep
                   wondering what someone who could see all those moments at once would see.
@@ -125,20 +125,6 @@ export default function Movement() {
                   in my hands?
                 </p>
               </div>
-              <dl>
-                {[
-                  ["Artist", "Weilin Sun"],
-                  ["Project", "Independent interactive artwork"],
-                  ["My role", "Concept, creative coding and testing"],
-                  ["Original · 2023", "Processing, Java, BlobDetection"],
-                  ["Web edition · 2026", "TypeScript, Canvas, camera input"],
-                ].map(([key, value]) => (
-                  <div key={key}>
-                    <dt>{key}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
             </div>
           </Chapter>
           <Chapter index={1}>
@@ -222,6 +208,7 @@ export default function Movement() {
             {labels.backToProjects}
           </Link>
         </div>
+        </CaseStudyBody>
       </main>
     </div>
   );

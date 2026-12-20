@@ -18,7 +18,6 @@ import {
   fall,
   front,
   gesture,
-  paint,
   seconds,
   videoSampler,
   type Input,
@@ -28,15 +27,17 @@ import {
   type Settings,
   type View,
 } from "./trace";
+import { paint } from "./paint";
 
 const modes: Mode[] = ["Presence", "Memory", "Beyond"];
 const inputs: Input[] = ["Demo", "Draw", "Camera"];
 const parameters: [keyof Settings, string, number, number, number][] = [
-  ["size", "Particle size", 0.25, 2, 0.05],
+  ["size", "Circle size", 0.25, 2, 0.05],
+  ["opacity", "Opacity", 0.1, 1, 0.05],
   ["density", "Density", 0.25, 2, 0.05],
-  ["gravity", "Gravity", 0, 0.6, 0.01],
-  ["bounce", "Bounce", 0, 1, 0.05],
-  ["lifetime", "Lifetime (s)", 1, 10, 0.5],
+  ["pace", "Fall speed", 0.1, 1, 0.01],
+  ["bounce", "Bounce", 0, 1, 0.01],
+  ["lifetime", "Lifetime (s)", 1, seconds, 0.5],
   ["sensitivity", "Camera sensitivity", 0, 1, 0.05],
 ];
 type Phase = "live" | "recording" | "result" | "replay";
@@ -47,16 +48,25 @@ function session() {
     phase: "live" as Phase,
     input: "Demo" as Input,
     mode: "Presence" as Mode,
+    lastPlane: "Presence" as Mode,
+    aspect: 1.75,
     time: 0,
+    duration: seconds,
+    unfold: 1,
     paused: false,
-    light: false,
+    light: true,
     points: [] as Particle[],
     view: { ...angle },
     settings: { ...defaults },
     spinning: false,
+    destination: null as View | null,
+    hasMarks: false,
     sample: null as ReturnType<typeof videoSampler> | null,
     pointer: null as Point | null,
+    keyPoint: null as Point | null,
     drag: null as Point | null,
+    touches: new Map<number, Point>(),
+    pinch: 0,
     lastInput: 0,
     lastDraw: 0,
     request: 0,
@@ -76,8 +86,12 @@ function stopCamera(s: Session) {
 
 function add(s: Session, input: Point[]) {
   if (!input.length) return;
-  // Resample the gesture to control particle density independently of the frame rate.
-  const count = input.length * s.settings.density + s.credit;
+  // A pause at the end of a drawing shouldn't erase a take before the visitor keeps it.
+  if (s.phase === "live") {
+    while (s.points.length && s.points[0].time < s.time - seconds) s.points.shift();
+  }
+  // A single camera frame can contain many regions. Sample a few so each drop has room.
+  const count = s.input === "Draw" ? input.length : Math.min(input.length, 1.2) * s.settings.density + s.credit;
   s.credit = count % 1;
   for (let i = 0; i < Math.floor(count); i++) {
     const point = input[Math.floor(((i + Math.random()) * input.length) / Math.floor(count))];
@@ -87,23 +101,30 @@ function add(s: Session, input: Point[]) {
 
 function advance(s: Session) {
   s.time += 1 / 60;
+  if (s.phase === "recording") s.time = Math.min(s.time, seconds);
   if (s.input !== "Draw" && s.time - s.lastInput >= 1 / 15 - 0.00001) {
     s.lastInput = s.time;
     add(s, s.input === "Camera" ? (s.sample?.(s.settings.sensitivity) ?? []) : gesture(s.time));
   }
-  while (s.points.length && s.points[0].time < s.time - seconds) s.points.shift();
   for (let i = s.points.length - 1; i >= 0 && s.points[i].time > s.time - s.settings.lifetime; i--)
-    fall(s.points[i], s.settings);
+    fall(s.points[i], s.settings, s.aspect);
 }
 
 function clear(s: Session) {
   s.time = s.lastInput = s.credit = 0;
   s.lastDraw = -1;
+  s.duration = seconds;
+  s.unfold = 1;
   s.points = [];
+  s.hasMarks = false;
   s.pointer = null;
+  s.keyPoint = null;
   s.drag = null;
+  s.touches.clear();
+  s.pinch = 0;
   s.phase = "live";
   s.spinning = false;
+  s.destination = null;
   s.view = { ...angle };
   s.paused = false;
   s.dirty = true;
@@ -123,10 +144,12 @@ export default function Experience() {
   const [notice, setNotice] = useState("");
   const [pending, setPending] = useState(false);
   const [clock, setClock] = useState(0);
+  const hasTrace = s.points.length > 0;
   const finished = s.phase === "result" || s.phase === "replay";
   const recording = s.phase === "recording";
 
   function source(next: Input) {
+    if (s.phase === "result" || s.phase === "replay" || next === "Draw") s.mode = s.lastPlane;
     stopCamera(s);
     setPending(false);
     setNotice("");
@@ -172,6 +195,31 @@ export default function Experience() {
     }
   }
 
+  function keepTrace() {
+    if (!s.points.length) return;
+    // A freehand take starts at its first surviving mark. Timed takes also keep the opening silence.
+    const free = s.phase === "live";
+    const startAt = free ? s.points[0].time : 0;
+    const endAt = free ? s.points[s.points.length - 1].time : s.time;
+    s.duration = Math.max(0.1, Math.min(seconds, endAt - startAt));
+    for (const point of s.points) point.time = Math.min(s.duration, point.time - startAt);
+    stopCamera(s);
+    s.phase = "result";
+    s.time = s.duration;
+    s.mode = "Beyond";
+    s.view = { ...angle };
+    s.destination = null;
+    s.unfold = reduced() ? 1 : 0;
+    s.spinning = !reduced();
+    s.drag = s.pointer = null;
+    s.touches.clear();
+    s.pinch = 0;
+    setClock(s.duration);
+    setTools(false);
+    setNotice("");
+    sync();
+  }
+
   useEffect(() => {
     const node = canvas.current!;
     const pane = frame.current!;
@@ -179,12 +227,14 @@ export default function Experience() {
       last = 0,
       remainder = 0,
       visible = false;
-    if (reduced() && !s.time) {
-      for (let i = 0; i < 108; i++) advance(s);
-      s.paused = true;
+    s.aspect = node.clientWidth / Math.max(1, node.clientHeight);
+    if (!s.time && s.input === "Demo") {
+      // Open mid-gesture so a few circles are already rebounding.
+      for (let i = 0; i < 348; i++) advance(s);
+      s.paused = reduced();
     }
     function draw() {
-      paint(node, s.points, s.time, s.mode, s.settings, s.view, s.light, s.phase !== "live");
+      paint(node, s);
       s.dirty = false;
     }
     function tick(now: number) {
@@ -192,6 +242,8 @@ export default function Experience() {
       const dt = last ? Math.max(0, (now - last) / 1000) : 0;
       last = now;
       if (!s.paused && (s.phase === "live" || s.phase === "recording")) {
+        const lastPoint = s.points.at(-1);
+        const fading = lastPoint && s.time - lastPoint.time < s.settings.lifetime;
         remainder += Math.min(dt, 0.25);
         while (remainder >= 1 / 60 && (s.phase === "live" || s.time < seconds)) {
           advance(s);
@@ -200,37 +252,57 @@ export default function Experience() {
         if (s.phase === "recording") {
           if (s.time >= seconds) {
             remainder = 0;
-            stopCamera(s);
             if (!s.points.length) {
+              stopCamera(s);
               clear(s);
               s.input = "Draw";
               setNotice("No motion detected. Draw on the canvas and try again.");
+              sync();
             } else {
-              s.phase = "result";
-              s.mode = "Beyond";
-              s.time = seconds;
-              s.view = { ...angle };
-              s.spinning = !reduced();
+              keepTrace();
             }
-            sync();
           }
           setClock(Math.min(seconds, Math.floor(s.time * 10) / 10));
         }
-        s.dirty = true;
+        if (s.points.at(-1) !== lastPoint || (s.mode !== "Beyond" && (s.input === "Demo" || fading))) {
+          s.dirty = true;
+        }
       } else if (s.phase === "replay") {
-        s.time = Math.min(seconds, s.time + dt);
+        s.time = Math.min(s.duration, s.time + Math.min(dt, 0.1));
         setClock(s.time);
-        if (s.time >= seconds) {
+        if (s.time >= s.duration) {
           s.phase = "result";
           sync();
         }
         s.dirty = true;
       }
-      if (s.spinning) {
-        s.view.yaw += dt * 0.23;
+      if (s.destination) {
+        const target = s.destination;
+        const yaw = target.yaw - s.view.yaw;
+        const turn = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+        const amount = 1 - Math.exp(-dt * 11);
+        s.view.yaw += turn * amount;
+        s.view.pitch += (target.pitch - s.view.pitch) * amount;
+        s.view.zoom += (target.zoom - s.view.zoom) * amount;
+        if (Math.abs(turn) + Math.abs(target.pitch - s.view.pitch) + Math.abs(target.zoom - s.view.zoom) < 0.002) {
+          s.view = target;
+          s.destination = null;
+          sync();
+        }
+        s.dirty = true;
+      } else if (s.unfold < 1 && !s.pointer) {
+        s.unfold = Math.min(1, s.unfold + Math.min(dt, 0.08) / 0.85);
+        s.dirty = true;
+      } else if (s.spinning) {
+        s.view.yaw += Math.min(dt, 0.08) * 0.14;
         s.dirty = true;
       }
       if (s.dirty) draw();
+      const hasMarks = s.points.length > 0;
+      if (hasMarks !== s.hasMarks) {
+        s.hasMarks = hasMarks;
+        sync();
+      }
       raf = requestAnimationFrame(tick);
     }
     function suspend() {
@@ -252,6 +324,7 @@ export default function Experience() {
       const ratio = Math.min(devicePixelRatio || 1, 2, 2000 / Math.max(1, node.clientWidth));
       node.width = Math.round(node.clientWidth * ratio);
       node.height = Math.round(node.clientHeight * ratio);
+      s.aspect = node.clientWidth / Math.max(1, node.clientHeight);
       s.dirty = true;
     });
     size.observe(node);
@@ -275,7 +348,10 @@ export default function Experience() {
   useEffect(() => {
     if (!expanded) return;
     const exit = (ev: KeyboardEvent) => {
-      if (ev.key === "Escape") setExpanded(false);
+      if (ev.key === "Escape") {
+        if (tools) setTools(false);
+        else setExpanded(false);
+      }
       if (ev.key !== "Tab") return;
       const focusable = frame.current!.querySelectorAll<HTMLElement>("button:enabled,canvas,input");
       const first = focusable[0],
@@ -291,7 +367,35 @@ export default function Experience() {
     };
     document.addEventListener("keydown", exit);
     return () => document.removeEventListener("keydown", exit);
-  }, [expanded]);
+  }, [expanded, tools]);
+
+  // In full screen the work can play by itself. Keep capture and camera status visible.
+  const immersive = expanded && !tools && !recording && !notice && (finished || s.input !== "Camera");
+  useEffect(() => {
+    if (!immersive) return;
+    const pane = frame.current!;
+    let timeout: number;
+    const reveal = () => {
+      delete pane.dataset.idle;
+      window.clearTimeout(timeout);
+      timeout = window.setTimeout(() => {
+        if (!pane.querySelector("button:focus-visible, input:focus-visible")) pane.dataset.idle = "";
+      }, 3200);
+    };
+    reveal();
+    pane.addEventListener("pointermove", reveal);
+    pane.addEventListener("pointerdown", reveal);
+    pane.addEventListener("keydown", reveal);
+    pane.addEventListener("focusin", reveal);
+    return () => {
+      window.clearTimeout(timeout);
+      delete pane.dataset.idle;
+      pane.removeEventListener("pointermove", reveal);
+      pane.removeEventListener("pointerdown", reveal);
+      pane.removeEventListener("keydown", reveal);
+      pane.removeEventListener("focusin", reveal);
+    };
+  }, [immersive]);
 
   function start() {
     setNotice("");
@@ -302,72 +406,115 @@ export default function Experience() {
     sync();
   }
   function seek(value: number) {
+    s.unfold = 1;
+    s.spinning = false;
     s.phase = "result";
     s.time = value;
     setClock(value);
     sync();
   }
   function rotate(dx: number, dy: number) {
+    s.unfold = 1;
     s.spinning = false;
+    s.destination = null;
     s.view.yaw += dx;
     s.view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, s.view.pitch + dy));
     sync();
   }
+  function mark(point: Point, previous = point) {
+    const distance = Math.hypot((point.x - previous.x) * s.aspect, point.y - previous.y);
+    const spacing = 0.048 * Math.min(1, s.aspect) / s.settings.density;
+    const count = Math.min(32, Math.max(1, Math.round(distance / spacing)));
+    add(s, Array.from({ length: count }, (_, index) => ({
+      x: previous.x + (point.x - previous.x) * (index + 1) / count,
+      y: previous.y + (point.y - previous.y) * (index + 1) / count,
+    })));
+    s.dirty = true;
+  }
   function pointer(e: PointerEvent<HTMLCanvasElement>) {
+    if ((!e.isPrimary && !canRotate) || (e.type === "pointerdown" && e.button !== 0)) return;
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - left) / width,
       y = (e.clientY - top) / height;
     if (e.type === "pointerdown") {
+      if (s.input === "Demo" && s.phase === "live" && !canRotate) {
+        if (e.pointerType === "touch" && !expanded) return;
+        source("Draw");
+      }
       e.currentTarget.setPointerCapture(e.pointerId);
       if (canRotate) {
+        s.touches.set(e.pointerId, { x, y });
         s.drag = { x, y };
         s.spinning = false;
-        sync();
-        return;
+        s.destination = null;
+      } else {
+        s.pointer = null;
       }
     }
-    if (s.drag) {
-      rotate((x - s.drag.x) * 4, (y - s.drag.y) * 3);
+    if (canRotate && s.touches.has(e.pointerId)) {
+      s.touches.set(e.pointerId, { x, y });
+      if (s.touches.size >= 2) {
+        const [a, b] = s.touches.values();
+        const distance = Math.hypot((a.x - b.x) * width, (a.y - b.y) * height);
+        if (s.pinch > 0) s.view.zoom = Math.max(0.5, Math.min(2.5, s.view.zoom * distance / s.pinch));
+        s.pinch = distance;
+        sync();
+      } else if (s.drag) rotate((x - s.drag.x) * 4, (y - s.drag.y) * 3);
       s.drag = { x, y };
       return;
     }
-    if (s.input !== "Draw" || finished || s.paused || x < 0 || x > 1 || y < 0 || y > 1) return;
-    if (e.type === "pointermove" && s.time - s.lastDraw < 1 / 60 - 0.0001) return;
-    const prev = s.pointer ?? { x, y };
-    const count = Math.min(5, 1 + Math.floor(Math.hypot(x - prev.x, y - prev.y) * 42));
-    add(
-      s,
-      Array.from({ length: count }, (_, i) => ({
-        x: prev.x + ((x - prev.x) * (i + 1)) / count,
-        y: prev.y + ((y - prev.y) * (i + 1)) / count,
-      })),
-    );
+    if (s.input !== "Draw" || finished || s.paused || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    if (s.mode === "Beyond") s.unfold = 0;
+    if (x < 0 || x > 1 || y < 0 || y > 1) {
+      s.pointer = null;
+      return;
+    }
+    if (s.pointer && s.time - s.lastDraw < 0.18 &&
+        Math.hypot((x - s.pointer.x) * s.aspect, y - s.pointer.y) < 0.035 * Math.min(1, s.aspect) / s.settings.density) return;
+    mark({ x, y }, s.pointer ?? undefined);
     s.pointer = { x, y };
+    s.keyPoint = { x, y };
     s.lastDraw = s.time;
     s.dirty = true;
   }
   function save() {
     const node = canvas.current!;
-    paint(node, s.points, s.time, s.mode, s.settings, s.view, s.light, finished || recording);
-    const link = document.createElement("a");
-    link.download = "Movement-" + s.mode + ".png";
-    link.href = node.toDataURL("image/png");
-    link.click();
+    const image = document.createElement("canvas");
+    const resolution = 2560 / Math.max(node.width, node.height);
+    image.width = Math.round(node.width * resolution);
+    image.height = Math.round(node.height * resolution);
+    paint(image, s);
+    const name = "Movement-" + s.mode + ".png";
+    image.toBlob((file) => {
+      if (!file) {
+        setNotice("Couldn’t save this frame. Please try again.");
+        return;
+      }
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(file);
+      link.download = name;
+      link.href = url;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
   }
   const show3d = s.mode === "Beyond";
   const canRotate = show3d && (finished || s.input !== "Draw");
   const hint = finished
-    ? "Drag to rotate your trace"
+    ? "Drag to turn · Pinch or press + / − to zoom"
     : pending
       ? "Waiting for camera access…"
       : s.input === "Draw"
-        ? "Draw across the canvas"
+        ? "Draw a line · Lift to leave a space"
         : s.input === "Camera"
           ? "Move in front of the camera"
-          : "Choreographed demonstration";
+          : show3d ? "Drag to turn the gesture" : recording ? "Recording the demo gesture" : "Touch the canvas to draw";
   return (
     <div
       ref={frame}
+      role={expanded ? "dialog" : "region"}
+      aria-modal={expanded || undefined}
+      aria-label="MOVEMENT interactive artwork"
       className={"mv-player" + (expanded ? " mv-expanded" : "") + (s.light ? " mv-light" : "")}
     >
       <div className="mv-bar">
@@ -379,7 +526,10 @@ export default function Experience() {
                 aria-pressed={s.mode === m}
                 onClick={() => {
                   s.mode = m;
+                  if (m !== "Beyond") s.lastPlane = m;
+                  s.unfold = m === "Beyond" && !reduced() ? 0 : 1;
                   s.view = { ...angle };
+                  s.destination = null;
                   s.spinning = false;
                   sync();
                 }}
@@ -419,39 +569,73 @@ export default function Experience() {
         <canvas
           ref={canvas}
           tabIndex={0}
-          className={canRotate ? "mv-orbit" : s.input === "Draw" ? "mv-draw" : ""}
+          className={canRotate ? "mv-orbit" : s.input === "Draw" ? "mv-draw" : s.input === "Demo" && !recording ? "mv-demo" : ""}
           aria-label={
-            show3d
-              ? "Time sculpture. Rotate with the arrow keys."
-              : "Particle canvas. Choose Draw and move the pointer to leave a trace."
+            canRotate
+              ? "Time sculpture. Rotate with the arrow keys and zoom with the plus or minus keys."
+              : "Gesture canvas. Drag to draw, or use the arrow keys in Draw. Press Enter to keep a trace."
           }
           onPointerDown={pointer}
           onPointerMove={pointer}
-          onLostPointerCapture={() => {
-            s.drag = null;
+          onPointerUp={(e) => {
+            if (e.pointerType !== "touch" || s.input !== "Demo" || s.phase !== "live" || canRotate || expanded) return;
+            const bounds = e.currentTarget.getBoundingClientRect();
+            source("Draw");
+            mark({ x: (e.clientX - bounds.left) / bounds.width, y: (e.clientY - bounds.top) / bounds.height });
+          }}
+          onLostPointerCapture={(e) => {
+            s.touches.delete(e.pointerId);
+            s.drag = s.touches.values().next().value ?? null;
+            s.pinch = 0;
             s.pointer = null;
+            if (reduced()) s.unfold = 1;
           }}
           onPointerLeave={() => {
             s.pointer = null;
           }}
           onKeyDown={(e) => {
-            if (!show3d || !e.key.startsWith("Arrow")) return;
+            if (canRotate && ["+", "=", "-"].includes(e.key)) {
+              e.preventDefault();
+              s.destination = null;
+              s.view.zoom = Math.max(0.5, Math.min(2.5, s.view.zoom * (e.key === "-" ? 1 / 1.15 : 1.15)));
+              sync();
+              return;
+            }
+            if (e.key === "Enter" && !finished && s.points.length && (recording || s.input !== "Demo")) {
+              e.preventDefault();
+              keepTrace();
+              return;
+            }
+            if (!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) return;
             e.preventDefault();
-            rotate(
-              e.key === "ArrowLeft" ? -0.16 : e.key === "ArrowRight" ? 0.16 : 0,
-              e.key === "ArrowUp" ? -0.16 : e.key === "ArrowDown" ? 0.16 : 0,
-            );
+            const dx = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+            const dy = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
+            if (canRotate) return rotate(dx * 0.16, dy * 0.16);
+            if (s.input === "Demo" && !recording) source("Draw");
+            if (s.input !== "Draw" || s.paused) return;
+            const from = s.keyPoint ?? { x: 0.5, y: 0.5 };
+            const to = {x: Math.max(0, Math.min(1, from.x + dx * 0.02)), y: Math.max(0, Math.min(1, from.y + dy * 0.02))};
+            mark(to, from);
+            s.keyPoint = to;
           }}
         />
-        <div className="mv-hint">{hint}</div>
+        <div className={"mv-hint" + (s.input === "Draw" && hasTrace && !finished ? " mv-hint-quiet" : "")}>{hint}</div>
         {show3d && (
           <div className="mv-views">
             {(["Front", "Side", "Orbit"] as const).map((label) => (
               <button
                 key={label}
+                aria-pressed={label === "Orbit" ? s.spinning :
+                  !s.spinning && s.view.pitch === 0 && s.view.yaw === (label === "Side" ? -Math.PI / 2 : 0)}
                 onClick={() => {
+                  s.unfold = 1;
                   s.spinning = label === "Orbit" && !s.spinning;
-                  if (label !== "Orbit") s.view = { ...front, yaw: label === "Side" ? -Math.PI / 2 : 0 };
+                  s.destination = null;
+                  if (label !== "Orbit") {
+                    const target = { ...front, yaw: label === "Side" ? -Math.PI / 2 : 0 };
+                    if (reduced()) s.view = target;
+                    else s.destination = target;
+                  }
                   sync();
                 }}
               >
@@ -468,7 +652,13 @@ export default function Experience() {
                 <X />
               </button>
             </div>
-            {parameters.map(([key, title, min, max, step]) => (
+            {parameters.filter(([key]) => {
+              if (key === "sensitivity") return !finished && s.input === "Camera";
+              if (key === "pace" || key === "bounce") return s.mode === "Presence";
+              if (key === "lifetime") return !show3d;
+              if (key === "density") return !finished;
+              return true;
+            }).map(([key, title, min, max, step]) => (
               <label key={key} className="grid grid-cols-[1fr_auto] gap-1">
                 {title}
                 <span>{s.settings[key]}</span>
@@ -487,19 +677,20 @@ export default function Experience() {
               </label>
             ))}
             <button
-              aria-pressed={s.light}
+              aria-pressed={!s.light}
               onClick={() => {
                 s.light = !s.light;
                 sync();
               }}
             >
-              {s.light ? <Check /> : null} White background
+              {!s.light ? <Check /> : null} Dark background
             </button>
             <button
               onClick={() => {
-                s.light = false;
+                s.light = true;
                 s.settings = { ...defaults };
                 s.view = { ...angle };
+                s.destination = null;
                 sync();
               }}
             >
@@ -515,7 +706,8 @@ export default function Experience() {
               onClick={() => {
                 if (s.phase === "replay") seek(s.time);
                 else {
-                  if (s.time === seconds) s.time = 0;
+                  if (s.time >= s.duration) s.time = 0;
+                  s.unfold = 1;
                   s.phase = "replay";
                   sync();
                 }
@@ -537,8 +729,8 @@ export default function Experience() {
               type="range"
               aria-label="Replay time"
               min="0"
-              max={seconds}
-              step=".01"
+              max={s.duration}
+              step="any"
               value={clock}
               onChange={(e) => seek(e.currentTarget.valueAsNumber)}
             />
@@ -551,6 +743,7 @@ export default function Experience() {
           <>
             <span className="mv-timer">{(seconds - clock).toFixed(1)}s left</span>
             <progress aria-label="Capture progress" max={seconds} value={clock} />
+            <button className="mv-keep" disabled={!hasTrace} onClick={keepTrace}>Finish</button>
             <button
               onClick={() => {
                 clear(s);
@@ -567,9 +760,10 @@ export default function Experience() {
                 <button
                   key={i}
                   aria-pressed={i === s.input}
-                  onClick={() =>
-                    i === "Camera" && s.input !== "Camera" ? camera() : source(i === "Camera" ? "Draw" : i)
-                  }
+                  onClick={() => {
+                    if (i === "Camera") return s.input === "Camera" ? source("Draw") : camera();
+                    if (i !== s.input) source(i);
+                  }}
                 >
                   {i === "Camera" && <Camera />}
                   {i === "Camera" && s.input === "Camera" ? "Stop camera" : i}
@@ -597,6 +791,9 @@ export default function Experience() {
               >
                 <RotateCcw />
               </button>
+              {s.input !== "Demo" && hasTrace && (
+                <button className="mv-keep" onClick={keepTrace}>Keep trace</button>
+              )}
               <button className="mv-primary" disabled={pending} onClick={start}>
                 <i />
                 Capture 15s

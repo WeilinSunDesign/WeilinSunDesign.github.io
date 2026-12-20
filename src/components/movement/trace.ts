@@ -1,31 +1,44 @@
 export type Mode = "Presence" | "Memory" | "Beyond";
 export type Input = "Demo" | "Draw" | "Camera";
 export type Point = { x: number; y: number };
-export type Particle = Point & { time: number; size: number; colour: string; offset: number; speed: number };
+export type Particle = Point & {
+  time: number;
+  size: number;
+  pigment: number;
+  opacity: number;
+  offset: number;
+  speed: number;
+};
 
 export const seconds = 15;
-export const defaults = { size: 1, density: 1, gravity: 0.2, bounce: 0.8, lifetime: 4, sensitivity: 0.55 };
+export const defaults = { size: 1, density: 1, opacity: 0.45, pace: 0.43, bounce: 0.66, lifetime: 6.5, sensitivity: 0.55 };
 export type Settings = typeof defaults;
 
 export function emit(point: Point, time: number): Particle {
-  const shade = () => Math.round(120 + 60 * Math.random());
   return {
     ...point,
     time,
-    size: 10 + 50 * Math.random(),
-    colour: "rgb(255," + shade() + "," + shade() + ")",
+    size: 16 + 78 * Math.random() ** 1.55,
+    pigment: Math.floor(Math.random() * 6),
+    opacity: 0.34 + 0.66 * Math.random(),
     offset: 0,
     speed: 0,
   };
 }
 
-// Processing units at a fixed 60 Hz. Keep the captured coordinates intact for the sculpture.
-export function fall(p: Particle, { gravity, bounce }: Settings) {
-  p.speed += gravity;
-  p.offset += p.speed / 600;
-  if (p.y + p.offset >= 1 && p.speed > 0) {
-    p.offset = 1 - p.y;
-    p.speed *= -bounce;
+export function radius(p: Particle, size: number, aspect: number) {
+  return p.size * size * Math.min(1, aspect) / 1200;
+}
+
+// Scale both halves of each bounce in time. Keep the clock used for fading independent.
+export function fall(p: Particle, { pace, bounce, size }: Settings, aspect: number) {
+  const dt = pace * (0.9 + p.opacity * 0.17) / 60;
+  const floor = 1 - radius(p, size, aspect);
+  p.speed += 1.2 * dt;
+  p.offset += p.speed * dt;
+  if (p.y + p.offset >= floor && p.speed > 0) {
+    p.offset = floor - p.y;
+    p.speed = p.speed < 0.035 ? 0 : -p.speed * bounce;
   }
 }
 
@@ -93,64 +106,20 @@ export const front: View = { yaw: 0, pitch: 0, zoom: 1 };
 export const angle: View = { yaw: -0.86, pitch: 0.26, zoom: 1 };
 
 // Project a 3D point cloud with an orthographic camera. The z coordinate is time.
-export function project(p: Pick<Particle, "x" | "y" | "time">, view: View, end: number) {
-  const x = (p.x - 0.5) * 1.45,
-    y = p.y - 0.5;
-  const z = ((p.time - end) / seconds + 0.5) * 1.52;
+export function projection(view: View, end: number, duration: number) {
   const a = Math.cos(view.yaw),
     b = Math.sin(view.yaw);
   const c = Math.cos(view.pitch),
     d = Math.sin(view.pitch);
-  const depth = z * a - x * b;
-  return { x: x * a + z * b, y: y * c - depth * d, z: y * d + depth * c };
+  const length = Math.max(0.1, duration);
+  return (p: Pick<Particle, "x" | "y" | "time">) => {
+    const x = (p.x - 0.5) * 1.45, y = p.y - 0.5;
+    const z = ((p.time - end) / length + 0.5) * 1.52;
+    const depth = z * a - x * b;
+    return { x: x * a + z * b, y: y * c - depth * d, z: y * d + depth * c };
+  };
 }
 
-export function paint(
-  canvas: HTMLCanvasElement,
-  points: Particle[],
-  time: number,
-  mode: Mode,
-  settings: Settings,
-  view: View,
-  light: boolean,
-  recording: boolean,
-) {
-  const ctx = canvas.getContext("2d")!;
-  const w = canvas.width,
-    h = canvas.height,
-    unit = Math.min(w / 1.5, h);
-  const space = mode === "Beyond";
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = light ? "#fff" : "#090708";
-  ctx.fillRect(0, 0, w, h);
-  const start = mode === "Presence" ? Math.max(0, points.length - Math.round(80 * settings.density)) : 0;
-  const scale = Math.min(w / 2.22, h / 1.74) * view.zoom;
-  for (let i = start; i < points.length; i++) {
-    const p = points[i],
-      age = time - p.time;
-    if (age < 0) break;
-    let x = p.x * w,
-      y = p.y * h,
-      r = (p.size * settings.size * unit) / 1200;
-    if (space) {
-      const projected = project(p, view, recording ? seconds : time);
-      x = w / 2 + projected.x * scale;
-      y = h / 2 + projected.y * scale;
-      r *= 0.22 * view.zoom;
-      ctx.globalAlpha = Math.max(0.1, Math.min(0.8, 0.42 + 0.32 * projected.z));
-    } else if (mode === "Memory") {
-      if (age >= settings.lifetime) continue;
-      ctx.globalAlpha = 0.46 * (1 - age / settings.lifetime) ** 1.5;
-      r *= 0.57;
-    } else {
-      if (age >= settings.lifetime) continue;
-      y += p.offset * h;
-      ctx.globalAlpha = 0.41 * (1 - age / settings.lifetime);
-    }
-    ctx.fillStyle = p.colour;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, 2 * Math.PI);
-    ctx.fill();
-  }
-  ctx.globalAlpha = 1;
+export function project(p: Pick<Particle, "x" | "y" | "time">, view: View, end: number, duration = seconds) {
+  return projection(view, end, duration)(p);
 }

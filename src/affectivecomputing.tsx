@@ -7,18 +7,22 @@ import Header from "./components/Header";
 import { CaseStudyNav, CaseStudyHeading, goToSection } from "./components/CaseStudyNav";
 import ResponsiveImage from "./components/ResponsiveImage";
 import LivingLabPlan from "./components/LivingLabPlan";
+import { TechnicalResearch, DesignFramework } from "./components/LivingLabResearch";
 import SignalLightDemo from "./components/SignalLightDemo";
+import ColourStudy from "./components/signal-light/ColourStudy";
 import SignalAssembly from "./components/signal-light/SignalAssembly";
 import SignalInterface from "./components/SignalInterface";
 import { useLanguage } from "./LanguageContext";
 import "./affectivecomputing.css";
 
 const sections = [
-  ["overview", "Overview"], ["research", "User Research"],
+  ["overview", "Overview"], ["technical-research", "Technical Research"], ["research", "User Research"],
+  ["design-overview", "Design Overview"],
   ["living-lab", "Living Lab"], ["publication", "Published Research"],
-  ["exploration", "Design Direction"], ["signal-light", "Signal Light"],
+  ["exploration", "Design Direction"], ["colour-research", "Colour Research"],
+  ["signal-light", "Signal Light"],
   ["interface", "App Design"], ["reflection", "Reflection"],
-];
+] as const;
 const paper = "https://ieeexplore.ieee.org/document/9597450";
 const media = "/future-lab/";
 const number = (index: number) => String(index + 1).padStart(2, "0");
@@ -37,8 +41,9 @@ const introDetails = [
   </> },
 ];
 
-function Chapter({ index, children }: { index: number; children: ReactNode }) {
-  const [id, label] = sections[index];
+function Chapter({ id, children }: { id: (typeof sections)[number][0]; children: ReactNode }) {
+  const index = sections.findIndex(([key]) => key === id);
+  const label = sections[index][1];
   return (
     <section className="ac-chapter scroll-mt-20 outline-none border-b border-black/15 pt-[56px] pb-[80px] md:pb-[120px] first:pt-2 first:border-t first:pb-[40px] md:first:pb-[56px] last:border-0"
       id={id} tabIndex={-1} aria-labelledby={id + "-title"}>
@@ -72,7 +77,7 @@ function Photo({ file, alt, caption, className = "" }: { file: string; alt: stri
 
 function Overview() {
   return (
-    <Chapter index={0}>
+    <Chapter id="overview">
       <Lead label="Research question" title="Can a home notice how we feel?">
         At Tsinghua University, I helped turn a Beijing apartment into a living lab for studying everyday behaviour. That work led me to a more personal question. How can I tell when a housemate might welcome a little company?
       </Lead>
@@ -96,7 +101,7 @@ const priorities: [string, number][] = [
 
 function Research() {
   return (
-    <Chapter index={1}>
+    <Chapter id="research">
       <div className="ac-grid ac-survey">
         <div>
           <h3 className="type-eyebrow mb-[16px]">What do people expect from a smart home?</h3>
@@ -132,7 +137,7 @@ function Research() {
 
 function LivingLab() {
   return (
-    <Chapter index={2}>
+    <Chapter id="living-lab">
       <Lead label="Fieldwork" title="An apartment that still felt like home">
         The team wanted to study posture, speech and facial expressions during everyday activities. I worked with researchers and contractors to fit recording equipment around furniture and daily routines, checking progress on weekly site visits.
       </Lead>
@@ -151,7 +156,9 @@ function LivingLab() {
   );
 }
 
-function Poster() {
+function Poster({ src, title, alt, children }: {
+  src: string; title: string; alt: string; children: ReactNode;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState(1);
   return (
@@ -160,22 +167,20 @@ function Poster() {
         setZoom(1);
         dialog.current?.showModal();
       }}>
-        <ResponsiveImage src={media + "poster.webp"} sizes="(min-width: 720px) 40vw, 85vw" alt="" />
-        <span><Expand size={16} /> Enlarge research poster</span>
+        {children}
       </button>
-      <dialog className="ac-dialog" ref={dialog} aria-label="ACII research poster" onClick={e => {
+      <dialog className="ac-dialog" ref={dialog} aria-label={title} onClick={e => {
         if (e.target === dialog.current) dialog.current.close();
       }}>
         <div className="ac-tools">
-          <span>ACII 2021</span>
+          <span>{title}</span>
           <button aria-label="Zoom out" disabled={zoom === 1} onClick={() => setZoom(zoom - 1)}><Minus size={17} /></button>
           <button aria-label="Zoom in" disabled={zoom === 5} onClick={() => setZoom(zoom + 1)}><Plus size={17} /></button>
-          <a aria-label="Open full resolution poster" href={media + "poster.webp"} target="_blank" rel="noopener noreferrer"><ArrowUpRight size={18} /></a>
+          <a aria-label="Open full resolution poster" href={src} target="_blank" rel="noopener noreferrer"><ArrowUpRight size={18} /></a>
           <button aria-label="Close poster" onClick={() => dialog.current?.close()}><X size={20} /></button>
         </div>
         <div className="ac-poster-scroll" tabIndex={0}>
-          <img loading="lazy" src={media + "poster.webp"} width="2920" height="1642" style={{ width: zoom * 100 + "%" }}
-            alt="ACII poster showing the VR experiment, construction of the gesture dataset and comparison of two fear recognition models" />
+          <img loading="lazy" src={src} style={{ width: zoom * 100 + "%" }} alt={alt} />
         </div>
       </dialog>
     </>
@@ -184,7 +189,7 @@ function Poster() {
 
 function Publication() {
   return (
-    <Chapter index={3}>
+    <Chapter id="publication">
       <Lead label="VR experiment" title="What does fear look like in motion?">
         In a separate experiment, 25 participants played VR horror games. This let the team study spontaneous gestures. I helped run the sessions and collected video, audio and skeletal data on site.
       </Lead>
@@ -200,7 +205,13 @@ function Publication() {
           <p className="type-body mb-5">The team labelled sequences of movement and compared two models. The bidirectional LSTM achieved <strong className="font-futura-heavy font-normal">71.43% accuracy</strong> in recognising fear in this VR dataset. How well it might work in everyday homes remains an open question.</p>
           <a className="type-body-sm ac-link" href={paper} target="_blank" rel="noopener noreferrer">Read the paper on IEEE Xplore <ArrowUpRight size={14} /></a>
         </div>
-        <div className="@2xl:col-span-2"><Poster /></div>
+        <div className="@2xl:col-span-2">
+          <Poster src={media + "poster.webp"} title="ACII 2021"
+            alt="ACII poster showing the VR experiment, construction of the gesture dataset and comparison of two fear recognition models">
+            <ResponsiveImage src={media + "poster.webp"} sizes="(min-width: 720px) 40vw, 85vw" alt="" />
+            <span><Expand size={16} /> Enlarge research poster</span>
+          </Poster>
+        </div>
       </div>
     </Chapter>
   );
@@ -208,17 +219,13 @@ function Publication() {
 
 function Direction() {
   return (
-    <Chapter index={4}>
+    <Chapter id="exploration">
       <Lead label="Independent project by Weilin Sun" title="From sensing emotion to sharing it">
         I drew on my internship research to design Signal Light, a lamp and companion app for housemates. I wanted to explore how much a change in light could say without revealing the details of someone’s day.
       </Lead>
       <div className="ac-grid ac-divider">
-        <div className="@2xl:col-span-2">
-          <Photo file="sketch.webp" alt="Black sketch sheet exploring projected light and the orbit of a glowing sphere" />
-        </div>
-        <div className="@2xl:col-span-2">
-          <h3 className="type-eyebrow mb-[28px]">What can a moving light convey?</h3>
-          <ol className="space-y-5">
+        <h3 className="type-eyebrow">What can a moving light convey?</h3>
+        <ol className="@2xl:col-span-3 space-y-5 max-w-[600px]">
             {[
               ["A day in colour", "I used six colours as a visual vocabulary for this concept. Each stands for a different emotion."],
               ["An orbit for time", "The path of the moon suggested a way to show time passing. One trip around the rail retraces a day in 24 seconds."],
@@ -229,16 +236,41 @@ function Direction() {
                 <p className="type-body">{text}</p>
               </li>
             ))}
-          </ol>
+        </ol>
+      </div>
+    </Chapter>
+  );
+}
+
+function ColourResearch() {
+  return (
+    <Chapter id="colour-research">
+      <div className="ac-grid items-center">
+        <div className="@2xl:col-span-2 max-w-[470px]">
+          <p className="type-eyebrow mb-5">Colour associations</p>
+          <h3 className="font-inria-serif text-balance text-[clamp(1.5rem,2.5vw,2.2rem)] leading-[1.2] tracking-tight mb-5">
+            What does blue mean?
+          </h3>
+          <p className="type-body mb-4">
+            I mapped the words I associated with seven colours. Yellow sat next to “happy” and “friendly”, blue next to “calm” and “trustworthy”.
+          </p>
+          <p className="type-body">
+            I set orange aside and paired the other six colours with feelings. Yellow still meant happiness, but I chose blue for surprise. If my housemate saw that blue light and thought I felt calm, we’d need to agree on what the colour meant.
+          </p>
+        </div>
+        <div className="ac-map-window @2xl:col-span-2">
+          <ResponsiveImage src="/ac-research-05.webp" sizes="(min-width: 1000px) 1120px, 235vw"
+            alt="Seven overlapping colours and their associations, including powerful red, sociable orange and mysterious purple." />
         </div>
       </div>
+      <ColourStudy />
     </Chapter>
   );
 }
 
 function Product() {
   return (
-    <Chapter index={5}>
+    <Chapter id="signal-light">
       <div className="ac-grid">
         <div>
           <h3 className="type-eyebrow mb-[16px]">A day in 24 seconds</h3>
@@ -283,7 +315,7 @@ const story = [
 
 function Reflection() {
   return (
-    <Chapter index={7}>
+    <Chapter id="reflection">
       <Lead label="Storyboard" title="An evening with Kim and Vicky">
         My storyboard used a familiar moment between housemates to explore what happens after someone sees the light.
       </Lead>
@@ -318,7 +350,8 @@ export default function AffectiveComputingPage() {
   const introRef = useRef<HTMLElement>(null);
   const { hash } = useLocation();
   useLayoutEffect(() => {
-    const target = hash === "#signal-light" || hash === "#signal-assembly" ? document.querySelector(hash) : null;
+    const id = hash.slice(1);
+    const target = id === "signal-assembly" || sections.some(([key]) => key === id) ? document.getElementById(id) : null;
     if (!target) {
       window.scrollTo(0, 0);
       return;
@@ -359,12 +392,15 @@ export default function AffectiveComputingPage() {
         <CaseStudyBody wide>
           <div className="@container">
             <Overview />
+            <Chapter id="technical-research"><TechnicalResearch /></Chapter>
             <Research />
+            <Chapter id="design-overview"><DesignFramework /></Chapter>
             <LivingLab />
             <Publication />
             <Direction />
+            <ColourResearch />
             <Product />
-            <Chapter index={6}>
+            <Chapter id="interface">
               <div className="ac-grid mb-[32px]">
                 <h3 className="type-eyebrow">A companion app</h3>
                 <p className="@2xl:col-span-3 type-body max-w-[600px]">I placed Signal Light alongside room controls in the smart home app. The Emotion screen opens an individual light. Select a colour below the phone to compare three states from my original interface designs.</p>

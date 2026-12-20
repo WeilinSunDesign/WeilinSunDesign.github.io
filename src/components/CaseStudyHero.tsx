@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { responsiveBackground } from "./ResponsiveImage";
 import { useLanguage } from "../LanguageContext";
 
@@ -6,10 +6,11 @@ interface CaseStudyHeroProps {
   title: string;
   tags: string[];
   background: string;
+  backgroundLayer?: ReactNode;
   compactIntro?: boolean;
 }
 
-export default function CaseStudyHero({ title, tags, background, compactIntro = false }: CaseStudyHeroProps) {
+export default function CaseStudyHero({ title, tags, background, backgroundLayer, compactIntro = false }: CaseStudyHeroProps) {
   const { language, labels } = useLanguage();
   const [scrollY, setScrollY] = useState(0);
   const [titleOnly, setTitleOnly] = useState(false);
@@ -61,6 +62,7 @@ export default function CaseStudyHero({ title, tags, background, compactIntro = 
       }}
     >
 
+      {backgroundLayer}
       {/* Sticky title block — stays put while image parallaxes under it */}
       <div
         ref={titleBlockRef}

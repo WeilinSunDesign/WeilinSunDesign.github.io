@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import "./CaseStudyNav.css";
 
 type Entry = { id: string } & ({ label: string } | { navLabel: string });
-type NavProps = { sections: readonly Entry[] };
+type NavProps = { sections: readonly Entry[]; ariaLabel?: string };
 const label = (item: Entry) => "navLabel" in item ? item.navLabel : item.label;
 
 export function goToSection(id: string) {
@@ -11,13 +11,14 @@ export function goToSection(id: string) {
   if (!target) return;
   if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
   target.focus({ preventScroll: true });
+  const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 80;
   window.scrollTo({
-    top: target.getBoundingClientRect().top + window.scrollY - 80,
+    top: target.getBoundingClientRect().top + window.scrollY - offset,
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
   });
 }
 
-export function CaseStudyNav({ sections }: NavProps) {
+export function CaseStudyNav({ sections, ariaLabel = "Case study sections" }: NavProps) {
   const [current, setCurrent] = useState("");
   useEffect(() => {
     const nodes = sections.map(({ id }) => document.getElementById(id))
@@ -50,7 +51,7 @@ export function CaseStudyNav({ sections }: NavProps) {
   }, [sections]);
 
   return (
-    <nav className="case-nav" aria-label="Case study sections" inert={!current}
+    <nav className="case-nav" aria-label={ariaLabel} inert={!current}
       style={{ "--count": sections.length } as CSSProperties}>
       {sections.map(item => (
         <button key={item.id} type="button" aria-controls={item.id}
@@ -63,14 +64,14 @@ export function CaseStudyNav({ sections }: NavProps) {
   );
 }
 
-export function CaseStudyHeading({ sections, current, children, className = "mb-[32px] md:mb-[48px]" }:
+export function CaseStudyHeading({ sections, current, children, ariaLabel = "Jump to section", className = "mb-[32px] md:mb-[48px]" }:
   NavProps & { current: string; children: ReactNode; className?: string }) {
   return (
     <div className={"flex items-center justify-between gap-3 " + className}>
       <h2 className="type-section-nav" id={current + "-title"}>{children}</h2>
       <div className="case-picker relative flex size-11 shrink-0 -my-2.5 items-center justify-end md:hidden">
         <ChevronDown size={17} aria-hidden />
-        <select className="absolute inset-0 size-full cursor-pointer opacity-0" aria-label="Jump to section"
+        <select className="absolute inset-0 size-full cursor-pointer opacity-0" aria-label={ariaLabel}
           value={current} onChange={e => goToSection(e.currentTarget.value)}>
           {sections.map(item => <option key={item.id} value={item.id}>{label(item)}</option>)}
         </select>

@@ -47,8 +47,8 @@ const groundFragment = /* glsl */ `
   float gaussian(float x) { return exp(-x*x); }
   void main() {
     vec2 p = world.xz;
-    float depth = dot(p, vec2(.644, .765));
-    float across = dot(p, vec2(.765, -.644));
+    float depth = dot(p, vec2(.523, .853));
+    float across = dot(p, vec2(.853, -.523));
     vec3 light = bulb - world;
     float radius = length(p);
     float falloff = gaussian(across / 330.) * gaussian(depth / 540.);
@@ -57,14 +57,14 @@ const groundFragment = /* glsl */ `
     surface += .084 * gaussian((across-154.)/170.) * gaussian((depth+70.)/300.);
     // Broad occlusion, foot contact, then soft shadows of both rings.
     surface *= 1.-.64 * gaussian(length((p-vec2(12.,-4.))*vec2(.68,1.))/73.);
-    surface *= 1.-.92 * gaussian(max(0.,radius-44.)/10.);
+    surface *= 1.-.92 * gaussian(max(0.,radius-48.)/10.);
     float x = clamp(p.x / .965, -156.,156.);
-    float height = max(0.,41.-.263*x);
-    float d = length(vec2(p.x/.965, p.y));
+    float height = max(0.,45.-.263*x);
+    float d = length(vec2(p.x/.965, p.y*1.2));
     float width = 4. + .60 * height;
-    float rings = gaussian((d-156.)/width) + gaussian((d-139.)/width);
+    float rings = gaussian((d-156.)/width) + gaussian((d-144.)/width);
     surface *= 1. - .78 * rings * 5.0 / (5.+height);
-    surface *= 1. - .19 * gaussian((d-147.)/43.);
+    surface *= 1. - .19 * gaussian((d-150.)/43.);
     // Diffuse pool and the grazing reflection towards the camera.
     float power = min(1.8, 7600. / (3400.+dot(light,light)));
     vec3 l = normalize(light);
@@ -88,7 +88,7 @@ function glowTexture() {
 }
 
 export function lightStudy(scene: T.Scene, parts: T.Group[]) {
-  const [shade, , track, base] = parts;
+  const [shade, , track, , base] = parts;
   // Occlude the underside where the enamel approaches the tabletop.
   for (const group of [track, base]) group.traverse(node => {
     if (!(node instanceof T.Mesh)) return;
@@ -151,7 +151,7 @@ export function lightStudy(scene: T.Scene, parts: T.Group[]) {
       }
     `,
   }));
-  wall.rotation.y = .7;
+  wall.rotation.y = .55;
   wall.position.set(-205,0,-243);
 
   const opal = new T.ShaderMaterial({
@@ -188,9 +188,9 @@ export function lightStudy(scene: T.Scene, parts: T.Group[]) {
   });
   const halo = new T.Sprite(new T.SpriteMaterial({
     map: glowTexture(), blending: T.AdditiveBlending, transparent: true,
-    depthWrite: false, depthTest: false, toneMapped: false, opacity: .66,
+    depthWrite: false, depthTest: false, toneMapped: false, opacity: .43,
   }));
-  halo.scale.set(244,244,1);
+  halo.scale.set(205,205,1);
   // Draw the bloom in screen space over the entire diffuser.
   scene.add(ground, wall, light, halo);
   let lastDay = -1;

@@ -8,7 +8,7 @@ export type Assembly = { spread: number; part: number | null };
 export type Frame = Study | Assembly;
 export type Stage = ReturnType<typeof mountStage>;
 
-const start = 3.03;
+const start = Math.PI;
 const normal = new T.Vector3(41 / 156, Math.sqrt(1 - (41 / 156) ** 2), 0);
 const viewDirection = new T.Vector3(.46, .22, 1).normalize();
 
@@ -43,7 +43,7 @@ export function mountStage(canvas: HTMLCanvasElement, initial: Frame, inspect: (
   const controls = camera instanceof T.OrthographicCamera ? new OrbitControls(camera, canvas) : null;
   const pins = canvas.parentElement!.querySelectorAll<HTMLElement>("[data-part]");
   const projected = new T.Vector3();
-  const railAnchor = new T.Vector3(65, 0, -Math.sqrt(156 ** 2 - 65 ** 2));
+  const railAnchor = new T.Vector3(65, 0, -119);
   const center = new T.Vector3();
   let aspect = 1, raf = 0;
   function draw() {
@@ -60,13 +60,14 @@ export function mountStage(canvas: HTMLCanvasElement, initial: Frame, inspect: (
       projected.copy(parts[i].position);
       if (i === 1) projected.addScaledVector(normal, 14);
       if (i === 2) parts[2].localToWorld(projected.copy(railAnchor));
-      if (i === 3) projected.y += 17;
+      if (i === 4) projected.y += 17;
+      if (i === 3) parts[3].localToWorld(projected.set(127,0,0));
       projected.project(camera);
       el.hidden = !show || Math.abs(projected.x) > .88 || Math.abs(projected.y) > .96;
       if (el.hidden) return;
       el.style.left = (50 + 50 * projected.x) + "%";
       el.style.top = (50 - 50 * projected.y) + "%";
-      el.dataset.side = i === 3 || i === 5 ? "left" : "right";
+      el.dataset.side = i === 4 || i === 6 ? "left" : "right";
     });
   }
 
@@ -88,10 +89,10 @@ export function mountStage(canvas: HTMLCanvasElement, initial: Frame, inspect: (
       let size: number;
       if (whole) {
         if (upper) upper(scene, parts[1].position.clone().addScaledVector(normal, -43 * spread), parts[0].position);
-        if (lower) lower(scene, parts[2].position, parts[6].position);
-        center.set(0, 58 - spread * 24, 0);
+        if (lower) lower(scene, parts[2].position, parts[7].position);
+        center.set(0, 58 - spread * 40, 0);
         // Keep the 320 mm orbit in frame even when viewed directly overhead.
-        size = Math.max(352 + spread * 90, (396 + 46 * spread) / aspect);
+        size = Math.max(352 + spread * 124, (396 + 46 * spread) / aspect);
       } else {
         const box = new T.Box3().setFromObject(parts[part], true);
         box.getCenter(center);
@@ -127,7 +128,7 @@ export function mountStage(canvas: HTMLCanvasElement, initial: Frame, inspect: (
       camera.aspect = aspect;
       camera.fov = 2 * Math.atan(Math.max(192, 411 / aspect) / 1740) * 180 / Math.PI;
       const focus = new T.Vector3(0, 60, 0);
-      camera.position.setFromSphericalCoords(870, Math.PI / 2 - .074, .7).add(focus);
+      camera.position.setFromSphericalCoords(870, Math.PI / 2 - .175, .55).add(focus);
       camera.lookAt(focus);
       camera.updateProjectionMatrix();
     }

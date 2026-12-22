@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight, Box, Layers, Minus, Plus, RotateCcw } from "lu
 import { useStage } from "./useStage";
 import "./assembly.css";
 
-const names = ["Lampshade", "Bulb & carrier", "Twin rail", "Base", "Battery", "Magnet", "Screw"];
+import { partNames as names } from "./parts";
 const number = (i: number) => String(i + 1).padStart(2, "0");
 
 export default function SignalAssembly() {
@@ -37,7 +37,7 @@ export default function SignalAssembly() {
     <div className="ac-grid ac-divider ac-assembly font-futura-medium" id="signal-assembly">
       <div>
         <h3 className="type-eyebrow mb-4">{fallback ? "Exploded view" : "3D exploded view"}</h3>
-        {fallback ? <p className="type-body">Interactive inspection requires WebGL 2. This drawing shows how the seven parts fit together.</p> : <>
+        {fallback ? <p className="type-body">Interactive inspection requires WebGL 2. This drawing shows the original seven-part concept.</p> : <>
           <p className="type-body-key">Drag to rotate the lamp. Select a part to inspect it on its own.</p>
           <ol className="ac-part-list hidden @2xl:block">
             {names.map((name, i) => (
@@ -56,7 +56,7 @@ export default function SignalAssembly() {
             {names.map((name, i) => <option value={i} key={name}>{number(i)} — {name}</option>)}
           </select>
         </>}
-        <p className="type-body-sm mt-5">Reconstructed from my original drawings. Internal details are illustrative.</p>
+        <p className="type-body-sm mt-5">Moon Cradle · A refinement of my original lamp. The magnetic drive and charging dock are design proposals, pending prototype testing.</p>
       </div>
       <div className="@2xl:col-span-3 min-w-0 text-[#083759]">
         {fallback ? <img src="/future-lab/exploded.webp" alt="Original exploded drawing of Signal Light" className="w-full" /> :

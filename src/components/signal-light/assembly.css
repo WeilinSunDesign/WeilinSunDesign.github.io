@@ -18,7 +18,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse at 55% 94%, #dee0e0, #c0c4c7 64%, #a5acb2);
+  background: radial-gradient(ellipse at 55% 94%, #eeeae3, #d6d1c9 64%, #bcb5ab);
   height: clamp(405px, 56cqw, 755px);
 }
 .ac-inspector canvas:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }

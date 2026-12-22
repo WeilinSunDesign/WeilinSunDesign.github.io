@@ -67,7 +67,7 @@ export default function SignalLightDemo() {
           ? <Suspense fallback={null}><div className="absolute inset-0 grid items-center"><Fallback {...frame} /></div></Suspense>
           : <canvas ref={canvas} aria-hidden="true" className="block h-full w-full" />}
         {status === "waiting" && <span className="absolute inset-0 grid place-items-center text-sm text-white/70">Loading 3D model…</span>}
-        <div className="absolute top-3 left-4 flex items-center gap-2 text-white sm:top-6 sm:left-7 sm:gap-3">
+        <div className="absolute top-3 right-4 flex items-center gap-2 text-white sm:top-6 sm:right-7 sm:gap-3">
           <span className="text-[clamp(16px,2vw,26px)] tabular-nums leading-none">{time}</span>
           <span className="size-2 rounded-full" style={{ background: palette[mood].colour }} />
           <span className="text-xs sm:text-base">{mood}</span>

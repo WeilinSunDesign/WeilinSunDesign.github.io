@@ -336,8 +336,8 @@ function Reflection() {
         <p className="type-eyebrow tracking-[0.1em] mb-[32px] md:mb-[48px]">Looking back</p>
         <div className="max-w-[680px]">
           <h3 className="font-inria-serif text-[clamp(1.2rem,2vw,1.8rem)] leading-[1.3] tracking-tight mb-[24px] md:mb-[32px]">Who gets to see how I feel?</h3>
-          <p className="type-body mb-[20px]">In the storyboard, Vicky can replay Kim’s day. I never show Kim deciding to share it. That missing step is the first thing I would change today.</p>
-          <p className="type-body">I would start with the light off. Kim could choose a moment to share, correct a misread emotion or simply ask for quiet. I would then test with housemates whether a colour feels helpful, ambiguous or intrusive.</p>
+          <p className="type-body mb-[20px]">In my original storyboard, Vicky can replay Kim’s day. I never show Kim deciding to share it. That missing step prompted me to redesign the app.</p>
+          <p className="type-body">In Quiet, Kim can correct a suggested feeling, share one moment for half an hour or ask for space with the light off. I’d like to test with housemates when a colour feels helpful and when they’d prefer a few words.</p>
         </div>
       </div>
       <ResponsiveImage className="w-full mt-[48px]" src="/ac-product-05.webp" alt="Original illustration of two housemates together beside the glowing light" />
@@ -402,8 +402,8 @@ export default function AffectiveComputingPage() {
             <Product />
             <Chapter id="interface">
               <div className="ac-grid mb-[32px]">
-                <h3 className="type-eyebrow">A companion app</h3>
-                <p className="@2xl:col-span-3 type-body max-w-[600px]">I placed Signal Light alongside room controls in the smart home app. The Emotion screen opens an individual light. Select a colour below the phone to compare three states from my original interface designs.</p>
+                <h3 className="type-eyebrow">Signal Light · Quiet</h3>
+                <p className="@2xl:col-span-3 type-body max-w-[600px]">In this redesign, Kim’s day stays private. Try “My day” to share a single colour, ask for a little quiet or read Vicky’s invitation to tea. Tap inside the prototype or use the menu below each screen to explore both sides of the conversation.</p>
               </div>
               <SignalInterface />
             </Chapter>

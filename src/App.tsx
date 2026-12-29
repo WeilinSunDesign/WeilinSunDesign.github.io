@@ -210,7 +210,7 @@ export default function App() {
   const handleNav = (target: string) => navigate(target);
 
   return (
-    <div className="min-h-screen max-md:min-h-screen w-full overflow-x-hidden bg-my-bg text-black flex flex-col font-serif">
+    <div className="home-page min-h-screen max-md:min-h-screen w-full overflow-x-hidden bg-my-bg text-black flex flex-col font-serif">
 
       {/* ── 顶部导航 ─────────────────────────── */}
       <header className="h-[64px] max-md:h-[48px] w-full flex border-b-2 border-black flex-shrink-0 z-10">
@@ -291,7 +291,7 @@ export default function App() {
           </div>
 
           {/* 简介文字 */}
-          <div className="font-futura-light text-[clamp(12px,1.1vw,15px)] leading-[1.55] w-full opacity-80 mb-[56px] max-md:mb-[30vw] max-md:fixed max-md:top-[30%]">
+          <div className="home-bio font-futura-light text-[clamp(12px,1.1vw,15px)] leading-[1.55] w-full opacity-80 mb-[56px] max-md:mb-[30vw] max-md:fixed max-md:top-[30%]">
             {personal.bio.map((para, i) => (
               <p key={i} className="mb-0">{para}</p>
             ))}
@@ -336,7 +336,7 @@ export default function App() {
 
 
         {/* ── 右栏：图片轮播 ────────────────── */}
-        <div className="w-1/2 max-md:z-[0] max-md:w-[68%] max-md:fixed max-md:top-[66%] max-md:left-[16%] max-md:-translate-y-1/2 max-md:left-0 max-md:right-0 flex flex-col">
+        <div className="home-carousel w-1/2 max-md:z-[0] max-md:w-[68%] max-md:fixed max-md:top-[66%] max-md:left-[16%] max-md:-translate-y-1/2 max-md:left-0 max-md:right-0 flex flex-col">
           {/* 轮播主体 */}
           <div
             className="relative flex-1 min-h-[calc(100vh-64px)] max-md:min-h-0 overflow-hidden group cursor-pointer"

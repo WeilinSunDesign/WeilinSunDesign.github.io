@@ -1,0 +1,98 @@
+/* Only Chinese glyphs are bundled. Latin names, numbers and English case
+   studies retain the portfolio's own typefaces. See scripts/subset-zh.py. */
+@font-face {
+  font-family: "Portfolio Song";
+  src: url("./fonts/NotoSerifSC-zh.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FF01-FF60;
+}
+
+@font-face {
+  font-family: "Portfolio Hei";
+  src: url("./fonts/NotoSansSC-zh.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+FF01-FF60;
+}
+
+:root {
+  --zh-serif: "Portfolio Song", "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+  --zh-sans: "Portfolio Hei", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* Match each element's language, including the translated case-study header. */
+:lang(zh):is(.font-serif, .font-sans, .font-futura-medium, .font-futura-light,
+  .font-futura-heavy, .type-body, .type-body-key, .type-body-sm, .type-subhead,
+  .type-eyebrow, .type-chip, .type-decision, .case-nav, .case-picker) {
+  font-family: "Futura-Medium", var(--zh-sans);
+  letter-spacing: .035em;
+}
+
+.font-futura-heavy:lang(zh) {
+  font-family: "Futura-Heavy", var(--zh-sans);
+  font-weight: 580;
+}
+
+:lang(zh):is(.type-section-title, .type-section-nav, .type-display,
+  main h4, main h3:not(.type-subhead), main .italic),
+.home-page nav .font-futura-medium:lang(zh) {
+  font-family: "Libre Bodoni", var(--zh-serif);
+  font-weight: 530;
+  font-style: normal;
+  letter-spacing: .025em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.font-serif h1:lang(zh) {
+  font-family: "Futura-Heavy", var(--zh-serif);
+  font-weight: 630;
+  letter-spacing: .06em;
+  line-height: 1.06;
+}
+
+.home-page nav .font-futura-medium:lang(zh) {
+  font-size: clamp(1.35rem, 2.45vw, 2.25rem);
+  line-height: 1.24;
+}
+
+:lang(zh):is(.type-body, .type-body-key, .type-decision, .home-bio) {
+  line-height: 1.85;
+  letter-spacing: .02em;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+.type-body-key:lang(zh) { font-weight: 500; }
+.type-eyebrow:lang(zh) { font-size: 12px; letter-spacing: .09em; }
+.rounded-full.font-futura-medium:lang(zh) { font-size: 12px; }
+h3.font-futura-heavy:lang(zh) {
+  line-height: 1.55;
+  font-size: 16px;
+  text-wrap: balance;
+}
+
+@media (width < 48rem) {
+  h2.type-section-title:lang(zh) { font-size: clamp(24px, 8.2vw, 35px); }
+  h3.font-futura-heavy:lang(zh) { font-size: 15px; letter-spacing: .015em; }
+  .home-page nav .font-futura-medium:lang(zh) { font-size: clamp(18px, 5vw, 22px); }
+  /* A second line of badges must push the intro and artwork down. */
+  .home-page:lang(zh) .max-md\:fixed { position: static; }
+  .home-page:lang(zh) .home-bio {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .home-page:lang(zh) .home-carousel {
+    translate: none;
+    margin-inline: auto;
+    max-width: 320px;
+  }
+  .home-page:lang(zh) .home-carousel + nav {
+    margin: max(-30vw, -140px) 0 0;
+    min-height: min(34vw, 158px);
+    padding-bottom: 24px;
+  }
+  .home-page:lang(zh) nav + div { margin-top: auto; padding-top: 16px; }
+}

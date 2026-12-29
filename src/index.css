@@ -14,6 +14,7 @@
 }
 
 @import "tailwindcss";
+@import "./typography-zh.css";
 
 .responsive-background {
   background-image: var(--background-desktop);

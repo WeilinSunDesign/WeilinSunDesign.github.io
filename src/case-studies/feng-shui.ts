@@ -3,7 +3,7 @@ import type { CaseStudyContent } from "./types";
 const content: CaseStudyContent = {
   title: "Kankan — Cyber Feng Shui Advisor",
   fullScreenHero: {
-    background: "geom/hero-placeholder.webp",
+    background: "geom/kankan-hero-4k.webp",
     introImage: {
       src: "geom/intro-placeholder.webp",
       alt: "",
@@ -16,23 +16,6 @@ const content: CaseStudyContent = {
     { label: "Year:", value: "2026" },
   ],
   sections: [
-    {
-      id: "s-user-needs",
-      navLabel: "User needs",
-      heading: "User needs",
-      blocks: [
-        { type: "paragraph-key", text: "A feng shui question about where to place a bed depends on the room it goes in." },
-        { type: "paragraph", text: "Someone rearranging a bedroom has to account for fixed doors and windows, the direction the room faces, and furniture they already own. Kankan gives them a way to represent those constraints and compare possible arrangements before moving anything." },
-      ],
-    },
-    {
-      id: "s-audience",
-      navLabel: "Target audience",
-      heading: "Target audience",
-      blocks: [
-        { type: "paragraph", text: "Kankan is designed for people arranging a bedroom who want a practical way to explore feng shui. The starter room and optional Bagua overlay make it possible to follow the advice while learning the names of the zones." },
-      ],
-    },
     {
       id: "s-architecture",
       navLabel: "Product architecture",

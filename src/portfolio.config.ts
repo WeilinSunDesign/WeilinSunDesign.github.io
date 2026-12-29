@@ -272,7 +272,7 @@ export const projects: Project[] = [
   {
     slug: "feng-shui",
     title: "Kankan — Cyber Feng Shui Advisor",
-    coverImage: "/geom/cover.webp",
+    coverImage: "/geom/kankan-plan-ink.webp",
     year: "2026",
     chips: ["Creative Computing", "Spatial Interaction", "Conversational AI"],
     section: "creative-coding",

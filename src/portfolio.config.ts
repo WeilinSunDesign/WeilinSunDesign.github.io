@@ -217,7 +217,7 @@ export const projects: Project[] = [
   {
     slug: "affectivecomputing",
     title: "Affective Computing in Smart Living Environments",
-    coverImage: "/slintro.webp",
+    coverImage: "/future-lab/living-lab-orbit.png",
     year: "2020–21",
     chips: ["Tsinghua Future Lab", "HCI Research", "Interaction Design", "ACII 2021"],
     section: "ux-ui-projects",

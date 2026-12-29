@@ -384,7 +384,7 @@ export default function AffectiveComputingPage() {
         />
         <CaseStudyIntro
           sectionRef={introRef}
-          image={{ src: "/slintro.png", alt: "Axonometric study of movement, sensing and interaction in a home" }}
+          image={{ src: "/future-lab/living-lab-orbit.png", alt: "An axonometric view of two housemates connected by Signal Light, with tracked joints and footsteps illustrating the living lab research." }}
           details={introDetails}
           fillScreen
         />

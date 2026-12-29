@@ -109,7 +109,7 @@ export function lightStudy(scene: T.Scene, parts: T.Group[]) {
   const light = new T.PointLight(0xffffff, 4500, 480, 2);
   const hue = new T.Color();
   const target = new T.Color();
-  const uniforms = { bulb: { value: light.position }, hue: { value: hue } };
+  const uniforms = { bulb: { value: light.position }, hue: { value: hue }, brightness: { value: 1 } };
   const ground = new T.Mesh(new T.PlaneGeometry(4000, 4000), new T.ShaderMaterial({
     uniforms,
     vertexShader: /* glsl */ `
@@ -170,13 +170,15 @@ export function lightStudy(scene: T.Scene, parts: T.Group[]) {
       varying vec3 n;
       varying vec3 v;
       uniform vec3 hue;
+      uniform float brightness;
       void main(){
         vec3 normal = normalize(n);
         float facing = max(0.,dot(normal,normalize(v)));
         float glow = pow(facing,.62);
         vec3 body = mix(hue*.95,vec3(1.),.03+.55*glow+.06*normal.y);
         float spec = pow(max(0.,dot(normal,normalize(vec3(-.46,.62,.63)))),24.);
-        gl_FragColor = vec4(body + .24*spec,1.);
+        vec3 unlit = vec3(.56,.52,.48) * (.85+.26*normal.y+.15*facing);
+        gl_FragColor = vec4(mix(unlit,body,brightness) + .24*spec,1.);
       }
     `,
   });
@@ -194,13 +196,17 @@ export function lightStudy(scene: T.Scene, parts: T.Group[]) {
   // Draw the bloom in screen space over the entire diffuser.
   scene.add(ground, wall, light, halo);
   let lastDay = -1;
-  return (colour: string, day: number) => {
+  return (colour: string, day: number, brightness = 1) => {
     // Ease colour changes during playback and snap immediately on seeks.
     const delta = day - lastDay;
     target.set(colour);
     light.color.lerp(target, delta > 0 && delta < .01 ? 1 - Math.exp(-delta * 320) : 1);
     lastDay = day;
     hue.copy(light.color).convertLinearToSRGB();
+    uniforms.brightness.value = brightness;
+    light.intensity = 4500 * brightness;
+    halo.material.opacity = .43 * brightness;
+    hue.multiplyScalar(Math.sqrt(brightness));
     shade.getWorldPosition(light.position);
     halo.material.color.copy(light.color);
     halo.position.copy(light.position);

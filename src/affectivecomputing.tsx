@@ -379,7 +379,7 @@ export default function AffectiveComputingPage() {
         <CaseStudyHero
           title="Affective Computing in Smart Living Environments"
           tags={["Tsinghua University / Future Lab", "HCI Research", "Living Lab", "ACII 2021", "Interaction Design"]}
-          background="/slbg.png"
+          background="/future-lab/quiet-cover.png"
           compactIntro
         />
         <CaseStudyIntro

@@ -6,13 +6,6 @@
 .ac-page :is(button, select, a, summary):focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
 .ac-page button:disabled { opacity: .35; cursor: default; }
 
-/* Keep the two faces together when the full-height cover is narrow. */
-@media (max-aspect-ratio: 3/2) {
-  .ac-page .responsive-background {
-    background-size: min(132vw, 178svh) auto !important;
-    background-position: calc(50% - min(7.8vw, 10.4svh)) 55% !important;
-  }
-}
 .ac-wordmark { width: min(100%, 286px); filter: brightness(0) opacity(.8); }
 .ac-link {
   display: inline-flex;
@@ -73,3 +66,23 @@ body:has(.ac-dialog[open]) { overflow: hidden; }
 }
 @keyframes ac-grow { from { transform: scaleX(0); } }
 @keyframes ac-rise { from { transform: translateY(18px); opacity: .3; } }
+@media (min-aspect-ratio: 16/9) {
+  .ac-page > main > .responsive-background {
+    background-position-y: 74% !important;
+  }
+}
+
+/* Fit the full orbit below the title on narrow screens. */
+@media (max-aspect-ratio: 9/10) {
+  .ac-page > main > .responsive-background {
+    background-size: 205% auto !important;
+    background-position: 61% bottom !important;
+    background-color: #9390a0;
+  }
+  .ac-page > main > .responsive-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#85899e, #a69aa1 calc(100% - 115vw), transparent calc(100% - 67vw));
+  }
+}

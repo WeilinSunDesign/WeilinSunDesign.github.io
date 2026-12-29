@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { labels, renderQuiet, rows } from "./signal-light/quiet";
 import "./signal-light/quiet.css";
+import Presence from "./signal-light/Presence";
 
 const scenes = [
   ["home", "Home"],
@@ -9,7 +10,7 @@ const scenes = [
   ["inbox", "Tea"],
 ];
 
-function Phone({ initial, visible }: { initial: string; visible: boolean }) {
+function Phone({ initial, visible, onGlow }: { initial: string; visible: boolean; onGlow: () => void }) {
   const [screen, setScreen] = useState(initial);
   const viewport = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
@@ -29,9 +30,10 @@ function Phone({ initial, visible }: { initial: string; visible: boolean }) {
       if (next !== screen) {
         node.focus({ preventScroll: true });
         setScreen(next);
+        if (next === "vGlow") onGlow();
       }
     });
-  }, [screen]);
+  }, [screen, onGlow]);
 
   return (
     <div className="quiet-phone" data-visible={visible}>
@@ -58,7 +60,10 @@ function Phone({ initial, visible }: { initial: string; visible: boolean }) {
 
 export default function SignalInterface() {
   const [active, setActive] = useState("home");
+  const glow = useRef<() => void>(null);
+  const onGlow = useCallback(() => glow.current?.(), []);
   return (
+    <>
     <div className="quiet-prototype font-futura-medium">
       <div className="quiet-tabs" role="group" aria-label="Starting scenes">
         {scenes.map(([id, label]) => (
@@ -66,8 +71,10 @@ export default function SignalInterface() {
         ))}
       </div>
       <div className="quiet-grid">
-        {scenes.map(([id]) => <Phone key={id} initial={id} visible={id === active} />)}
+        {scenes.map(([id]) => <Phone key={id} initial={id} visible={id === active} onGlow={onGlow} />)}
       </div>
     </div>
+    <Presence trigger={glow} />
+    </>
   );
 }

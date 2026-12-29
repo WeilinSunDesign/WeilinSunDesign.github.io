@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createLamp } from "./model";
 import { lightStudy, studio } from "./studio";
 
-export type Study = { day: number; colour: string };
+export type Study = { day: number; colour: string; brightness?: number };
 export type Assembly = { spread: number; part: number | null };
 export type Frame = Study | Assembly;
 export type Stage = ReturnType<typeof mountStage>;
@@ -80,7 +80,7 @@ export function mountStage(canvas: HTMLCanvasElement, initial: Frame, inspect: (
     frame = next;
     if ("day" in next && camera instanceof T.PerspectiveCamera) {
       pose(start - next.day * Math.PI * 2, 0);
-      illuminate!(next.colour, next.day);
+      illuminate!(next.colour, next.day, next.brightness);
     } else if ("spread" in next && camera instanceof T.OrthographicCamera && controls) {
       const { spread, part } = next;
       pose(start, spread);

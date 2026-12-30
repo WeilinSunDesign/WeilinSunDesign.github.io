@@ -321,7 +321,7 @@ export const projects: Project[] = [
     coverImage: "/bloom-bell/cover.webp",
     year: "2023",
     chips: ["Industrial Design", "Interaction Design", "Arduino"],
-    section: "other-projects",
+    section: "creative-coding",
     pageType: "custom",
   },
 ];

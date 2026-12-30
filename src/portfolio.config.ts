@@ -298,13 +298,13 @@ export const projects: Project[] = [
   },
   // ── Other ─────────────────────────────────────────────────────────────────
   {
-    slug: "other-2",
-    title: "Mortise and tenon structure parent-child furniture",
-    coverImage: "/logo.webp",
+    slug: "family",
+    title: "The Family — Modular Parent–Child Furniture",
+    coverImage: "/family/cover.webp",
     year: "2021",
-    chips: ["Furniture design", "Critical thinking", "Carpentry"],
+    chips: ["Furniture Design", "Mortise and Tenon", "Model Making"],
     section: "other-projects",
-    pageType: null,
+    pageType: "generic",
   },
 ];
 

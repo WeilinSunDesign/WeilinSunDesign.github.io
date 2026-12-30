@@ -210,9 +210,9 @@ export const portfolioZh: PortfolioTranslation = {
       title: "OrigamiBoticsKit：可折叠机器人",
       chips: ["物理计算", "机器人技术", "原型"],
     },
-    "other-2": {
-      title: "榫卯结构亲子家具",
-      chips: ["家具设计", "批判性思维", "木工"],
+    family: {
+      title: "The Family · 榫卯亲子家具",
+      chips: ["家具设计", "榫卯结构", "模型制作"],
     },
   },
   carouselTitles: {

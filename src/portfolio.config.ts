@@ -252,12 +252,12 @@ export const projects: Project[] = [
   },
   {
     slug: "vrlibrary",
-    title: "Language Echos — VR Library for Language Preservation",
+    title: "Language Echos — A Community Library for 2050",
     coverImage: "/vrlibrary.webp",
     year: "2024",
-    chips: ["VR", "Cultural Preservation", "Speculative Design"],
+    chips: ["Service Design", "Language Preservation", "Design Futures"],
     section: "ux-ui-projects",
-    pageType: "generic",
+    pageType: "custom",
   },
   // ── Creative Coding ───────────────────────────────────────────────────────
   {
@@ -315,7 +315,7 @@ export const carouselImages = [
   { img: "./swiftfood.webp",     title: "Multi-Sided B2B2C Catering Platform",              slug: "swiftfood"     },
   { img: "./healthtech.webp",    title: "AI Nutrition for GDM Care",                        slug: "healthtech"    },
   { img: "./volunteer.webp",     title: "AR Future Volunteer System",                       slug: "volunteer"     },
-  { img: "./vrlibrary.webp",     title: "Language Echos — VR Library",                        slug: "vrlibrary"     },
+  { img: "./vrlibrary.webp",     title: "Language Echos — Community Library",                 slug: "vrlibrary"     },
   { img: "./cmm-intro.webp",     title: "Culture Meme Master",                              slug: "cardgame"      },
   { img: "./foldablerobot.webp", title: "OrigamiBoticsKit — Foldable Robot",                 slug: "foldable-robot" },
 ];

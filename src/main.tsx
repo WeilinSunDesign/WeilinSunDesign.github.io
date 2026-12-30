@@ -8,6 +8,7 @@ import ProjectsPage from "./ProjectsPage";
 import AboutMe from "./AboutMe.tsx";
 import VrVolunteerSystem from "./VrVolunteerSystem";
 import SwiftfoodPage from "./swiftfood";
+import LanguageEchosPage from "./LanguageEchos";
 import HealthtechPage from "./healthtech";
 import Other4Page from "./other-4";
 import VibeCodingPortfolio from "./vibe-coding-portfolio";
@@ -47,6 +48,7 @@ createRoot(document.getElementById("root")!).render(
             {/* ── Custom hand-crafted case study pages ── */}
             <Route path="/projects/volunteer"             element={<VrVolunteerSystem />} />
             <Route path="/projects/swiftfood"             element={<SwiftfoodPage />} />
+            <Route path="/projects/vrlibrary"             element={<LanguageEchosPage />} />
             <Route path="/projects/healthtech"            element={<HealthtechPage />} />
             <Route path="/projects/smarthome"             element={<Navigate to="/projects/affectivecomputing" replace />} />
             <Route path="/projects/affectivecomputing" element={

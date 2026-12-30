@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300">
+<defs>
+<g id="foliage0"><path stroke-width="1.15" d="M-17 5q2 1 2 3q0 -2 -2 2M9 10q1 2 3 1q0 -1 -2 2M-8 10q1 2 3 3q0 -2 -2 2M-21 -5q-2 3 5 -3q-1 2 -4 0M-26 -9q2 2 4 4q-1 -3 -3 3M-18 -4q-2 2 3 -4q0 2 -2 0M-26 -1q-1 2 4 -3q-1 2 -3 0M8 9q1 3 4 1q-1 -1 -3 2M-14 17q-2 3 5 -4q-1 2 -4 0M-18 4q3 -1 -1 5q0 -3 -1 3M-15 13q0 2 3 -1q-1 0 -3 1M17 2q0 2 3 0q0 0 -3 1M6 -11q0 2 3 0q0 0 -3 1M2 7q3 0 0 6q0 -3 -1 3M15 3q1 2 4 1q-1 -1 -3 2M-14 -13q0 4 7 0q-1 0 -4 1M-16 6q2 0 1 4q0 -2 -1 2M-9 15q0 4 6 -1q-1 1 -4 1M11 2q2 0 0 3q0 -2 -1 2M-10 1q-1 3 5 -1q-1 1 -3 1M2 8q-1 1 2 -3q0 2 -2 0M7 -2q-1 2 4 -1q-1 1 -3 0M-4 -5q0 2 3 1q0 -1 -2 1M-7 0q3 -1 -2 6q0 -4 0 3M-5 2q0 3 5 0q-1 0 -4 1M-7 -6q1 4 7 2q-1 -1 -4 2M-1 -3q-1 1 2 -2q0 1 -2 0M6 -10q1 1 2 1q0 -1 -2 1M13 -6q2 0 0 5q0 -3 -1 3M4 1q0 3 5 0q-1 0 -3 1M-11 -9q1 3 5 3q-1 -2 -4 2"/><path stroke-width=".72" d="M-15 13l-4 5m3 -1l4 -5M-5 18l-4 5m3 -1l4 -5M-22 0l-4 5m3 -1l4 -5M-23 1l-4 5m3 -1l4 -5M-9 18l-4 5m3 -1l4 -5M-11 17l-4 5m3 -1l4 -5M9 -6l-4 5m3 -1l4 -5M19 9l-4 5m3 -1l4 -5M-15 15l-4 5m3 -1l4 -5M11 10l-4 5m3 -1l4 -5M4 10l-4 5m3 -1l4 -5M-2 1l-4 5m3 -1l4 -5M1 7l-4 5m3 -1l4 -5M1 0l-4 5m3 -1l4 -5M13 4l-4 5m3 -1l4 -5M-6 -1l-4 5m3 -1l4 -5"/><path fill="#32322e" stroke="none" d="M-15 8l2 3 -4 -1zM-22 -5l4 4 -5 -1zM-9 13l5 -4 -6 3zM9 -11l3 0 -5 1zM-15 10l1 4 -3 -1zM4 5l2 -3 -4 2zM1 2l5 0 -6 1zM13 -1l0 5 -3 -1z"/></g>
+<g id="foliage1"><path stroke-width="1.15" d="M-19 -10q0 1 2 0q0 0 -2 1M-22 2q2 3 5 5q-1 -3 -3 3M14 -4q0 4 6 0q-1 0 -4 1M15 0q0 3 5 0q-1 0 -3 1M-21 -4q-2 3 5 -4q-1 2 -3 0M-24 -12q3 2 3 6q0 -3 -2 3M17 4q1 1 2 2q0 -1 -2 2M-27 -5q1 3 5 1q-1 -1 -4 1M-22 -2q-1 2 3 -2q0 1 -3 0M-21 -2q0 1 2 0q0 0 -2 1M-12 11q0 3 5 0q-1 0 -3 1M12 -10q1 3 5 2q-1 -1 -4 2M17 4q-2 2 4 -3q-1 2 -3 0M5 10q1 1 1 2q0 -1 -2 2M-3 -19q2 1 2 5q0 -3 -2 3M-22 4q1 2 3 2q0 -1 -2 2M17 3q-1 2 3 -2q0 1 -2 0M14 7q0 2 4 -1q-1 1 -3 1M-3 4q-2 1 2 -3q0 2 -2 0M9 -4q2 0 0 4q0 -2 -1 2M12 2q-1 2 3 -2q0 1 -2 0M8 2q1 0 0 2q0 -1 -1 2M6 -5q2 2 4 5q-1 -3 -3 3M7 -10q2 0 0 3q0 -2 -1 2M-18 -4q1 2 3 2q0 -1 -3 2M-22 1q0 4 6 -1q-1 0 -4 1M5 0q-2 3 6 -4q-1 2 -4 0M-10 7q0 3 5 0q-1 0 -4 1M0 4q2 2 3 4q0 -2 -3 3M-21 4q-1 3 5 -3q-1 2 -4 0M9 -8q1 3 5 3q-1 -2 -3 2"/><path stroke-width=".72" d="M-17 -5l-4 5m3 -1l4 -5M21 1l-4 5m3 -1l4 -5M-17 -2l-4 5m3 -1l4 -5M19 11l-4 5m3 -1l4 -5M-19 1l-4 5m3 -1l4 -5M-8 17l-4 5m3 -1l4 -5M21 5l-4 5m3 -1l4 -5M-1 -9l-4 5m3 -1l4 -5M20 6l-4 5m3 -1l4 -5M-1 5l-4 5m3 -1l4 -5M15 5l-4 5m3 -1l4 -5M10 4l-4 5m3 -1l4 -5M-15 3l-4 5m3 -1l4 -5M11 1l-4 5m3 -1l4 -5M4 13l-4 5m3 -1l4 -5M14 0l-4 5m3 -1l4 -5"/><path fill="#32322e" stroke="none" d="M-17 -10l2 0 -4 1zM-17 -7l5 -4 -6 3zM-19 -4l3 -2 -5 2zM21 0l4 -3 -5 3zM20 1l3 -2 -5 2zM15 0l3 -2 -5 2zM-15 -2l3 2 -5 0zM4 8l3 4 -5 -1z"/></g>
+<g id="foliage2"><path stroke-width="1.15" d="M-1 -19q2 3 5 5q-1 -3 -4 3M-20 8q1 3 5 2q-1 -1 -4 2M4 13q0 1 2 -1q0 0 -2 1M18 -10q2 0 -1 4q0 -2 -1 3M-14 13q0 3 5 -1q-1 0 -3 1M23 -7q3 0 -1 6q0 -3 -1 3M-20 -1q2 0 -1 5q0 -3 -1 3M15 -14q3 0 -1 6q0 -4 -1 3M-14 -16q2 1 1 3q0 -2 -2 2M-20 -1q2 1 2 4q0 -3 -2 3M-20 -1q-1 1 1 -3q0 2 -2 0M-20 -7q1 1 2 1q0 -1 -2 1M14 -11q2 1 2 4q0 -2 -2 3M-17 8q1 0 0 2q0 -1 -1 2M14 10q-1 1 2 -3q0 2 -2 0M-22 4q1 4 6 3q-1 -2 -4 2M-20 5q3 2 3 5q0 -3 -2 3M-24 10q-2 2 3 -4q0 3 -2 -1M-1 -3q0 3 6 -1q-1 1 -4 1M-1 5q2 0 1 4q0 -2 -1 3M-2 -4q2 -1 -1 5q0 -3 0 3M1 5q-1 2 4 -1q-1 1 -3 1M-11 -3q2 1 1 4q0 -2 -2 2M-6 10q0 4 7 -1q-1 1 -4 1M-7 8q1 3 4 1q-1 -1 -3 1M-9 -13q3 2 3 5q0 -3 -2 3M-9 6q-1 1 2 -2q0 1 -2 0M-14 -5q1 3 5 2q-1 -1 -3 2M-2 -1q-2 1 2 -4q0 2 -2 -1M-6 -12q3 2 3 6q-1 -4 -3 3M-15 -2q-1 1 2 -2q0 1 -2 0"/><path stroke-width=".72" d="M4 -9l-4 5m3 -1l4 -5M6 17l-4 5m3 -1l4 -5M-9 17l-4 5m3 -1l4 -5M-21 9l-4 5m3 -1l4 -5M-12 -7l-4 5m3 -1l4 -5M-19 1l-4 5m3 -1l4 -5M16 -2l-4 5m3 -1l4 -5M15 13l-4 5m3 -1l4 -5M-17 15l-4 5m3 -1l4 -5M5 1l-4 5m3 -1l4 -5M-3 6l-4 5m3 -1l4 -5M-10 6l-4 5m3 -1l4 -5M-2 14l-4 5m3 -1l4 -5M-7 9l-4 5m3 -1l4 -5M0 0l-4 5m3 -1l4 -5M-13 1l-4 5m3 -1l4 -5"/><path fill="#32322e" stroke="none" d="M4 -14l5 5 -6 -1zM-9 12l5 -1 -6 1zM-12 -12l1 3 -4 -1zM16 -7l2 4 -4 -1zM-17 10l3 5 -5 -2zM-3 1l-1 5 -2 -1zM-2 9l4 1 -6 0zM0 -5l2 -4 -4 3z"/></g>
+<g id="foliage3"><path stroke-width="1.15" d="M-10 8q2 2 3 4q0 -2 -2 3M9 10q0 1 2 0q0 0 -2 1M4 8q2 -1 -1 4q0 -3 -1 3M-19 11q0 2 4 0q-1 0 -3 1M-3 10q1 0 0 2q0 -1 -1 2M16 8q0 2 3 -1q0 0 -2 1M-5 14q0 2 4 1q-1 0 -3 1M-15 12q0 4 6 -1q-1 0 -4 1M0 -11q-1 1 2 -3q0 2 -2 0M-5 13q1 3 5 2q-1 -1 -4 2M9 -15q1 1 2 2q0 -1 -2 2M19 -8q3 1 1 6q0 -3 -1 3M-20 9q-1 2 3 -1q0 1 -3 0M6 9q2 1 1 5q0 -3 -1 3M-16 -12q0 1 2 1q0 0 -2 1M-15 -12q1 1 2 1q0 -1 -2 2M19 -4q0 2 3 0q-1 0 -3 1M-5 15q-1 2 4 -1q-1 1 -3 0M5 -4q1 4 7 2q-1 -1 -4 2M-8 7q1 1 2 1q0 -1 -2 2M6 7q0 2 3 0q0 0 -3 1M-1 4q-1 1 1 -2q0 1 -2 0M-9 -1q2 1 2 3q0 -2 -2 2M-5 -1q2 -1 -1 4q0 -3 0 3M-16 -1q2 3 6 4q-1 -2 -4 2M-3 -1q1 1 2 3q0 -2 -2 2M3 -11q1 0 0 2q0 -1 -1 2M-19 0q0 3 4 0q-1 0 -3 1M6 -3q-1 2 3 -2q0 1 -3 0M8 -1q-2 1 2 -4q0 2 -2 -1M0 -9q2 2 3 5q0 -3 -3 3"/><path stroke-width=".72" d="M-7 17l-4 5m3 -1l4 -5M4 17l-4 5m3 -1l4 -5M-3 17l-4 5m3 -1l4 -5M-2 19l-4 5m3 -1l4 -5M2 -9l-4 5m3 -1l4 -5M11 -8l-4 5m3 -1l4 -5M-17 12l-4 5m3 -1l4 -5M-14 -6l-4 5m3 -1l4 -5M22 1l-4 5m3 -1l4 -5M11 3l-4 5m3 -1l4 -5M10 12l-4 5m3 -1l4 -5M-7 8l-4 5m3 -1l4 -5M-10 8l-4 5m3 -1l4 -5M2 -4l-4 5m3 -1l4 -5M9 0l-4 5m3 -1l4 -5M4 1l-4 5m3 -1l4 -5"/><path fill="#32322e" stroke="none" d="M-7 12l3 4 -5 -1zM-3 12l0 2 -3 0zM2 -14l2 -3 -4 2zM-17 7l3 -1 -5 2zM22 -4l3 0 -5 1zM10 7l3 0 -5 1zM-10 3l6 4 -6 -1zM9 -5l3 -2 -5 2z"/></g>
+<g id="oak" stroke="#282925" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <!-- The long boughs and crown -->
+  <path stroke-width="1.7" fill="#F8F7F3" d="M161 160 Q143 154 130 151 Q117 146 97 148 C79 149 64 158 45 155 L29 151 Q56 156 67 151 Q74 150 83 146 L70 141 L52 128 L72 139 L88 143 L112 141 Q127 141 149 145 L139 140 Q122 133 112 117 L99 106 Q89 101 71 100 L49 92 L37 93 L52 90 L80 97 L92 97 Q82 90 78 79 L60 65 L80 77 Q89 91 102 96 C119 105 125 132 146 128 L155 129 Q150 121 141 113 L129 95 L110 84 L105 72 L112 82 L131 90 L140 91 Q134 84 135 76 L121 62 L137 74 L140 86 Q144 96 153 100 L167 113 Q158 97 159 82 L153 62 L137 50 L153 59 L161 61 L171 50 L193 44 L201 34 L218 28 L203 36 L195 47 L178 52 Q163 59 166 77 L173 93 L178 81 L177 68 L192 59 L181 70 L181 84 L177 99 Q177 110 183 122 L201 110 L208 97 L206 76 L198 64 L208 74 L213 86 Q224 79 227 68 L239 59 L230 70 Q228 78 224 87 L241 77 L252 65 L269 63 L285 51 L272 65 L254 68 L245 81 L224 93 L216 104 Q242 100 264 90 L274 80 L293 73 L279 82 L272 92 L251 102 L236 106 Q227 109 219 119 L202 137 L196 154 Q215 151 232 140 L243 124 L261 116 L273 103 L282 90 L274 109 L264 119 L292 119 L312 109 L323 94 L354 85 L326 96 L320 109 L340 108 L357 101 L344 111 L314 114 L295 124 L275 126 L294 137 L314 139 L334 131 L353 134 L337 134 L316 143 L292 142 L268 132 Q251 128 241 146 Q244 156 253 158 L276 156 L303 164 L278 160 L259 163 Q241 164 232 154 Q210 170 200 171 Q189 177 175 188"/>
+  <path stroke-width="2.1" fill="#F8F7F3" d="M110 257 Q135 255 147 248 L157 238 Q160 225 151 211 Q137 190 153 177 C168 165 179 154 156 133 L153 126 Q164 129 168 137 Q179 125 169 108 L160 93 Q173 106 179 115 L185 128 Q194 127 206 116 L222 107 Q219 113 205 124 Q193 134 191 147 L190 155 L203 153 Q189 160 189 166 L201 170 Q175 178 176 194 Q175 202 192 219 L201 237 L214 244 Q228 247 234 253 L215 250 L225 257 L208 253 L194 254 L188 260 Q173 251 162 255 L141 261 L149 254 L127 257"/>
+  <!-- Bark ridges -->
+  <path stroke-width="1.05" d="M143 250 Q179 229 154 196 Q153 185 165 176 Q177 166 178 153 L173 138 M144 255 Q174 247 167 220 Q167 207 160 195 M156 256 Q171 241 172 216 L166 198 Q164 187 175 179 L185 169 M177 249 Q170 237 177 218 L174 207 L184 221 Q187 236 198 245 L216 250 M184 248 L180 239 Q181 244 189 249 L195 250 M192 242 L204 248 M164 201 Q160 188 164 185 M157 210 Q150 204 150 194 L155 182 M160 176 Q171 171 174 159 M184 159 Q178 152 183 142 Q188 135 190 132 M176 119 L182 132 L180 144 M183 134 L196 126 M146 101 L152 111 L165 123 M146 132 L161 143 M142 148 Q159 150 165 159 M99 144 Q141 140 156 154 M85 148 L70 151 M218 113 Q233 105 250 100 M193 164 L216 155 L237 144 M203 165 L229 150 M247 128 Q259 123 277 123 M120 112 L134 129 L147 136 M161 71 L164 87 L170 101 M213 98 L228 79"/>
+  <path stroke-width=".8" d="M187 234 Q187 242 195 248 M185 248 Q172 241 178 228 Q181 236 187 238 M158 222 Q167 234 159 240 M150 200 Q142 194 155 179 M173 200 Q163 190 178 178 M163 115 L160 112 M133 113 L143 123 M126 114 L116 101 M191 143 Q188 146 187 157 M174 122 L179 133 M183 165 Q187 167 178 172 M95 101 L103 104 M254 122 L267 119 M181 221 L177 216 M171 231 L173 247 M157 127 L166 134"/>
+  <path stroke-width="1.1" d="M174 178 Q182 174 184 167 Q182 161 178 165 Q171 176 174 178Z M176 174 L180 168 M160 204 Q161 197 158 192 Q155 194 160 204Z M184 224 Q193 225 191 234 Q188 230 184 224Z M172 245 Q183 249 180 254 Q175 251 172 245Z"/>
+  <path fill="#242421" stroke="none" d="M134 252 L153 244 L157 239 L146 253 L160 250 L177 252 L195 249 L207 249 L217 255 L194 254 L188 260 L169 255 L142 260 L152 252Z M143 195 Q146 205 158 211 L153 199 L151 190 L146 188 Z M176 192 Q168 194 184 218 L196 229 L188 216Z M170 163 L172 147 L157 134 L166 147 L147 144 L158 152Z M190 155 L202 153 L217 149 L203 156 L190 165 Z M183 129 L192 125 L201 122 L188 138Z M183 177 L193 169 L191 165 L202 166 L218 161 Z"/>
+  <!-- Bare twigs -->
+  <path stroke-width="1.05" d="M37 92 L26 85 L16 89 M34 91 L29 101 L19 106 M81 96 L70 87 L52 84 L41 77 M52 84 L50 74 M62 94 L56 112 L41 119 L21 111 M56 112 L63 117 L79 114 L94 125 M33 152 L22 159 M48 154 L37 147 L31 134 M108 142 L94 131 L90 111 M94 131 L75 125 L69 116 M122 129 L104 123 L98 115 M112 98 L103 86 L97 61 M104 79 L83 71 L74 49 M134 85 L125 68 L94 58 L85 47 M107 63 L106 49 L111 36 M124 64 L116 47 L102 42 M153 61 L156 46 L149 34 L156 21 M135 51 L122 48 L120 26 M167 56 L174 39 L163 29 M173 47 L187 32 L186 22 M137 84 L140 64 M191 61 L202 63 L212 57 L218 46 M212 58 L231 53 L242 43 M220 80 L213 65 L222 42 M233 64 L252 53 L272 54 L286 45 M258 54 L257 40 L242 35 M239 97 L245 83 L232 77 M318 110 L309 104 L295 88 L275 87 M330 96 L341 79 L337 71 M348 110 L362 111 L372 120 M329 111 L341 119 L357 119 M314 143 L329 151 L349 149 M283 134 L303 132 L312 118 M251 157 L264 148 L286 149 M265 161 L282 173 L299 171 L306 186 M297 162 L311 158 L320 165 M274 109 L295 109 L307 98 M176 66 L200 58 L211 43 M224 92 L242 84 L257 88 L271 95 M167 110 L158 84 L134 66 M106 145 L87 156 L74 170 L51 177 M87 156 L81 171 L92 181 M68 154 L49 166 L34 167 M126 145 L100 159 L100 174 L89 187 M321 98 L305 77 L310 68 M301 126 L324 120 L333 124"/>
+  <path d="M8 256 Q27 256 56 254 L94 255 M77 257 L107 253 L135 254 M141 258 Q168 252 197 257 M109 260 L141 259 M173 259 L229 261 L216 258 L245 259 M221 256 L263 255 L318 256 L350 253 M318 257 L365 256 M271 259 L295 259 M86 260 L100 260 M124 264 L136 263 M209 264 L238 263 M40 251 L72 252 M67 253 L55 248 M67 251 L64 244 L69 251 L72 247 M264 255 L261 250 M265 254 L268 249 M334 253 L332 244 L337 252 L345 245 M75 243 L72 236 M112 254 L98 250 L113 251 L106 246 M128 254 L124 242 L130 251 L135 245" stroke-width="1"/>
+<path stroke-width=".85" d="M167 208l-6 3M166 201l-5 3M165 223l-6 4M162 221l-5 3M165 216l-5 2M167 202l-4 2M160 211l-5 3M167 223l-4 3M159 221l-4 3M157 227l-3 2M157 228l-3 4M168 225l-5 3M164 207l-2 2M157 215l-5 3M167 222l-4 2M148 184l-5 3M151 193l-6 1M155 193l-5 2M157 198l-2 3M156 198l-6 3M152 191l-4 2M153 198l-5 4M147 182l-6 2M148 179l-3 1M146 190l-3 1M159 189l-5 2M182 158l-3 3M168 163l-3 2M176 151l-2 4M180 163l-5 3M172 149l-2 3M184 157l-2 1M185 156l-5 4M178 163l-2 1M166 165l-4 2M171 159l-3 1M168 152l-6 3M179 158l-4 1M191 123l-5 1M189 131l-4 1M185 130l-6 2M184 139l-4 1M192 136l-6 3M184 135l-6 4M191 124l-4 2M190 124l-2 3M190 146l-3 4M189 124l-3 1M185 150l-5 2M189 141l-4 2M146 134l-3 2M151 143l-4 4M139 138l-5 3M150 131l-4 2M136 144l-5 3M142 130l-3 4M135 134l-2 1M142 139l-5 1M150 140l-4 4M174 223l-3 3M177 238l-3 3M173 232l-3 2M178 223l-6 2M171 217l-5 1M171 217l-4 2M176 224l-4 3M193 225l-5 3M183 229l-5 3M185 238l-2 4M194 239l-6 4M176 237l-4 4M180 231l-6 1M171 234l-4 2M173 233l-6 3M192 228l-3 1M190 221l-4 2M182 225l-2 3M182 220l-5 1M168 224l-4 2M187 236l-5 3M165 248l-4 1M180 248l-5 3M156 242l-3 2M153 241l-3 2M177 249l-5 2M173 247l-4 3M164 244l-3 3M161 242l-3 2M179 246l-6 2M154 234l-2 4M176 239l-6 2M167 235l-3 3M176 237l-5 4M157 239l-4 2M181 241l-3 1M201 253l-3 4M190 249l-2 2M199 248l-3 4M162 244l-2 3M193 248l-4 3M165 247l-5 3M174 247l-4 3M159 245l-3 4M169 245l-6 2M178 250l-3 2M166 241l-5 3M158 252l-5 3M172 100l-3 3M180 106l-6 2M170 100l-6 3M180 114l-4 1M173 103l-6 3M172 98l-3 2M177 98l-5 4M177 109l-5 2M170 110l-5 4M179 121l-4 2M165 92l-3 4M172 96l-2 3M167 89l-3 1M171 97l-4 2M170 96l-4 2M163 92l-4 1M165 105l-6 4M222 149l-3 2M205 158l-5 3M219 156l-4 3M227 156l-2 3M227 158l-4 2M205 150l-6 2M200 150l-2 1M225 156l-3 2M212 151l-4 2M203 152l-5 1M239 127l-4 3M247 130l-3 3M244 130l-4 4M239 123l-5 3M249 126l-2 4M249 123l-5 4M250 120l-5 2M114 99l-4 3M110 111l-3 3M105 107l-3 3M115 100l-2 4M112 111l-4 2M113 110l-3 4M107 98l-5 1"/>
+<use href="#foliage1" transform="translate(31 101) rotate(5) scale(0.6 0.65)"/>
+<use href="#foliage3" transform="translate(50 88) rotate(14) scale(1.18 0.82)"/>
+<use href="#foliage0" transform="translate(70 73) rotate(-12) scale(-0.97 0.79)"/>
+<use href="#foliage0" transform="translate(95 82) rotate(-8) scale(-0.87 0.69)"/>
+<use href="#foliage2" transform="translate(82 55) rotate(-3) scale(0.89 0.78)"/>
+<use href="#foliage0" transform="translate(103 51) rotate(9) scale(-1.1 1.34)"/>
+<use href="#foliage0" transform="translate(129 39) rotate(-21) scale(-0.92 0.72)"/>
+<use href="#foliage3" transform="translate(145 29) rotate(2) scale(-1.05 1.14)"/>
+<use href="#foliage1" transform="translate(161 34) rotate(11) scale(-0.94 0.70)"/>
+<use href="#foliage1" transform="translate(181 24) rotate(6) scale(-0.86 0.78)"/>
+<use href="#foliage2" transform="translate(203 38) rotate(-10) scale(-1.29 0.90)"/>
+<use href="#foliage2" transform="translate(183 48) rotate(25) scale(-0.61 0.52)"/>
+<use href="#foliage1" transform="translate(219 27) rotate(12) scale(-0.58 0.53)"/>
+<use href="#foliage0" transform="translate(223 44) rotate(-19) scale(0.93 0.71)"/>
+<use href="#foliage2" transform="translate(253 42) rotate(21) scale(1.04 1.08)"/>
+<use href="#foliage0" transform="translate(274 47) rotate(-2) scale(-0.76 0.53)"/>
+<use href="#foliage3" transform="translate(295 51) rotate(-10) scale(0.8 0.68)"/>
+<use href="#foliage0" transform="translate(274 68) rotate(1) scale(1.07 1.05)"/>
+<use href="#foliage1" transform="translate(261 82) rotate(-15) scale(-0.61 0.60)"/>
+<use href="#foliage2" transform="translate(298 79) rotate(11) scale(-0.94 1.15)"/>
+<use href="#foliage0" transform="translate(318 67) rotate(-7) scale(-1.03 1.01)"/>
+<use href="#foliage1" transform="translate(339 77) rotate(0) scale(-1.01 0.96)"/>
+<use href="#foliage1" transform="translate(354 92) rotate(-6) scale(-0.77 0.93)"/>
+<use href="#foliage1" transform="translate(364 107) rotate(-13) scale(0.62 0.56)"/>
+<use href="#foliage3" transform="translate(337 107) rotate(-1) scale(0.97 0.97)"/>
+<use href="#foliage1" transform="translate(317 94) rotate(8) scale(-0.72 0.72)"/>
+<use href="#foliage1" transform="translate(305 112) rotate(-25) scale(0.72 0.84)"/>
+<use href="#foliage3" transform="translate(349 133) rotate(9) scale(-0.75 0.81)"/>
+<use href="#foliage1" transform="translate(365 134) rotate(-5) scale(-0.38 0.41)"/>
+<use href="#foliage0" transform="translate(318 141) rotate(-23) scale(-1.11 0.77)"/>
+<use href="#foliage2" transform="translate(336 151) rotate(10) scale(0.69 0.54)"/>
+<use href="#foliage0" transform="translate(293 147) rotate(-6) scale(-0.96 0.94)"/>
+<use href="#foliage3" transform="translate(280 133) rotate(10) scale(-0.64 0.50)"/>
+<use href="#foliage2" transform="translate(313 165) rotate(15) scale(0.66 0.77)"/>
+<use href="#foliage0" transform="translate(275 168) rotate(5) scale(-0.69 0.70)"/>
+<use href="#foliage0" transform="translate(299 178) rotate(-21) scale(-0.56 0.64)"/>
+<use href="#foliage0" transform="translate(157 72) rotate(-13) scale(-0.74 0.51)"/>
+<use href="#foliage0" transform="translate(123 71) rotate(5) scale(0.72 0.50)"/>
+<use href="#foliage1" transform="translate(197 71) rotate(23) scale(-0.66 0.77)"/>
+<use href="#foliage1" transform="translate(219 79) rotate(-4) scale(-0.71 0.82)"/>
+<use href="#foliage1" transform="translate(145 103) rotate(17) scale(-0.7 0.62)"/>
+<use href="#foliage2" transform="translate(112 93) rotate(-6) scale(0.52 0.41)"/>
+<use href="#foliage0" transform="translate(213 100) rotate(12) scale(0.66 0.73)"/>
+<use href="#foliage3" transform="translate(24 146) rotate(-4) scale(0.52 0.45)"/>
+<use href="#foliage1" transform="translate(39 142) rotate(11) scale(-1.03 0.95)"/>
+<use href="#foliage2" transform="translate(55 125) rotate(10) scale(-1.05 0.75)"/>
+<use href="#foliage0" transform="translate(80 126) rotate(-19) scale(-0.98 0.75)"/>
+<use href="#foliage2" transform="translate(94 125) rotate(-19) scale(1.04 0.99)"/>
+<use href="#foliage0" transform="translate(86 143) rotate(-17) scale(-0.7 0.66)"/>
+<use href="#foliage2" transform="translate(115 137) rotate(-1) scale(0.81 0.72)"/>
+<use href="#foliage0" transform="translate(55 164) rotate(-19) scale(-0.89 0.62)"/>
+<use href="#foliage0" transform="translate(76 164) rotate(-16) scale(-0.83 0.60)"/>
+<use href="#foliage2" transform="translate(81 178) rotate(-23) scale(0.57 0.39)"/>
+<use href="#foliage3" transform="translate(37 173) rotate(-1) scale(-0.55 0.65)"/>
+<use href="#foliage1" transform="translate(61 104) rotate(-21) scale(0.63 0.65)"/>
+<use href="#foliage0" transform="translate(292 95) rotate(-8) scale(0.8 0.74)"/>
+<use href="#foliage0" transform="translate(238 56) rotate(-8) scale(0.71 0.79)"/>
+<use href="#foliage2" transform="translate(122 27) rotate(18) scale(-0.45 0.47)"/>
+</g>
+</defs>
+<use href="#oak" x="8" y="11"/>
+<g fill="none" stroke="#409f98" stroke-width="1.9">
+  <path stroke-dasharray="6 5" d="M158 101V272 M206 101V272"/>
+  <path d="M157 100H208 M158 95V105 M206 95V105 M146 273H220 M158 268V278 M206 268V278"/>
+  <path stroke-width="1.3" d="M166 100V96 M174 100V96 M182 100V93 M190 100V96 M198 100V96"/>
+</g>
+<g transform="translate(405 11)">
+  <path fill="#63C2BD" opacity=".35" d="M99 261 Q136 252 248 247 L314 250 L356 254 L322 259 L359 262 L273 270 L246 268 L142 271 L211 266Z"/>
+  <use href="#oak"/>
+  <g stroke="#282925" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#272722" d="M203 219 Q196 217 199 213 Q201 211 205 214 Q214 207 221 215 L219 223 L211 226 Q204 226 203 219Z"/>
+    <path fill="#F8F7F3" d="M216 215 L223 217 L224 219 L222 220 L223 224 L219 225 L220 231 L212 232 L210 224 L215 222 L214 220Z"/>
+    <path fill="#282925" d="M229 241 L252 236 L266 221 Q272 219 275 225 L286 246 L294 249 L293 252 L280 251 L270 235 L259 244 L282 248 L301 247 L300 252 L256 254 L236 251 Z"/>
+    <path fill="#F8F7F3" stroke-width="1.5" d="M211 225 Q200 227 208 235 L220 247 L220 252 Q237 255 254 247 L247 236 L236 235 L223 229Z"/>
+    <path fill="#F8F7F3" d="M212 235 Q214 242 227 244 L243 239 L252 239 L251 235 L244 236 L242 233 L227 237 L220 229"/>
+    <path fill="none" d="M239 234 L242 239 M225 240 L218 237 M226 249 L235 248 M220 244 L229 249 M215 228 L221 234 M222 249 L226 247 M289 251 L307 253 M295 251 L289 254 M214 250 L215 245"/>
+  </g>
+</g>
+</svg>

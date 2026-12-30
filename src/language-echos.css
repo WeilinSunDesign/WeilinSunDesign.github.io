@@ -1,0 +1,48 @@
+/* Project-specific layouts. Type, colour and chapter navigation come from the portfolio. */
+.echo-case button, .echo-case summary {cursor:pointer}
+.echo-case :is(button, a, summary):focus-visible {outline:2px solid var(--color-brand);outline-offset:4px}
+/* Position the reader above the scroll arrow. The wide artwork is 3:2. */
+@media (min-width: 1024px) and (min-height: 600px) and (min-aspect-ratio: 1/1) {
+  .echo-case > .responsive-background {
+    --case-hero-size:max(calc(100% + 80px), 150svh) auto;
+    --case-hero-x:calc(50% + 40px);
+    --case-hero-y:max(78%, -17svh);
+  }
+}
+/* The portrait artwork leaves extra sky above the reader for the title. */
+@media (max-aspect-ratio: 4/5) {
+  .echo-case > .responsive-background {
+    background-image:url("/language-echos/hero-portrait.webp");
+    --case-hero-y:75%;
+  }
+}
+.echo-copy {scroll-margin-top:96px;border-bottom:1px solid #0003}
+.echo-views {display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #0002}
+.echo-views button {
+  border-bottom:3px solid transparent;
+  padding:16px 3px 13px;
+  font:15px/1.3 var(--font-futura-medium);
+  color:var(--color-grey-2);
+}
+.echo-views button[aria-pressed=true] {border-color:var(--color-brand);color:var(--color-black)}
+.echo-views button:hover {color:var(--color-black);background:rgb(0 0 0/.025)}
+.echo-turn {width:40px;height:40px;border:1px solid #0004;border-radius:50%;display:grid;place-items:center}
+.echo-turn:hover {border-color:var(--color-brand)}
+.echo-route {display:grid;gap:12px;grid-template-columns:22% 1fr;align-items:center;border-top:1px solid #0002;padding:16px 0 2px}
+.echo-route ol {display:grid;grid-template-columns:.8fr 1fr 1.1fr;gap:10px}
+.echo-route li {display:flex;gap:clamp(8px,1.6vw,30px);align-items:center}
+.echo-archive summary::-webkit-details-marker {display:none}
+.echo-archive[open] summary svg {transform:rotate(45deg)}
+@media (48rem <= width < 80rem) {
+  /* Only the navigation dots are visible at these widths. */
+  .echo-case .case-nav + div {padding-inline:clamp(72px,24vw - 112px,192px)}
+}
+@media(max-width:1140px){
+  .echo-route {grid-template-columns:1fr}
+}
+@media(max-width:767px){
+  .echo-copy {scroll-margin-top:68px}
+  .echo-views button {font-size:13px;text-wrap:balance}
+  .echo-route ol {grid-template-columns:1fr}
+  .echo-route li svg {transform:rotate(90deg)}
+}

@@ -48,16 +48,16 @@ export default function CaseStudyHero({ title, tags, background, backgroundLayer
     window.scrollTo({ top: Math.max(0, heroEnd - titleHeight - headerHeight), behavior });
   };
 
+  const parallax = scrollY * (typeof window !== "undefined" && window.innerWidth < 768 ? 0.1 : 0.22);
+
   return (
     <section ref={heroRef} className={compactIntro ? "responsive-background overflow-clip" : "responsive-background"}
       style={{
         position:           "relative",
         height:             "100svh",
         ...responsiveBackground(background),
-        backgroundSize:     "cover",
-        backgroundPosition: typeof window !== "undefined" && window.innerWidth < 768
-          ? `center ${scrollY * 0.1}px`
-          : `center ${scrollY * 0.22}px`,
+        backgroundSize:     "var(--case-hero-size, cover)",
+        backgroundPosition: `var(--case-hero-x, center) calc(var(--case-hero-y, 0%) + ${parallax}px)`,
         backgroundRepeat:   "no-repeat",
       }}
     >

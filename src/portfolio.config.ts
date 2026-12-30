@@ -306,6 +306,24 @@ export const projects: Project[] = [
     section: "other-projects",
     pageType: "custom",
   },
+  {
+    slug: "irrigation",
+    title: "Irrigation — A Shared Water Treatment System",
+    coverImage: "/irrigation/cover.webp",
+    year: "2023",
+    chips: ["Systems Design", "Bioremediation", "Agriculture"],
+    section: "other-projects",
+    pageType: "custom",
+  },
+  {
+    slug: "bloom-bell",
+    title: "Bloom Bell — A Model Boat for Water Monitoring",
+    coverImage: "/bloom-bell/cover.webp",
+    year: "2023",
+    chips: ["Industrial Design", "Interaction Design", "Arduino"],
+    section: "other-projects",
+    pageType: "custom",
+  },
 ];
 
 // ── Homepage carousel ─────────────────────────────────────────────────────────

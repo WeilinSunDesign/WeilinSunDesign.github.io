@@ -9,6 +9,7 @@ import AboutMe from "./AboutMe.tsx";
 import VrVolunteerSystem from "./VrVolunteerSystem";
 import SwiftfoodPage from "./swiftfood";
 import FamilyPage from "./FamilyPage";
+import { IrrigationPage, BloomBellPage } from "./WaterProjects";
 import LanguageEchosPage from "./LanguageEchos";
 import HealthtechPage from "./healthtech";
 import Other4Page from "./other-4";
@@ -50,6 +51,8 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/projects/volunteer"             element={<VrVolunteerSystem />} />
             <Route path="/projects/swiftfood"             element={<SwiftfoodPage />} />
             <Route path="/projects/family"                element={<FamilyPage />} />
+            <Route path="/projects/irrigation"            element={<IrrigationPage />} />
+            <Route path="/projects/bloom-bell"            element={<BloomBellPage />} />
             <Route path="/projects/vrlibrary"             element={<LanguageEchosPage />} />
             <Route path="/projects/healthtech"            element={<HealthtechPage />} />
             <Route path="/projects/smarthome"             element={<Navigate to="/projects/affectivecomputing" replace />} />

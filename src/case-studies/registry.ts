@@ -13,12 +13,8 @@ import type { CaseStudyContent } from "./types";
 import foldableRobot from "./foldable-robot";
 import cultureMemeMaster from "./culture-meme-master";
 import fengShui from "./feng-shui";
-import { family, familyZh } from "./family";
-
-export const registryZh: Record<string, CaseStudyContent> = { family: familyZh };
 
 export const registry: Record<string, CaseStudyContent> = {
-  family,
   "foldable-robot": foldableRobot,
   cardgame: cultureMemeMaster,
   "feng-shui": fengShui,

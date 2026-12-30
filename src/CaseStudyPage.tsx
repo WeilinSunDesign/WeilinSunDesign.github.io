@@ -6,7 +6,7 @@ import Header from "./components/Header";
 import { CaseStudyNav, CaseStudyHeading } from "./components/CaseStudyNav";
 import CaseStudyHero from "./components/CaseStudyHero";
 import { CaseStudyBody, CaseStudyIntro } from "./components/CaseStudyLayout";
-import { registry, registryZh } from "./case-studies/registry";
+import { registry } from "./case-studies/registry";
 import type { Block } from "./case-studies/types";
 import { useLanguage } from "./LanguageContext";
 
@@ -174,7 +174,7 @@ function RenderBlock({ block, largerBodyText }: { block: Block; largerBodyText?:
 export default function CaseStudyPage() {
   const { slug } = useParams<{ slug: string }>();
   const { language, labels } = useLanguage();
-  const content = slug ? (language === "zh-CN" ? registryZh[slug] ?? registry[slug] : registry[slug]) : undefined;
+  const content = slug ? registry[slug] : undefined;
 
   const introRef = useRef<HTMLElement>(null);
 

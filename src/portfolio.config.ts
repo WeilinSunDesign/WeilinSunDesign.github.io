@@ -304,7 +304,7 @@ export const projects: Project[] = [
     year: "2021",
     chips: ["Furniture Design", "Mortise and Tenon", "Model Making"],
     section: "other-projects",
-    pageType: "generic",
+    pageType: "custom",
   },
 ];
 

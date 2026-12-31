@@ -64,7 +64,7 @@ interface SlidingTitleProps {
 
 function SlidingTitle({ title, incomingTitle, isAnimating }: SlidingTitleProps) {
   return (
-    <div className="relative self-stretch flex-1 overflow-hidden">
+    <div lang="en" className="relative self-stretch flex-1 overflow-hidden">
       {!isAnimating ? (
         <div className="absolute inset-0 flex items-center">
           <span className="font-futura-light text-sm leading-[1.15] tracking-widest uppercase whitespace-normal break-words">

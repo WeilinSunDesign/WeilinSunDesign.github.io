@@ -54,7 +54,6 @@ const labels = {
 };
 
 const { linkLabels, ...chinesePersonal } = portfolioZh.personal;
-const projectTranslations: Record<string, Pick<(typeof projects)[number], "title" | "chips">> = portfolioZh.projects;
 
 function translatedLabel(translations: Record<string, string>, key: string, fallback: string) {
   return translations[key] ?? fallback;
@@ -73,11 +72,8 @@ const portfolio = {
       ...item,
       label: translatedLabel(portfolioZh.homeNav, item.id, item.label),
     })),
-    carouselImages: carouselImages.map(item => ({
-      ...item,
-      title: translatedLabel(portfolioZh.carouselTitles, item.slug, item.title),
-    })),
-    projects: projects.map(project => ({ ...project, ...projectTranslations[project.slug] })),
+    carouselImages,
+    projects: projects.map(project => ({ ...project, ...portfolioZh.projects[project.slug] })),
     projectSections: projectSections.map(section => ({
       ...section,
       title: translatedLabel(portfolioZh.projectSections, section.id, section.title),

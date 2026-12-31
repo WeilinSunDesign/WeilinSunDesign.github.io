@@ -53,7 +53,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       <div className="mt-auto flex items-end justify-between gap-4 px-5 pb-5 pt-2 md:px-6 md:pb-6">
         <div className="min-w-0 flex-1">
-          <h3 className="font-futura-heavy text-[14px] uppercase tracking-[0.04em] leading-[1.2] text-black md:text-[15px]">
+          <h3 lang="en" className="font-futura-heavy text-[14px] uppercase tracking-[0.04em] leading-[1.2] text-black md:text-[15px]">
             {project.title}
           </h3>
 

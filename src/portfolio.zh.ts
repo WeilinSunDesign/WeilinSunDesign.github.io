@@ -1,6 +1,6 @@
 import type { about, personal, Project } from "./portfolio.config";
 
-type ProjectTranslation = Pick<Project, "title" | "chips">;
+type ProjectTranslation = Pick<Project, "chips">;
 
 type PortfolioTranslation = {
   personal: Pick<typeof personal, "name" | "title" | "location" | "badges" | "bio"> & {
@@ -10,7 +10,6 @@ type PortfolioTranslation = {
   homeNav: Record<string, string>;
   projectSections: Record<string, string>;
   projects: Record<string, ProjectTranslation>;
-  carouselTitles: Record<string, string>;
 };
 
 export const portfolioZh: PortfolioTranslation = {
@@ -20,7 +19,7 @@ export const portfolioZh: PortfolioTranslation = {
     location: "伦敦／远程",
     badges: ["伦敦／远程", "英国皇家艺术学院 · 设计未来硕士", "清华大学未来实验室"],
     bio: [
-      "我是一名产品设计师，拥有用户体验研究、人工智能辅助产品设计和跨学科合作经验。我通过用户研究、系统思维和快速原型，将复杂的技术转化为直观的数字体验。从人工智能产品到公共服务，我关注如何做出技术可行、真正能回应用户需求的设计。",
+      "我是一名产品设计师，拥有用户体验研究、AI 辅助产品设计和跨学科合作经验。我通过用户研究、系统思维和快速原型，将复杂的技术转化为直观的数字体验。从 AI 产品到公共服务，我关注如何做出技术可行、真正能回应用户需求的设计。",
     ],
     linkLabels: ["领英", "电子邮件", "简历"],
   },
@@ -76,7 +75,7 @@ export const portfolioZh: PortfolioTranslation = {
           title: "探索新的可能",
           place: "我正在进行的设计实践",
           paragraphs: [
-            "今天，人工智能让设计有了更多可能。我也带着新的工具、更开阔的视野，以及更强的实现能力，重新思考那些多年来一直影响我的问题。",
+            "今天，AI 让设计有了更多可能。我也带着新的工具、更开阔的视野，以及更强的实现能力，重新思考那些多年来一直影响我的问题。",
             "回看一路走来的经历，每一次跨越学科边界，都拓宽了我对设计的理解。"
           ]
         }
@@ -135,14 +134,14 @@ export const portfolioZh: PortfolioTranslation = {
       title: "我正在探索什么",
       heading: "智能时代的设计。",
       paragraphs: [
-        "我正在探索新兴技术，尤其是人工智能，如何改变设计的可能性。",
-        "除了自动化和加速设计流程，人工智能更让我兴奋的地方，在于它能让人们以新的方式交互、理解彼此和协作。",
+        "我正在探索 AI 等新技术会给设计带来哪些变化。",
+        "AI 能帮我减少重复工作，加快设计进度。更让我好奇的是，它会怎样改变人们沟通、理解彼此和协作的方式？",
         "过去我曾研究情感沟通、智能环境、文化保护、集体决策和人际关系。如今，借助当时难以实现的技术，我可以重新探索这些问题。",
         "我希望把思辨与实践结合起来，让曾经只存在于研究、情境设想和概念原型中的想法，成为人们可以亲自体验和互动的作品。",
         "我目前的探索横跨以下领域。"
       ],
       topics: [
-        "人与人工智能交互",
+        "人与 AI 的交互",
         "智能系统",
         "计算设计",
         "数字产品设计",
@@ -171,56 +170,43 @@ export const portfolioZh: PortfolioTranslation = {
   },
   projects: {
     swiftfood: {
-      title: "SwiftFood：多方餐饮配送平台",
-      chips: ["平台体验设计", "面向消费者／企业", "多方协作平台"],
+      chips: ["平台体验设计", "B2C / B2B", "多方协作"],
     },
     affectivecomputing: {
-      title: "智能人居环境中的情感计算",
       chips: ["清华大学未来实验室", "人机交互研究", "交互设计", "ACII 2021"],
     },
     healthtech: {
-      title: "面向妊娠期糖尿病管理的人工智能营养平台",
-      chips: ["健康科技", "人工智能产品", "创业概念"],
+      chips: ["健康科技", "AI 产品", "创业构想"],
     },
     cardgame: {
-      title: "文化梗大师：用游戏促进校园跨文化交流",
       chips: ["体验设计", "行为设计", "服务设计"],
     },
     volunteer: {
-      title: "面向未来的增强现实志愿服务系统",
-      chips: ["增强现实", "服务设计", "未来情景"],
+      chips: ["AR", "服务设计", "未来场景"],
     },
     vrlibrary: {
-      title: "Language Echos：语言传承虚拟现实图书馆",
-      chips: ["虚拟现实", "文化保护", "思辨设计"],
+      chips: ["服务设计", "语言保护", "未来设计"],
     },
     movement: {
-      title: "MOVEMENT — 存在的痕迹",
       chips: ["生成艺术", "创意编程", "计算机视觉", "身体交互"],
     },
     "feng-shui": {
-      title: "看看：赛博风水顾问",
-      chips: ["创意计算", "空间交互", "对话式人工智能"],
+      chips: ["创意计算", "空间交互", "对话式 AI"],
     },
     "vibe-coding-portfolio": {
-      title: "设计先行：用氛围编程搭建这份作品集",
-      chips: ["氛围编程", "人工智能辅助开发", "React", "Claude Code"],
+      chips: ["Vibe Coding", "AI 辅助开发", "React", "Claude Code"],
     },
     "foldable-robot": {
-      title: "OrigamiBoticsKit：可折叠机器人",
-      chips: ["物理计算", "机器人技术", "原型"],
+      chips: ["物理计算", "机器人", "原型制作"],
+    },
+    "bloom-bell": {
+      chips: ["工业设计", "交互设计", "Arduino"],
+    },
+    irrigation: {
+      chips: ["系统设计", "生物修复", "农业"],
     },
     family: {
-      title: "The Family · 榫卯亲子家具",
       chips: ["家具设计", "榫卯结构", "模型制作"],
     },
-  },
-  carouselTitles: {
-    swiftfood: "SwiftFood：连接企业与消费者的餐饮平台",
-    healthtech: "妊娠期糖尿病的人工智能营养管理",
-    volunteer: "增强现实志愿服务系统",
-    vrlibrary: "Language Echos：虚拟现实图书馆",
-    cardgame: "文化梗大师",
-    "foldable-robot": "OrigamiBoticsKit：可折叠机器人",
   },
 };

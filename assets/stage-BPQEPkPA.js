@@ -1,4 +1,4 @@
-import{p as ih}from"./affectivecomputing-r8BXbrvq.js";import"./index-ug9P8ryJ.js";import"./x-DSndVBTF.js";/**
+import{p as ih}from"./affectivecomputing-BuJMZrt2.js";import"./index-CJEwzlT0.js";import"./x-CKu9o_3D.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
